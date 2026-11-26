@@ -21,7 +21,8 @@ import {
   DEMO_TRACKING_START,
 } from "./demo.ts";
 import { seedLive } from "./seed-live.ts";
-import { RANGE_START, getLive } from "./ga4.ts";
+import { RANGE_START, classifyError, getLive } from "./ga4.ts";
+import { getPurchases } from "./purchases.ts";
 import { switchDays } from "../shared/metrics.ts";
 import { denverDayStartMs } from "../shared/time.ts";
 import {
@@ -458,6 +459,19 @@ async function api(req: http.IncomingMessage, url: URL): Promise<unknown> {
       paths: live.paths,
       downstream: live.downstream,
     };
+  }
+  if (m === "GET" && parts[0] === "purchases") {
+    // Demo data has no orders.
+    if (mode === "demo") return { purchases: [] };
+    try {
+      return {
+        purchases: await getPurchases({
+          force: url.searchParams.get("refresh") === "1",
+        }),
+      };
+    } catch (e) {
+      throw new HttpError(502, classifyError(e).message);
+    }
   }
   if (m !== "GET" && req.headers["x-cro-lab"] !== "1")
     throw new HttpError(403, "Missing X-CRO-Lab header");

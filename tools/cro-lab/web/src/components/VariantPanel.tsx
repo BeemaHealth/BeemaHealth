@@ -22,7 +22,8 @@ import {
   byDay,
   compareToBaseline,
   observedLift,
-  variantDownstream,
+  downstreamTotals,
+  variantDownstreamRows,
   sumRows,
   variantReport,
 } from "@shared/metrics.ts";
@@ -30,6 +31,7 @@ import { fmtDateKey, fmtDateTime } from "@shared/time.ts";
 import { api, ApiError } from "../api.ts";
 import { useLab } from "../lab.tsx";
 import { StagingDeploy } from "./StagingDeploy.tsx";
+import { SourceTable } from "./SourceTable.tsx";
 import {
   claudeInstruction,
   defaultBaseline,
@@ -269,36 +271,27 @@ export function VariantPanel({
     [report, picked],
   );
   const totals = useMemo(() => sumRows(filtered), [filtered]);
-  // Bask events have no source, so they only show when no source is picked.
-  const down = useMemo(
+  const downRows = useMemo(
     () =>
-      picked.size || totals.clickers === null
-        ? undefined
-        : variantDownstream({
-            down: downstream,
-            pageId,
-            report,
-            pageRows: rows,
-            deployments: deps,
-            variantId,
-            from: period === "all" ? from : wantedRange.from,
-            to,
-            windowIds: windowSel === "all" ? undefined : [windowSel],
-          }),
-    [
-      picked,
-      totals.clickers,
-      downstream,
-      pageId,
-      report,
-      rows,
-      deps,
-      variantId,
-      windowSel,
-    ],
+      variantDownstreamRows({
+        down: downstream,
+        pageId,
+        report,
+        pageRows: rows,
+        deployments: deps,
+        variantId,
+        from: period === "all" ? from : wantedRange.from,
+        to,
+        windowIds: windowSel === "all" ? undefined : [windowSel],
+      }),
+    [downstream, pageId, report, rows, deps, variantId, period, windowSel],
   );
+  // The funnel graphic shows the Bask stages only when no source is picked.
+  const down =
+    picked.size || totals.clickers === null
+      ? undefined
+      : downstreamTotals(downRows);
   const sources = useMemo(() => bySource(report.rows), [report]);
-  const campaigns = useMemo(() => bySource(filtered, true), [filtered]);
   const daily = useMemo(
     () =>
       byDay(filtered).map((d) => ({
@@ -705,52 +698,15 @@ export function VariantPanel({
                   />
                   Split by campaign
                 </label>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[520px] text-xs">
-                    <thead className="text-left text-faint">
-                      <tr>
-                        <th className="py-1.5 font-medium">Source / medium</th>
-                        <th className="font-medium">Type</th>
-                        <th className="text-right font-medium">Visitors</th>
-                        <th className="text-right font-medium">Handoffs</th>
-                        <th className="text-right font-medium">Rate</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(byCampaign ? campaigns : bySource(filtered)).map(
-                        (s) => (
-                          <tr
-                            key={s.sourceMedium + s.campaign}
-                            className="border-t border-line/70"
-                          >
-                            <td className="py-2">
-                              <p>{s.sourceMedium}</p>
-                              {byCampaign && (
-                                <p className="text-[11px] text-faint">
-                                  {s.campaign}
-                                </p>
-                              )}
-                            </td>
-                            <td className="text-soft">{s.kind}</td>
-                            <td className="num text-right">
-                              {fmtInt(s.totals.visitors)}
-                            </td>
-                            <td className="num text-right">
-                              {fmtInt(s.totals.clickers)}
-                            </td>
-                            <td className="num text-right font-semibold">
-                              {fmtPct(s.totals.rate)}
-                            </td>
-                          </tr>
-                        ),
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="text-[11px] text-faint">
-                  Raw GA4 source / medium. Type comes only from the medium, so
-                  Facebook profile-link referrals are never counted as Meta ads.
-                </p>
+                <SourceTable
+                  rows={filtered}
+                  down={
+                    picked.size
+                      ? downRows.filter((r) => picked.has(r.sourceMedium ?? ""))
+                      : downRows
+                  }
+                  byCampaign={byCampaign}
+                />
               </Section>
             </>
           )}

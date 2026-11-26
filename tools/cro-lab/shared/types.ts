@@ -155,8 +155,39 @@ export type DownstreamRow = {
   hour?: number | null;
   /** Minute (0-59) within `hour`. Absent or null on older cached rows. */
   minute?: number | null;
+  /**
+   * Source / medium and campaign behind the event (see `baskAttribution`).
+   * Absent on demo rows built before sources existed.
+   */
+  sourceMedium?: string;
+  campaign?: string;
   users: number;
   events: number;
+};
+
+/** How an earlier signup or checkout was tied to a purchase. */
+export type StageMatch = "click-id" | "device";
+
+/**
+ * One Bask purchase for the Purchases view. Pseudonymous on purpose: no name,
+ * email, location or ad click id. `orderId` is looked up in Bask to see who
+ * bought. Held in server memory only, never written to disk.
+ */
+export type PurchaseRecord = {
+  orderId: string | null;
+  /** UTC ISO minute. */
+  purchasedAt: string;
+  signupAt: string | null;
+  signupMatch: StageMatch | null;
+  checkoutAt: string | null;
+  checkoutMatch: StageMatch | null;
+  value: number;
+  product: string;
+  pageId: string | null;
+  sourceMedium: string;
+  campaign: string;
+  /** utm_content, which Meta ads set to the ad name. */
+  ad: string;
 };
 
 export type AnalyticsStatus =

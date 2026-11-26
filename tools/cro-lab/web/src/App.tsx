@@ -3,6 +3,7 @@ import {
   FlaskConical,
   LayoutGrid,
   ListChecks,
+  Receipt,
   RefreshCw,
   RotateCcw,
 } from "lucide-react";
@@ -11,6 +12,7 @@ import { GROUP_LABEL, saveGroup } from "./lib.ts";
 import { Button, Card, DemoChip, Skeleton, cx } from "./ui.tsx";
 import { Overview } from "./views/Overview.tsx";
 import { PageView } from "./views/PageView.tsx";
+import { PurchasesView } from "./views/PurchasesView.tsx";
 import { QueueView } from "./views/QueueView.tsx";
 import { api } from "./api.ts";
 import { fmtDateTime } from "@shared/time.ts";
@@ -39,6 +41,13 @@ function Nav({ route }: { route: string[] }) {
         <button className={item(route.length === 0)} onClick={() => go()}>
           <LayoutGrid className="size-4" />
           Overview
+        </button>
+        <button
+          className={item(route[0] === "purchases")}
+          onClick={() => go("purchases")}
+        >
+          <Receipt className="size-4" />
+          Purchases
         </button>
         <button
           className={item(route[0] === "queue")}
@@ -197,6 +206,7 @@ export function App() {
     );
   } else if (route[0] === "page" && route[1])
     body = <PageView key={route[1]} pageId={route[1]} variantId={route[2]} />;
+  else if (route[0] === "purchases") body = <PurchasesView />;
   else if (route[0] === "queue") body = <QueueView />;
   else body = <Overview />;
   return (

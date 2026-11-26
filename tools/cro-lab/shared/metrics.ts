@@ -586,10 +586,60 @@ export function pageDownstream(
   pageId: string,
   rows: DailyRow[],
 ): DownstreamTotals {
+  return downstreamTotals(pageDownstreamRows(down, pageId, rows));
+}
+
+/** The rows `pageDownstream` sums. */
+export function pageDownstreamRows(
+  down: DownstreamRow[],
+  pageId: string,
+  rows: DailyRow[],
+): DownstreamRow[] {
   const dates = new Set<string>();
   for (const r of rows) if (r.handoffUsers !== null) dates.add(r.date);
-  return downstreamTotals(
-    down.filter((r) => r.pageId === pageId && dates.has(r.date)),
+  return down.filter((r) => r.pageId === pageId && dates.has(r.date));
+}
+
+export type SourceFunnelRow = SourceRow & { down: DownstreamTotals };
+
+/**
+ * `bySource` plus the Bask signups, checkouts and purchases from each source.
+ * A source that has Bask events but no landing rows still gets a row, so a
+ * purchase is never dropped from the table. Most purchases first.
+ */
+export function bySourceFunnel(
+  rows: DailyRow[],
+  down: DownstreamRow[],
+  withCampaign = false,
+): SourceFunnelRow[] {
+  const keyOf = (sourceMedium: string, campaign: string) =>
+    withCampaign ? `${sourceMedium}||${campaign}` : sourceMedium;
+  const events = new Map<string, DownstreamRow[]>();
+  for (const r of down) {
+    const k = keyOf(r.sourceMedium ?? "(not set)", r.campaign ?? "(not set)");
+    (events.get(k) ?? events.set(k, []).get(k)!).push(r);
+  }
+  const out: SourceFunnelRow[] = bySource(rows, withCampaign).map((s) => {
+    const k = keyOf(s.sourceMedium, s.campaign);
+    const mine = events.get(k) ?? [];
+    events.delete(k);
+    return { ...s, down: downstreamTotals(mine) };
+  });
+  for (const group of events.values()) {
+    const sourceMedium = group[0].sourceMedium ?? "(not set)";
+    out.push({
+      sourceMedium,
+      campaign: withCampaign ? (group[0].campaign ?? "(not set)") : "",
+      kind: sourceKind(sourceMedium),
+      totals: sumRows([]),
+      down: downstreamTotals(group),
+    });
+  }
+  return out.sort(
+    (a, b) =>
+      b.down.purchases - a.down.purchases ||
+      b.down.checkouts - a.down.checkouts ||
+      b.totals.visitors - a.totals.visitors,
   );
 }
 
@@ -612,6 +662,13 @@ export function variantDownstream(opts: {
   to: string;
   windowIds?: string[];
 }): DownstreamTotals {
+  return downstreamTotals(variantDownstreamRows(opts));
+}
+
+/** The rows `variantDownstream` sums. */
+export function variantDownstreamRows(
+  opts: Parameters<typeof variantDownstream>[0],
+): DownstreamRow[] {
   const { down, pageId, report, pageRows, deployments, variantId } = opts;
   const wholeDays = new Set<string>();
   for (const r of report.rows)
@@ -634,19 +691,17 @@ export function variantDownstream(opts: {
         t < (d.endUtc ? Date.parse(d.endUtc) : Infinity),
     );
   };
-  return downstreamTotals(
-    down.filter((r) => {
-      if (r.pageId !== pageId) return false;
-      if (wholeDays.has(r.date)) return true;
-      return (
-        r.date >= opts.from &&
-        r.date <= opts.to &&
-        tracked.has(r.date) &&
-        typeof r.hour === "number" &&
-        inWindow(r.date, r.hour, r.minute ?? 0)
-      );
-    }),
-  );
+  return down.filter((r) => {
+    if (r.pageId !== pageId) return false;
+    if (wholeDays.has(r.date)) return true;
+    return (
+      r.date >= opts.from &&
+      r.date <= opts.to &&
+      tracked.has(r.date) &&
+      typeof r.hour === "number" &&
+      inWindow(r.date, r.hour, r.minute ?? 0)
+    );
+  });
 }
 
 /**

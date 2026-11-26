@@ -51,14 +51,14 @@ export type LiveResult = {
   refreshedAt: string | null;
 };
 
-type GaRow = {
+export type GaRow = {
   dimensionValues?: { value?: string | null }[] | null;
   metricValues?: { value?: string | null }[] | null;
 };
-type Runner = (request: object) => Promise<GaRow[]>;
+export type Runner = (request: object) => Promise<GaRow[]>;
 
 let client: BetaAnalyticsDataClient | undefined;
-const defaultRunner: Runner = async (request) => {
+export const defaultRunner: Runner = async (request) => {
   client ??= new BetaAnalyticsDataClient();
   const out: GaRow[] = [];
   const limit = 100_000;
@@ -70,8 +70,9 @@ const defaultRunner: Runner = async (request) => {
   }
 };
 
-const dv = (r: GaRow, i: number) => r.dimensionValues?.[i]?.value ?? "";
-const mv = (r: GaRow, i: number) => Number(r.metricValues?.[i]?.value ?? 0);
+export const dv = (r: GaRow, i: number) => r.dimensionValues?.[i]?.value ?? "";
+export const mv = (r: GaRow, i: number) =>
+  Number(r.metricValues?.[i]?.value ?? 0);
 const isoDate = (d: string) =>
   `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`;
 
@@ -198,7 +199,7 @@ export async function fetchRows(
 }
 
 /** GA4 dateHourMinute ("202611212042", Denver time) -> UTC ISO minute, or null. */
-function minuteIso(v: string): string | null {
+export function minuteIso(v: string): string | null {
   const m = v.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
   return m ? denverLocalToIso(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`) : null;
 }
@@ -435,6 +436,97 @@ export function srcPageFromLocation(location: string): string | null {
 }
 
 /**
+ * Real-visitor Bask funnel events only: the DOWNSTREAM_EVENTS on the Bask
+ * host, without GTM Preview, local-dev sessions or Bask draft pages. Uses two
+ * filter-only fields, which count toward GA4's limit of 9 dimensions.
+ */
+export const baskEventFilter = () => ({
+  andGroup: {
+    expressions: [
+      {
+        filter: {
+          fieldName: "eventName",
+          inListFilter: { values: [...DOWNSTREAM_EVENTS] },
+        },
+      },
+      {
+        filter: {
+          fieldName: "hostName",
+          stringFilter: { matchType: "EXACT", value: BASK_HOST },
+        },
+      },
+      {
+        notExpression: {
+          filter: {
+            fieldName: "sessionSource",
+            stringFilter: { matchType: "EXACT", value: PREVIEW_SOURCE },
+          },
+        },
+      },
+      {
+        notExpression: {
+          filter: {
+            fieldName: "sessionSource",
+            stringFilter: { matchType: "CONTAINS", value: LOCAL_SOURCE },
+          },
+        },
+      },
+      {
+        // GTM Preview appends gtm_debug to every URL it loads.
+        notExpression: {
+          filter: {
+            fieldName: "pageLocation",
+            stringFilter: { matchType: "CONTAINS", value: "gtm_debug" },
+          },
+        },
+      },
+      {
+        // Bask draft pages (/draft-<hash>) are our own previews.
+        notExpression: {
+          filter: {
+            fieldName: "pageLocation",
+            stringFilter: {
+              matchType: "PARTIAL_REGEXP",
+              value: DRAFT_URL_PATTERN,
+            },
+          },
+        },
+      },
+    ],
+  },
+});
+
+/**
+ * Where a Bask event came from. The utm params the site carries onto the Bask
+ * URL describe the visit that led there, so they win when both source and
+ * medium are present. Otherwise GA4's first-user values are used, because GA4
+ * often reports the session source on Bask as "(not set)".
+ */
+export function baskAttribution(
+  location: string,
+  firstSourceMedium: string,
+  firstCampaign: string,
+): { sourceMedium: string; campaign: string } {
+  let params: URLSearchParams | null = null;
+  try {
+    params = new URL(location).searchParams;
+  } catch {
+    /* fall back to first-user values */
+  }
+  const source = params?.get("utm_source");
+  const medium = params?.get("utm_medium");
+  if (source && medium)
+    return {
+      sourceMedium: `${source} / ${medium}`,
+      campaign: params?.get("utm_campaign") || "(not set)",
+    };
+  return {
+    sourceMedium: firstSourceMedium || "(not set)",
+    campaign: firstCampaign || "(not set)",
+  };
+}
+
+/**
  * Signup and purchase counts per day from Bask's GTM tags, tied to the page
  * the visitor clicked from: src_page on the Bask URL, else the page that owns
  * the cta_id (older links, before src_page existed). pageId is null when
@@ -456,63 +548,11 @@ export async function fetchDownstream(
       { name: "pageLocation" },
       { name: "hour" },
       { name: "minute" },
+      { name: "firstUserSourceMedium" },
+      { name: "firstUserCampaignName" },
     ],
     metrics: [{ name: "totalUsers" }, { name: "eventCount" }],
-    dimensionFilter: {
-      andGroup: {
-        expressions: [
-          {
-            filter: {
-              fieldName: "eventName",
-              inListFilter: { values: [...DOWNSTREAM_EVENTS] },
-            },
-          },
-          {
-            filter: {
-              fieldName: "hostName",
-              stringFilter: { matchType: "EXACT", value: BASK_HOST },
-            },
-          },
-          {
-            notExpression: {
-              filter: {
-                fieldName: "sessionSource",
-                stringFilter: { matchType: "EXACT", value: PREVIEW_SOURCE },
-              },
-            },
-          },
-          {
-            notExpression: {
-              filter: {
-                fieldName: "sessionSource",
-                stringFilter: { matchType: "CONTAINS", value: LOCAL_SOURCE },
-              },
-            },
-          },
-          {
-            // GTM Preview appends gtm_debug to every URL it loads.
-            notExpression: {
-              filter: {
-                fieldName: "pageLocation",
-                stringFilter: { matchType: "CONTAINS", value: "gtm_debug" },
-              },
-            },
-          },
-          {
-            // Bask draft pages (/draft-<hash>) are our own previews.
-            notExpression: {
-              filter: {
-                fieldName: "pageLocation",
-                stringFilter: {
-                  matchType: "PARTIAL_REGEXP",
-                  value: DRAFT_URL_PATTERN,
-                },
-              },
-            },
-          },
-        ],
-      },
-    },
+    dimensionFilter: baskEventFilter(),
   });
   const byKey = new Map<string, DownstreamRow>();
   for (const r of rows) {
@@ -528,15 +568,23 @@ export async function fetchDownstream(
     const hour = /^\d{1,2}$/.test(hourRaw) ? Number(hourRaw) : null;
     const minuteRaw = dv(r, 4);
     const minute = /^\d{1,2}$/.test(minuteRaw) ? Number(minuteRaw) : null;
-    const key = [date, event, pageId ?? "", hour ?? "", minute ?? ""].join(
-      "\u0000",
-    );
+    const from = baskAttribution(location, dv(r, 5), dv(r, 6));
+    const key = [
+      date,
+      event,
+      pageId ?? "",
+      hour ?? "",
+      minute ?? "",
+      from.sourceMedium,
+      from.campaign,
+    ].join("\u0000");
     const row = byKey.get(key) ?? {
       date,
       event,
       pageId,
       hour,
       minute,
+      ...from,
       users: 0,
       events: 0,
     };

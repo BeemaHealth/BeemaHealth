@@ -4,6 +4,7 @@ import type {
   LabState,
   Mode,
   PathRow,
+  PurchaseRecord,
 } from "@shared/types.ts";
 
 export class ApiError extends Error {}
@@ -41,6 +42,8 @@ export const api = {
       paths: PathRow[];
       downstream: DownstreamRow[];
     }>("GET", `/rows${refresh ? "?refresh=1" : ""}`, m),
+  purchases: (m: Mode) =>
+    call<{ purchases: PurchaseRecord[] }>("GET", "/purchases", m),
   createVariant: (m: Mode, body: unknown) =>
     call<{ id: string; componentPath: string }>("POST", "/variants", m, body),
   patchVariant: (m: Mode, pageId: string, id: string, body: unknown) =>

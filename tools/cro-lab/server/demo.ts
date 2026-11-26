@@ -520,6 +520,11 @@ export function demoDownstream(rows: DailyRow[]): DownstreamRow[] {
     g.n += r.handoffUsers;
     handoffs.set(k, g);
   }
+  const top = new Map<string, DailyRow>();
+  for (const r of rows) {
+    const k = `${r.date}|${r.pageId}`;
+    if ((r.handoffUsers ?? 0) > (top.get(k)?.handoffUsers ?? -1)) top.set(k, r);
+  }
   const out: DownstreamRow[] = [];
   const add = (
     date: string,
@@ -527,7 +532,17 @@ export function demoDownstream(rows: DailyRow[]): DownstreamRow[] {
     pageId: string | null,
     n: number,
   ) => {
-    if (n > 0) out.push({ date, event, pageId, users: n, events: n });
+    if (n <= 0) return;
+    const from = top.get(`${date}|${pageId}`);
+    out.push({
+      date,
+      event,
+      pageId,
+      sourceMedium: from?.sourceMedium ?? "(direct) / (none)",
+      campaign: from?.campaign ?? "(not set)",
+      users: n,
+      events: n,
+    });
   };
   const days = new Set<string>();
   for (const { date, pageId, n } of handoffs.values()) {

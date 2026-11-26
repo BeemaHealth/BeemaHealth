@@ -5,10 +5,12 @@ import {
   bySource,
   downstreamRates,
   pageDownstream,
+  pageDownstreamRows,
   sumRows,
 } from "@shared/metrics.ts";
 import { go, useLab } from "../lab.tsx";
 import { PeriodSelect } from "../components/Period.tsx";
+import { SourceTable } from "../components/SourceTable.tsx";
 import {
   FunnelGraphic,
   PathsPanel,
@@ -164,6 +166,14 @@ export function ProductPageView({ pageId }: { pageId: string }) {
                 sources={bySource(inRange)}
                 down={down}
                 downNote={pageDownNote(pageId)}
+              />
+              <h3 className="mb-3 mt-6 text-sm font-semibold">
+                Source and campaign
+              </h3>
+              <SourceTable
+                rows={inRange}
+                down={pageDownstreamRows(downstream, pageId, inRange)}
+                byCampaign={false}
               />
               <h3 className="mb-3 mt-6 text-sm font-semibold">
                 Where visitors go after landing

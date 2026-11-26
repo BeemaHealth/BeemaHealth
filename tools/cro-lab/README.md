@@ -71,3 +71,16 @@ The live GA4 reader caches successful results for 60 seconds and keeps serving
 the last successful in-process result, marked stale, if a later refresh fails.
 Authentication, missing-property permission, and general API failures are
 reported separately in the dashboard.
+
+## Purchases view
+
+`#/purchases` lists each Bask purchase with its signup time, checkout time,
+source, campaign, ad, product, amount and order ID. A signup is matched by the
+same ad click ID ("Same ad click"). Without one, it is matched only when exactly
+one signup came from the same city, OS, browser and first source in the day
+before ("Likely, same device").
+
+The list has no names, contact details, locations or click IDs. Look up the
+order ID in Bask to identify a buyer. Do not add buyer identity here: an order
+tied to a prescription product is health information. The list is held in
+server memory for 60 seconds and is never written to disk.
