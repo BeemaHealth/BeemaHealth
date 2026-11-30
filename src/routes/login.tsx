@@ -18,6 +18,7 @@ import { GetStartedModal } from "@/components/site/GetStartedModal";
  * In-house login retired - real patient login is the Hive portal
  * (HIVE_LOGIN_URL in src/lib/cta-ids.ts, linked from SiteHeader). This
  * in-app login/MFA form is dormant, not deleted, in case it's revived.
+ * It stays reachable in local dev so staff can sign in to the legacy /staff pages.
  */
 export const Route = createFileRoute("/login")({
   component: LoginPage,
@@ -25,7 +26,9 @@ export const Route = createFileRoute("/login")({
     redirect: (s.redirect as string) || "/dashboard",
   }),
   beforeLoad: () => {
-    throw redirect({ to: "/", replace: true });
+    if (!import.meta.env.DEV) {
+      throw redirect({ to: "/", replace: true });
+    }
   },
 });
 
