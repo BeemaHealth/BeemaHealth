@@ -483,6 +483,7 @@ def preview_step(
             show_header=campaign.show_header,
             show_footer=campaign.show_footer,
             show_logo=logo_path is not None,
+            compact_footer=campaign.compact_footer,
         )
         text = render_plain(
             patient,
@@ -492,6 +493,7 @@ def preview_step(
             extras=campaign.extras,
             show_header=campaign.show_header,
             show_footer=campaign.show_footer,
+            compact_footer=campaign.compact_footer,
         )
         subject = fill(step.subject, patient, campaign.extras)
     except KeyError as exc:
@@ -587,14 +589,20 @@ def _deliver(
             extras=campaign.extras,
             show_header=campaign.show_header,
             show_footer=campaign.show_footer,
+            compact_footer=campaign.compact_footer,
+            from_name=campaign.from_name,
+            reply_to=campaign.reply_to,
         )
         for item in planned
     ]
-    send_messages(messages, settings)
     store_path = path or patients_path(mode)
     sends = load_send_log(store_path, key)
     by_id = {patient.id: patient for patient in patients}
-    for item in planned:
+
+    def _record(index: int) -> None:
+        # Saved after every message, so a failure part way through a batch
+        # never causes already-emailed people to be emailed again.
+        item = planned[index]
         by_id[item.patient.id] = record_send(
             item.patient, campaign.id, item.step.id, now
         )
@@ -608,7 +616,9 @@ def _deliver(
             campaign_version=campaign.version,
             step_version=item.step.version,
         )
-    save_patients(store_path, list(by_id.values()), key, sends=sends)
+        save_patients(store_path, list(by_id.values()), key, sends=sends)
+
+    send_messages(messages, settings, on_sent=_record)
     return preview
 
 

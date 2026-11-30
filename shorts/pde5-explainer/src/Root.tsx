@@ -25,6 +25,11 @@ export const Root: React.FC = () => (
     <Composition id="BfMints" component={BfMintsShort} durationInFrames={BfMints_TOTAL} fps={FPS} width={W} height={H} />
     <Composition id="BfTadalafil" component={BfTadalafilShort} durationInFrames={BfTadalafil_TOTAL} fps={FPS} width={W} height={H} />
     <Composition id="BfSildenafil" component={BfSildenafilShort} durationInFrames={BfSildenafil_TOTAL} fps={FPS} width={W} height={H} />
+    <Composition id="BlackFriday4x5" component={BlackFridayShort} durationInFrames={BF_TOTAL} fps={FPS} width={1080} height={1350} />
+    <Composition id="BfTirz4x5" component={BfTirzShort} durationInFrames={BfTirz_TOTAL} fps={FPS} width={1080} height={1350} />
+    <Composition id="BfMints4x5" component={BfMintsShort} durationInFrames={BfMints_TOTAL} fps={FPS} width={1080} height={1350} />
+    <Composition id="BfTadalafil4x5" component={BfTadalafilShort} durationInFrames={BfTadalafil_TOTAL} fps={FPS} width={1080} height={1350} />
+    <Composition id="BfSildenafil4x5" component={BfSildenafilShort} durationInFrames={BfSildenafil_TOTAL} fps={FPS} width={1080} height={1350} />
     {Object.entries(SIZES).map(([k, [w, h]]) => (
       <Composition key={k} id={`Clip${k}`} component={Clip as React.FC<any>} durationInFrames={120} fps={30} width={w} height={h} defaultProps={{...demo, aspect: k}}
         calculateMetadata={({props}: any) => ({durationInFrames: Math.max(30, Math.ceil(props.duration * 30))})} />

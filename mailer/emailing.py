@@ -10,7 +10,7 @@ from email.message import EmailMessage
 from email.utils import formataddr, parseaddr
 from html import escape as html_escape
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from mailer.campaigns import CampaignStep, normalize_body, with_utm_content
 from mailer.crypto import ConfigError, env_get
@@ -87,6 +87,9 @@ def _body_segments(text: str):
             segment = segment.strip()
             if segment:
                 yield segment
+COMPACT_OPT_OUT = (
+    'If you would rather not get emails like this, reply with "unsubscribe".'
+)
 FOOTER_TAGLINE = (
     "Weight-loss care guided by independently licensed clinicians, "
     "transparent pricing, and support for the long run."
@@ -100,12 +103,15 @@ DISCLAIMER = (
 )
 
 
-def brand_from_header(raw: str) -> str:
-    """Keep From as Beema Health <addr>. Display name drives Apple initials."""
+def brand_from_header(raw: str, display_name: str = "") -> str:
+    """Keep From as Beema Health <addr>. Display name drives Apple initials.
+
+    A campaign may set its own display name (validated to include Beema Health).
+    """
     _name, addr = parseaddr((raw or "").strip())
     if not addr or "@" not in addr:
         addr = SUPPORT_EMAIL
-    return formataddr((FROM_DISPLAY_NAME, addr))
+    return formataddr((display_name or FROM_DISPLAY_NAME, addr))
 
 
 def yahoo_recipient(address: str) -> bool:
@@ -238,6 +244,7 @@ def render_plain(
     extras: Mapping[str, str] | None = None,
     show_header: bool = True,
     show_footer: bool = True,
+    compact_footer: bool = False,
 ) -> str:
     # Plain text has no logo to show/hide - show_header is accepted only for
     # symmetry with render_html so call sites can pass both flags uniformly.
@@ -265,7 +272,11 @@ def render_plain(
     ]
     if step.closing:
         lines.extend(["", strip_tags(fill(step.closing, patient, extras))])
-    if show_footer:
+    if show_footer and compact_footer:
+        lines.extend(
+            ["", DISCLAIMER, COMPACT_OPT_OUT]
+        )
+    elif show_footer:
         lines.extend(
             [
                 "",
@@ -296,6 +307,7 @@ def render_html(
     show_header: bool = True,
     show_footer: bool = True,
     show_logo: bool = True,
+    compact_footer: bool = False,
 ) -> str:
     # No always-on campaign CTA. A button with no url of its own rides the
     # campaign CTA link (or a per-step override), tagged utm_content=<step id>.
@@ -373,6 +385,17 @@ def render_html(
         if show_footer
         else ""
     )
+    if show_footer and compact_footer:
+        footer_row = f"""
+        <tr>
+          <td style="padding:8px 16px 24px 16px;font-size:12px;line-height:1.5;color:{MUTED};">
+            <p style="margin:0 0 8px 0;">{disclaimer}</p>
+            <p style="margin:0;">{html_escape(COMPACT_OPT_OUT)}</p>
+          </td>
+        </tr>"""
+    # A compact, personal-style email reads left aligned and unbolded.
+    outer_align = "left" if compact_footer else "center"
+    greeting_weight = "normal" if compact_footer else "bold"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -384,13 +407,13 @@ def render_html(
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"
   border="0" bgcolor="#ffffff" style="background:#ffffff;">
   <tr>
-    <td align="center" style="padding:0;background:#ffffff;">
+    <td align="{outer_align}" style="padding:0;background:#ffffff;">
       <table role="presentation" width="600" cellspacing="0"
         cellpadding="0" border="0"
         style="width:100%;max-width:600px;font-family:Arial,Helvetica,sans-serif;">{header_row}
         <tr>
           <td style="padding:24px 16px 32px 16px;font-size:16px;line-height:1.6;color:{INK};">
-            <p style="margin:0 0 16px 0;font-weight:bold;">{greeting_filled}</p>
+            <p style="margin:0 0 16px 0;font-weight:{greeting_weight};">{greeting_filled}</p>
             {body}{closing_html}
           </td>
         </tr>{footer_row}
@@ -442,6 +465,9 @@ def build_message(
     extras: Mapping[str, str] | None = None,
     show_header: bool = True,
     show_footer: bool = True,
+    compact_footer: bool = False,
+    from_name: str = "",
+    reply_to: str = "",
 ) -> EmailMessage:
     logo_path, logo_subtype = resolve_logo()
     html = render_html(
@@ -453,6 +479,7 @@ def build_message(
         show_header=show_header,
         show_footer=show_footer,
         show_logo=logo_path is not None,
+        compact_footer=compact_footer,
     )
     text = render_plain(
         patient,
@@ -462,14 +489,15 @@ def build_message(
         extras=extras,
         show_header=show_header,
         show_footer=show_footer,
+        compact_footer=compact_footer,
     )
     message = EmailMessage()
     message["Subject"] = fill(step.subject, patient, extras)
     # Apple Mail "BH" is initials of this display name, not the CID image.
     # Yahoo Mail reads BIMI on the From domain. Same Beema mark for everyone.
-    message["From"] = brand_from_header(from_header)
+    message["From"] = brand_from_header(from_header, from_name)
     message["To"] = envelope_to
-    message["Reply-To"] = SUPPORT_EMAIL
+    message["Reply-To"] = reply_to or SUPPORT_EMAIL
     message["Organization"] = FROM_DISPLAY_NAME
     message["List-ID"] = (
         f"{FROM_DISPLAY_NAME} <campaigns.beemahealth.com>"
@@ -482,7 +510,7 @@ def build_message(
     message.set_content(text)
     message.add_alternative(html, subtype="html")
     html_part = message.get_payload()[-1]
-    if logo_path is not None:
+    if logo_path is not None and show_header:
         _attach_inline(
             html_part,
             logo_path,
@@ -496,7 +524,9 @@ def build_message(
 def send_messages(
     messages: Sequence[EmailMessage],
     settings: Mapping[str, str],
+    on_sent: Callable[[int], None] | None = None,
 ) -> None:
+    """Send in order. `on_sent(index)` runs after each accepted message."""
     context = ssl.create_default_context()
     with smtplib.SMTP(
         settings["host"], int(settings["port"]), timeout=30
@@ -505,5 +535,7 @@ def send_messages(
         client.starttls(context=context)
         client.ehlo()
         client.login(settings["user"], settings["password"])
-        for message in messages:
+        for index, message in enumerate(messages):
             client.send_message(message)
+            if on_sent is not None:
+                on_sent(index)

@@ -1,0 +1,38 @@
+{
+  "id": "black-friday-nad",
+  "label": "Black Friday 2026: NAD+",
+  "description": "One personal email, offer ends December 1. Send by hand; no schedule.",
+  "anchor": "enrolled_at",
+  "cta_url": "https://hive.beemahealth.com/?utm_source=beema_email&utm_medium=email&utm_campaign=black_friday_2026",
+  "cta_label": "Continue my visit",
+  "ready": true,
+  "show_header": false,
+  "show_footer": true,
+  "compact_footer": true,
+  "from_name": "Matt Aertker, Beema Health",
+  "reply_to": "matt.aertker@beemahealth.com",
+  "steps": [
+    {
+      "id": "offer",
+      "delay": "0m",
+      "subject": "Before December 1",
+      "greeting": "Hi {first_name},",
+      "body": [
+        "I just wanted to make sure you saw our Black Friday pricing before it ends on December 1. You started a visit for NAD+, and you can take $50 off with code <b>BeemaHealth50offNAD</b>.",
+        "You can return by logging in here:",
+        "[[button:0]]",
+        "Treatment requires review by a licensed provider. Prescribing is not guaranteed. You won't be charged if treatment isn't prescribed.",
+        "If something stopped you, whether it was a question about pricing, the process, or anything else, just reply to this email. I'm happy to help, and I'd really like to hear what got in the way.",
+        "Take care,\nMatt Aertker\nCustomer Success Manager\nBeema Health"
+      ],
+      "buttons": [
+        {
+          "label": "Continue my visit",
+          "url": "",
+          "align": "left"
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

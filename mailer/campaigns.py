@@ -21,6 +21,7 @@ DENVER = ZoneInfo("America/Denver")
 EM_DASH = "\u2014"
 CAMPAIGN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*$")
 STEP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*$")
+REPLY_TO_RE = re.compile(r"^[a-z0-9._\-]+@beemahealth\.com$")
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
 _HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 _TIME_RE = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
@@ -74,6 +75,9 @@ class Campaign:
     show_footer: bool = True
     version: int = 1
     schedule: dict | None = None
+    from_name: str = ""
+    reply_to: str = ""
+    compact_footer: bool = False
 
     def step_by_id(self, step_id: str) -> CampaignStep | None:
         for step in self.steps:
@@ -222,6 +226,9 @@ def load_campaigns(directory: Path = CAMPAIGNS_DIR) -> dict[str, Campaign]:
             show_footer=bool(payload.get("show_footer", True)),
             version=int(payload.get("version") or 1),
             schedule=schedule,
+            from_name=str(payload.get("from_name") or ""),
+            reply_to=str(payload.get("reply_to") or ""),
+            compact_footer=bool(payload.get("compact_footer", False)),
         )
         loaded[campaign.id] = campaign
     return loaded
@@ -285,6 +292,9 @@ def campaign_payload(campaign: Campaign) -> dict:
         "show_footer": campaign.show_footer,
         "version": campaign.version,
         "schedule": campaign.schedule,
+        "from_name": campaign.from_name,
+        "reply_to": campaign.reply_to,
+        "compact_footer": campaign.compact_footer,
         "steps": [step_payload(step) for step in campaign.steps],
     }
 
@@ -594,6 +604,26 @@ def normalize_campaign(payload: dict) -> dict:
     schedule = normalize_schedule(payload.get("schedule"))
     if schedule is not None:
         out["schedule"] = schedule
+    from_name = str(payload.get("from_name") or "").strip()
+    if from_name:
+        # The sender must always identify the business.
+        if (
+            "Beema Health" not in from_name
+            or len(from_name) > 60
+            or any(ch in from_name for ch in "@<>\r\n")
+        ):
+            raise ValueError(
+                "Sender name must include Beema Health, be 60 characters or "
+                "fewer, and not contain an email address."
+            )
+        out["from_name"] = from_name
+    reply_to = str(payload.get("reply_to") or "").strip().lower()
+    if reply_to:
+        if not REPLY_TO_RE.fullmatch(reply_to):
+            raise ValueError("Reply-to must be an @beemahealth.com address.")
+        out["reply_to"] = reply_to
+    if payload.get("compact_footer"):
+        out["compact_footer"] = True
     assert_no_em_dash(out)
     assert_known_placeholders(out)
     return out
@@ -640,6 +670,9 @@ def campaign_from_payload(payload: dict) -> Campaign:
         show_header=normalized["show_header"],
         show_footer=normalized["show_footer"],
         schedule=normalized.get("schedule"),
+        from_name=normalized.get("from_name", ""),
+        reply_to=normalized.get("reply_to", ""),
+        compact_footer=normalized.get("compact_footer", False),
     )
 
 
@@ -780,10 +813,22 @@ def save_campaign(
     *,
     previous_id: str | None = None,
 ) -> Campaign:
+    prev = (previous_id or "").strip()
+    # The dashboard editor has no inputs for these, so a save that omits them
+    # must keep what the file already has.
+    source_id = prev or str(payload.get("id") or "").strip()
+    existing = (
+        _previous_snapshot(source_id, directory)
+        if CAMPAIGN_ID_RE.fullmatch(source_id)
+        else None
+    ) or {}
+    payload = dict(payload)
+    for name in ("from_name", "reply_to", "compact_footer"):
+        if name not in payload and name in existing:
+            payload[name] = existing[name]
     normalized = normalize_campaign(payload)
     cid = normalized["id"]
     path = directory / f"{cid}.json"
-    prev = (previous_id or "").strip()
     renaming = bool(prev and prev != cid)
     previous = _previous_snapshot(prev if renaming else cid, directory)
     normalized = _stamp_versions(normalized, previous)

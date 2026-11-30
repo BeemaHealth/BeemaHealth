@@ -4,6 +4,7 @@ import '@fontsource/outfit/700.css';
 import '@fontsource/outfit/800.css';
 import '@fontsource/figtree/600.css';
 import {FPS, W, H, clamp01, ease, rnd} from '../theme';
+import {useBfLayout} from '../bfLayout';
 
 /**
  * Black Friday paid ad, 16 s, 9:16, readable with the sound off.
@@ -43,6 +44,7 @@ const Check: React.FC<{size: number; p: number; fill?: boolean}> = ({size, p, fi
 );
 
 const Backdrop: React.FC<{f: number}> = ({f}) => {
+  const {height: H} = useBfLayout();
   const t = f / FPS;
   return (
     <AbsoluteFill style={{background: B.ink}}>
@@ -58,6 +60,7 @@ const Backdrop: React.FC<{f: number}> = ({f}) => {
 
 /** 0-1.5 s: the slam. */
 const Slam: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const o = win(f, 0, 46, 1, 6);
   const line = (word: string, start: number) => {
     const k = clamp01((f - start) / 7);
@@ -70,7 +73,7 @@ const Slam: React.FC<{f: number}> = ({f}) => {
   return (
     <AbsoluteFill style={{opacity: o, transform: `scale(${1 - 0.06 * span(f, 40, 46)})`}}>
       <AbsoluteFill style={{background: '#fff', opacity: flash, mixBlendMode: 'soft-light'}} />
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 660, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.slamTop, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
         {line('BLACK', -4)}
         {line('FRIDAY', 3)}
         <div style={{marginTop: 30, fontFamily: BODY, fontWeight: 600, fontSize: 62, color: B.cream, opacity: sub, transform: `translateY(${(1 - sub) * 20}px)`, letterSpacing: 1}}>at Beema Health</div>
@@ -81,14 +84,16 @@ const Slam: React.FC<{f: number}> = ({f}) => {
 
 /** Persistent small tag so the offer stays anchored after the slam. */
 const Tag: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const o = win(f, 42, 262, 8, 8);
-  return <div style={{position: 'absolute', top: Z.top + 10, left: Z.left, width: CONTENT_W, display: 'flex', justifyContent: 'center', opacity: o}}>
+  return <div style={{position: 'absolute', top: L.tagTop, left: L.left, width: CONTENT_W, display: 'flex', justifyContent: 'center', opacity: o}}>
     <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 40, letterSpacing: 8, color: B.honey, border: `3px solid ${B.honey}`, borderRadius: 60, padding: '10px 34px'}}>BLACK FRIDAY</div>
   </div>;
 };
 
 /** 1.5-4 s: price + vial with push-in and light sweep. */
 const Vial: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const s = 45, e = 120, o = win(f, s, e, 8, 8);
   const k = (f - s) / (e - s);
   const scale = 0.9 + 0.2 * ease(k);
@@ -100,11 +105,11 @@ const Vial: React.FC<{f: number}> = ({f}) => {
   const src = staticFile('engine/products/sildenafil-oral-tablets-bottle.webp');
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 345, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.headTop, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{transform: `scale(${p})`}}><GoldText size={240}>{PRICE}</GoldText></div>
         <div style={{marginTop: 14, fontFamily: DISPLAY, fontWeight: 700, fontSize: 50, lineHeight: 1.14, textAlign: 'center', color: '#fff', opacity: sub, transform: `translateY(${(1 - sub) * 18}px)`}}>for the 3-month sildenafil plan<br /><span style={{color: B.honeyLight}}>$30 off with code</span></div>
       </div>
-      <div style={{position: 'absolute', left: Z.left + (CONTENT_W - VW) / 2, top: 760, width: VW, height: VH, transform: `translateY(${rise}px) scale(${scale})`, filter: `drop-shadow(0 40px 60px rgba(0,0,0,.6)) drop-shadow(0 0 70px ${B.honey}40)`}}>
+      <div style={{position: 'absolute', left: L.left + (CONTENT_W - VW) / 2, top: L.productTop, width: VW, height: VH, transform: `translateY(${rise}px) scale(${scale * L.productScale})`, filter: `drop-shadow(0 40px 60px rgba(0,0,0,.6)) drop-shadow(0 0 70px ${B.honey}40)`}}>
         <Img src={src} style={{width: VW, height: VH, display: 'block'}} />
         <div style={{position: 'absolute', inset: 0, WebkitMaskImage: `url(${src})`, maskImage: `url(${src})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', background: 'linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,246,214,.95) 50%, rgba(255,255,255,0) 62%)', backgroundSize: '300% 100%', backgroundPosition: `${sweepX}% 0`, mixBlendMode: 'screen'}} />
       </div>
@@ -114,6 +119,7 @@ const Vial: React.FC<{f: number}> = ({f}) => {
 
 /** 4-6.5 s: checkout on a phone, discount badge pops. */
 const Checkout: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const s = 120, e = 195, o = win(f, s, e, 8, 8);
   const rise = (1 - span(f, s, s + 14)) * 140;
   const badge = pop((f - 146) / 12);
@@ -124,12 +130,12 @@ const Checkout: React.FC<{f: number}> = ({f}) => {
   );
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 345, textAlign: 'center', opacity: txt, transform: `translateY(${(1 - txt) * 18}px)`}}>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.headTop, textAlign: 'center', opacity: txt, transform: `translateY(${(1 - txt) * 18}px)`}}>
         <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 64, lineHeight: 1, color: '#fff'}}>Use code</div>
         <div style={{display: 'inline-block', marginTop: 14, fontFamily: DISPLAY, fontWeight: 800, fontSize: 54, lineHeight: 1, color: B.onHoney, background: GOLD, borderRadius: 28, padding: '18px 30px 22px', boxShadow: `0 10px 0 ${B.honeyDeep}`}}>{CODE}</div>
         <div style={{marginTop: 22, fontFamily: BODY, fontWeight: 600, fontSize: 44, lineHeight: 1.1, color: B.cream}}>at checkout. Works on any plan.</div>
       </div>
-      <div style={{position: 'absolute', left: Z.left + (CONTENT_W - 560) / 2, top: 705 + rise, width: 560, height: 680, borderRadius: 64, background: '#0b0c10', border: `10px solid #2a2d35`, boxShadow: `0 40px 90px rgba(0,0,0,.65), 0 0 80px ${B.honey}33`, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: L.left + (CONTENT_W - 560) / 2, top: L.phoneTop + rise, transform: `scale(${L.phoneScale})`, transformOrigin: 'top center', width: 560, height: 680, borderRadius: 64, background: '#0b0c10', border: `10px solid #2a2d35`, boxShadow: `0 40px 90px rgba(0,0,0,.65), 0 0 80px ${B.honey}33`, overflow: 'hidden'}}>
         <div style={{position: 'absolute', top: 14, left: '50%', width: 150, height: 34, borderRadius: 20, background: '#000', transform: 'translateX(-50%)'}} />
         <div style={{position: 'absolute', inset: 0, background: B.creamSoft, padding: '64px 36px 28px'}}>
           <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 44, color: B.ink, marginBottom: 14}}>Checkout</div>
@@ -153,11 +159,12 @@ const Checkout: React.FC<{f: number}> = ({f}) => {
 
 /** 6.5-8.5 s: three quick checks. */
 const Checks: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const s = 195, e = 255, o = win(f, s, e, 6, 8);
   const items = ['Online visit', 'Licensed provider', 'Shipped to your door'];
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 640, display: 'flex', flexDirection: 'column', gap: 70, alignItems: 'flex-start', paddingLeft: 30}}>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.checksTop, display: 'flex', flexDirection: 'column', gap: 70, alignItems: 'flex-start', paddingLeft: 30}}>
         {items.map((t, i) => {
           const st = s + 3 + i * 15, k = pop((f - st) / 10), c = (f - st - 3) / 9;
           return (
@@ -168,19 +175,20 @@ const Checks: React.FC<{f: number}> = ({f}) => {
           );
         })}
       </div>
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 1240, textAlign: 'center', opacity: span(f, s + 40, s + 52), fontFamily: DISPLAY, fontWeight: 700, fontSize: 44, color: B.honey}}>{PRICE} for 3 months with code</div>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.noteTop, textAlign: 'center', opacity: span(f, s + 40, s + 52), fontFamily: DISPLAY, fontWeight: 700, fontSize: 44, color: B.honey}}>{PRICE} for 3 months with code</div>
     </AbsoluteFill>
   );
 };
 
 /** 8.5-10 s: logo on a white card, Get Started button. */
 const End: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
   const s = 255, o = clamp01((f - s) / 6);
   const card = pop((f - s) / 12), btn = pop((f - s - 8) / 12), line = span(f, s + 16, s + 26);
   const pulse = f > s + 20 ? 1 + 0.025 * Math.sin((f - s - 20) * 0.5) : 1;
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 330, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.endTop, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{width: 500, height: 500, borderRadius: 56, background: '#fff', boxShadow: `0 30px 80px rgba(0,0,0,.5), 0 0 90px ${B.honey}44`, transform: `scale(${card})`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>
           <Img src={staticFile('engine/brand/stacked.png')} style={{width: 480, height: 480}} />
         </div>
@@ -194,16 +202,19 @@ const End: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const Fine: React.FC<{f: number}> = ({f}) => (
-  <div style={{position: 'absolute', left: Z.left, width: CONTENT_W, top: 1418, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 26, lineHeight: 1.28, color: '#d8d3c0', opacity: win(f, 46, BASE, 8, 1) * 0.92}}>{FINE}</div>
-);
+const Fine: React.FC<{f: number}> = ({f}) => {
+  const L = useBfLayout();
+  return (
+  <div style={{position: 'absolute', left: L.left, width: CONTENT_W, top: L.fineTop, textAlign: 'center', fontFamily: BODY, fontWeight: 600, fontSize: 26, lineHeight: 1.28, color: '#d8d3c0', opacity: win(f, 46, BASE, 8, 1) * 0.92}}>{FINE}</div>
+  );
+};
 
 export const BlackFridayShort: React.FC = () => {
   const f = useCurrentFrame() / SLOW;
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => { Promise.all([document.fonts.load('800 60px Outfit'), document.fonts.load('700 40px Outfit'), document.fonts.load('600 30px Figtree')]).then(() => continueRender(h)).catch(() => continueRender(h)); }, [h]);
   return (
-    <AbsoluteFill style={{width: W, height: H}}>
+    <AbsoluteFill>
       <Backdrop f={f} />
       <Slam f={f} />
       <Tag f={f} />
