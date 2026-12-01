@@ -12,7 +12,7 @@ import type { LandingVariant } from "@/landing-variants/types";
 import { PROMO_EVENTS } from "@/landing-variants/template/BlackFriday";
 
 /**
- * Cyber Monday and Christmas variants wrap the Black Friday variants: same
+ * Cyber Monday, Christmas and Holiday variants wrap the Black Friday variants: same
  * layout, offers and codes, with only the event name and end date swapped.
  * Every page must render the right event name, never "Black Friday", and keep
  * the offer codes.
@@ -41,6 +41,11 @@ async function render(variant: LandingVariant): Promise<string> {
   return renderToString(createElement(RouterProvider, { router }));
 }
 
+const hd = import.meta.glob<{ variant: LandingVariant }>(
+  "../../landing-variants/*/v[0-9]-holiday.tsx",
+  { eager: true },
+);
+
 const pageOf = (p: string) => p.split("/").at(-2)!;
 const textOf = (html: string) =>
   html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -48,6 +53,7 @@ const textOf = (html: string) =>
 describe.each([
   ["cyber-monday", cm],
   ["christmas", xm],
+  ["holiday", hd],
 ] as const)("%s variants", (eventId, mods) => {
   const ev = PROMO_EVENTS[eventId];
 
@@ -82,6 +88,14 @@ describe.each([
       );
       expect(text).toContain(ev.name);
       expect(text).not.toMatch(/Black Friday/);
+      if (eventId === "holiday") {
+        // No trace of another event anywhere, including attributes.
+        const html = await render(mod.variant);
+        expect(text).not.toMatch(/December|Dec\.? 1\b/);
+        expect(html).not.toMatch(
+          /black[\s_-]?friday|cyber[\s_-]?monday|bfcm|thanksgiving/i,
+        );
+      }
       expect(text).not.toContain("—");
       // Same offers and codes as the Black Friday variant.
       const codes =

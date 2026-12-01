@@ -52,7 +52,11 @@ export const BLACK_FRIDAY_ENDS_LABEL = "December 1";
  * headlines and copy, the end date, and the gradient on the name. Event
  * variants wrap a Black Friday variant with `withPromoEvent`.
  */
-export type PromoEventId = "black-friday" | "cyber-monday" | "christmas";
+export type PromoEventId =
+  | "black-friday"
+  | "cyber-monday"
+  | "christmas"
+  | "holiday";
 
 export type PromoEvent = {
   id: PromoEventId;
@@ -84,6 +88,12 @@ export const PROMO_EVENTS: Record<PromoEventId, PromoEvent> = {
     name: "Christmas",
     // Matt gave no Christmas end date (2026-11-20); confirm before launch.
     endsLabel: "December 25",
+    gradient: BF_GOLD_GRADIENT,
+  },
+  holiday: {
+    id: "holiday",
+    name: "Holiday",
+    endsLabel: "January 15",
     gradient: BF_GOLD_GRADIENT,
   },
 };
