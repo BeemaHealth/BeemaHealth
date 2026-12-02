@@ -199,5 +199,20 @@
     "text": "Beema Health's partner pharmacies ship compounded tirzepatide ready to use in the vial, so patients do not mix a powder at home; mixing a powder yourself leaves more room for dosing mistakes.",
     "source": "Matt Aertker, 2026-11-24 (blog-autopilot interview answer 2). Needs confirmation that this applies to every current pharmacy partner.",
     "status": "verified_by_matt"
+  },
+  "sil_tad_half_life": {
+    "text": "Sildenafil's half-life is about 2.6 to 3.7 hours; tadalafil's is about 17.5 hours. Half-life is the time the body takes to clear half of a dose.",
+    "source": "EAU guideline on erectile dysfunction and the generic sildenafil and tadalafil DailyMed labels, as cited in the sildenafil-vs-tadalafil blog article (checked 2026-12-01)",
+    "status": "verified"
+  },
+  "sil_tad_dosing_schedule": {
+    "text": "Sildenafil is taken as needed; tadalafil can be taken as needed or as a lower once-daily dose.",
+    "source": "Generic sildenafil and tadalafil DailyMed labels, as cited in the sildenafil-vs-tadalafil blog article",
+    "status": "verified"
+  },
+  "sil_tad_provider_review": {
+    "text": "The patient chooses which product to ask about; a licensed provider reviews the health history and prescribes that product only if appropriate. Prescribing is never guaranteed.",
+    "source": "Matt, 2026-12-01 (approved description of the Beema Health flow for the blog article)",
+    "status": "verified_by_matt"
   }
 }

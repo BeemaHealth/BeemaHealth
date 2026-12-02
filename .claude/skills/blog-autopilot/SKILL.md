@@ -206,9 +206,19 @@ Slack DM (his own user, never a channel, never anyone else) containing ready
 to paste posts for every platform he shares on, so he can share the article.
 
 - Platforms: Instagram, Facebook, X, Threads, TikTok, YouTube (Shorts
-  description), LinkedIn. One block per platform, each labelled, in a
-  copyable form. Respect limits: X under 280 characters (a URL counts 23),
+  description), LinkedIn, and Google Business Profile (GBP; added
+  2026-12-02, Matt). One block per platform, each labelled, in a copyable
+  form. Never leave GBP out of the message or the video's Slack DM. Respect
+  limits: X under 280 characters (a URL counts 23),
   Instagram/Facebook/Threads under 500 with hashtags, LinkedIn can be longer.
+  GBP: a plain-text "update" post of about 150 to 300 words (hard limit 1,500
+  characters), no hashtags, no phone number in the text, and a separate
+  "Learn more" button link that goes to the article. Write it as a short
+  local-business update (what question the article answers, one or two
+  supported facts, the disclosure line), not a copy of the Instagram caption.
+  Per `docs/features/analytics.md`, GBP posts get their own UTM link: generate
+  it with `npm run utm` (see that doc) and give Matt that URL for the button,
+  and say in the message which URL is the tracked one.
 - Link: the production URL `https://beemahealth.com/blogs/<slug>/` (note in
   the message that the page is not live until Matt deploys, so he should not
   post before it is).
