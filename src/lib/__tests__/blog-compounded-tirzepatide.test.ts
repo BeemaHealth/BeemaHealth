@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { getArticle, listArticles } from "@/content/blog/articles";
 import { article } from "@/content/blog/articles/compounded-tirzepatide-vs-brand-name";
 import { segmentBlogBlocks } from "@/content/blog/faq";
-import { plainBlogText } from "@/content/blog/parse";
+import { plainBlogTableText, plainBlogText } from "@/content/blog/parse";
 import type { BlogBlock } from "@/content/blog/types";
 import { blogArticleJsonLd, blogFaqItems } from "@/lib/blog-seo";
 import {
@@ -32,6 +32,7 @@ function blocksText(blocks: readonly BlogBlock[]): string {
       if (block.type === "paragraph") return plainBlogText(block.inlines);
       if (block.type === "image") return block.alt;
       if (block.type === "chart") return "";
+      if (block.type === "table") return plainBlogTableText(block);
       return block.items.map((item) => plainBlogText(item)).join("\n");
     })
     .join("\n");

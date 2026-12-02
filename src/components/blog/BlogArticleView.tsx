@@ -8,11 +8,16 @@ import {
 } from "@/components/ui/accordion";
 import { BlogWeightChart } from "@/components/blog/BlogWeightChart";
 import { BlogRichText } from "@/components/blog/BlogRichText";
+import { BlogTable } from "@/components/blog/BlogTable";
 import { PreferredSourceButton } from "@/components/learn/PreferredSourceButton";
 import { MarketingLayout } from "@/components/site/MarketingLayout";
 import { getBlogChart } from "@/content/blog/charts";
 import { segmentBlogBlocks } from "@/content/blog/faq";
-import { blogHeadingId, plainBlogText } from "@/content/blog/parse";
+import {
+  blogHeadingId,
+  plainBlogTableText,
+  plainBlogText,
+} from "@/content/blog/parse";
 import {
   BLOG_INDEX_PATH,
   blogImageFile,
@@ -40,6 +45,7 @@ function readingMinutes(blocks: readonly BlogBlock[]): number {
       if (block.type === "heading") return block.text;
       if (block.type === "paragraph") return plainBlogText(block.inlines);
       if (block.type === "image" || block.type === "chart") return "";
+      if (block.type === "table") return plainBlogTableText(block);
       return block.items.map((item) => plainBlogText(item)).join(" ");
     })
     .join(" ")
@@ -170,6 +176,9 @@ export function BlogArticleView({ article }: { article: BlogArticle }) {
                   />
                 </figure>
               );
+            }
+            if (block.type === "table") {
+              return <BlogTable key={index} block={block} />;
             }
             if (block.type === "list") {
               return (

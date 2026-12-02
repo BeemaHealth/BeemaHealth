@@ -42,6 +42,36 @@ export function ul(...items: string[]): BlogBlock {
   };
 }
 
+/**
+ * Comparison table. Follows Google's developer style guide: use it for data
+ * with three or more related pieces per item, introduce it with a full
+ * sentence in the preceding paragraph, give it clear column headings and a
+ * caption. The first column is the row header (`th scope="row"`). Cells take
+ * the same inline `**bold**` and `[label](href)` as paragraphs.
+ */
+export function table(
+  caption: string,
+  headers: string[],
+  rows: string[][],
+): BlogBlock {
+  if (headers.length < 2) throw new Error("Blog table needs 2+ columns");
+  if (rows.length === 0) throw new Error("Blog table needs at least one row");
+  for (const row of rows) {
+    if (row.length !== headers.length) {
+      throw new Error(
+        `Blog table row has ${row.length} cells, expected ${headers.length}`,
+      );
+    }
+  }
+  const cell = (text: string) => parseInlines(requireText(text, "table cell"));
+  return {
+    type: "table",
+    caption: requireText(caption, "table caption"),
+    headers: headers.map(cell),
+    rows: rows.map((row) => row.map(cell)),
+  };
+}
+
 /** `src` is the base path without size suffix or extension. Dimensions prevent layout shift. */
 export function img(
   src: string,

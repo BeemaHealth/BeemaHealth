@@ -1,9 +1,20 @@
-import type { BlogInline } from "@/content/blog/types";
+import type { BlogBlock, BlogInline } from "@/content/blog/types";
 
 export function plainBlogText(inlines: readonly BlogInline[]): string {
   return inlines
     .map((inline) => (inline.type === "link" ? inline.label : inline.value))
     .join("");
+}
+
+/** Plain text of a table block: caption, headers, then every cell. */
+export function plainBlogTableText(
+  block: Extract<BlogBlock, { type: "table" }>,
+): string {
+  return [
+    block.caption,
+    ...block.headers.map((cell) => plainBlogText(cell)),
+    ...block.rows.flat().map((cell) => plainBlogText(cell)),
+  ].join("\n");
 }
 
 export function blogHeadingId(text: string): string {

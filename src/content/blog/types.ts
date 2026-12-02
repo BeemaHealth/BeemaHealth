@@ -17,6 +17,14 @@ export type BlogBlock =
   | { type: "paragraph"; inlines: BlogInline[]; disclaimer: boolean }
   | { type: "list"; items: BlogInline[][] }
   | {
+      type: "table";
+      /** Rendered as the visible <caption>; also the accessible name. */
+      caption: string;
+      /** Column headers. The first column is the row header (th scope=row). */
+      headers: BlogInline[][];
+      rows: BlogInline[][][];
+    }
+  | {
       type: "image";
       /** Base path without size suffix or extension, e.g. /images/blog/name. */
       src: string;
