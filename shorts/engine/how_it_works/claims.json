@@ -12,7 +12,7 @@
   },
   "hiw_pharmacy_ships": {
     "text": "If prescribed, a licensed pharmacy prepares and ships the medication, with status updates.",
-    "source": "Live copy: src/components/site/HowItWorksSteps.tsx step 3 ('If approved, your prescription moves to a 503A-licensed pharmacy and ships to your door, with status updates the whole way'). The video says 'licensed pharmacy' (Matt's brief), not '503A'.",
+    "source": "Live copy: src/components/site/HowItWorksSteps.tsx step 3 ('If approved, your prescription moves to a 503A and licensed pharmacy and ships to your door, with status updates the whole way'). The video says 'licensed pharmacy' (Matt's brief), not '503A'.",
     "status": "verified"
   },
   "hiw_status_labels": {

@@ -47,7 +47,7 @@ export const article: LearnArticle = {
     {
       question: "What is the sildenafil + tadalafil + oxytocin combination?",
       answer:
-        "It's a compounded formulation combining three ingredients, sildenafil, tadalafil, and oxytocin, into a single dose prepared at an FDA-registered 503B outsourcing facility. It is not a fixed-dose product approved by the FDA - no pharmaceutical manufacturer sells this three-ingredient combination as a single commercial product.",
+        "It's a compounded formulation combining three ingredients, sildenafil, tadalafil, and oxytocin, into a single dose prepared at a licensed 503A compounding pharmacy. It is not a fixed-dose product approved by the FDA - no pharmaceutical manufacturer sells this three-ingredient combination as a single commercial product.",
     },
     {
       question: "Does oxytocin help erectile dysfunction?",
@@ -76,7 +76,7 @@ export const article: LearnArticle = {
       id: "what-it-is",
       heading: "What this combination formulation is",
       body: [
-        "This is a compounded formulation combining sildenafil, tadalafil, and oxytocin, prepared at an FDA-registered 503B outsourcing facility, as an orally dissolving tablet (ODT) that dissolves in the mouth rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.",
+        "This is a compounded formulation combining sildenafil, tadalafil, and oxytocin, prepared at a licensed 503A compounding pharmacy, as an orally dissolving tablet (ODT) that dissolves in the mouth rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.",
         "Beema Health markets this specific formulation, sildenafil 50 mg combined with tadalafil 20 mg and oxytocin 125 IU, as one of its two ED Mints options - the other being a lower-dose tadalafil + sildenafil RDT without oxytocin.",
       ],
     },

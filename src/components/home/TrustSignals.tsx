@@ -20,7 +20,7 @@ const PILLARS = [
   {
     icon: Stethoscope,
     title: "Reliable Care by Clinicians",
-    text: "A licensed provider looks over each intake and decides if treatment fits your health. Compounded medications are prepared by USA 503A-licensed pharmacies.",
+    text: "A licensed provider looks over each intake and decides if treatment fits your health. Compounded medications are prepared by USA 503A and licensed pharmacies.",
   },
   {
     icon: Headset,

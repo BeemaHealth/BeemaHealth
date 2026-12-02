@@ -42,7 +42,7 @@ export const article: LearnArticle = {
     {
       question: "What is a tadalafil + sildenafil combination tablet?",
       answer:
-        "It's a compounded formulation that combines both active ingredients, tadalafil and sildenafil, into a single dose prepared at an FDA-registered 503B outsourcing facility. It is not a fixed-dose product approved by the FDA - no pharmaceutical manufacturer sells a tadalafil-plus-sildenafil tablet as a single commercial product. Individual ingredient information (mechanism, dosing ranges, side effects) comes from the separate FDA labels for single-ingredient tadalafil and sildenafil products.",
+        "It's a compounded formulation that combines both active ingredients, tadalafil and sildenafil, into a single dose prepared at a licensed 503A compounding pharmacy. It is not a fixed-dose product approved by the FDA - no pharmaceutical manufacturer sells a tadalafil-plus-sildenafil tablet as a single commercial product. Individual ingredient information (mechanism, dosing ranges, side effects) comes from the separate FDA labels for single-ingredient tadalafil and sildenafil products.",
     },
     {
       question: "Why combine two ED medications into one tablet?",
@@ -71,7 +71,7 @@ export const article: LearnArticle = {
       id: "what-it-is",
       heading: "What this combination formulation is",
       body: [
-        "This is a compounded formulation combining tadalafil and sildenafil, prepared at an FDA-registered 503B outsourcing facility, as a rapidly dissolving tablet (RDT) that dissolves under the tongue rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.",
+        "This is a compounded formulation combining tadalafil and sildenafil, prepared at a licensed 503A compounding pharmacy, as a rapidly dissolving tablet (RDT) that dissolves under the tongue rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.",
         "Beema Health markets this specific formulation, tadalafil 12 mg combined with sildenafil 60 mg, as one of its two ED Mints options.",
       ],
     },

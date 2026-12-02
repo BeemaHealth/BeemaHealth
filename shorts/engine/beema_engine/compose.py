@@ -59,7 +59,7 @@ def build_package(product, hook_id, meat_id, cta_id, fmt="organic", aspect="9x16
         segs.append({"id": "disc", "kind": "disc", "text": disc, "visual": {"type": "endcard", "bg": "ink"}, "screen": None, "emph": []})
     claims = list(meat["claims"]) + list(cta.get("claims") or [])
     if _no_charge(P) and fmt != "ad": claims.append("no_charge_if_not_prescribed")
-    if extra_ed_mints_mention: claims.append("mints_503b")
+    if extra_ed_mints_mention: claims.append("mints_503a")
     flags = [f for f in meat["review_flags"] if f != "compounded_disclosure_required"] + ([hook["review"]] if hook.get("review") else []) + (["price_dependent"] if hook["price_dependent"] or meat["price_dependent"] else [])
     cfg = config()
     disc_lines = ["Prescription required", "Prescribing is never guaranteed"]

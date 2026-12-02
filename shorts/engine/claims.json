@@ -30,8 +30,8 @@
     "source": "src/lib/compounded-disclosure.ts (corrected 2026-09-03 per Matt)",
     "status": "verified_by_matt"
   },
-  "mints_503b": {
-    "text": "ED Mints are compounded at an FDA-registered 503B outsourcing facility and are not FDA-approved.",
+  "mints_503a": {
+    "text": "ED Mints are compounded at a licensed 503A compounding pharmacy and are not FDA-approved.",
     "source": "src/lib/compounded-disclosure.ts COMPOUNDED_ED_MINTS_REQUIRED",
     "status": "verified_by_matt"
   },

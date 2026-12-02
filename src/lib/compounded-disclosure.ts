@@ -12,15 +12,15 @@ export const COMPOUNDED_TIRZ_REQUIRED =
 export const COMPOUNDED_DISCLOSURE = `${COMPOUNDED_SEMA_REQUIRED} ${COMPOUNDED_TIRZ_REQUIRED}`;
 
 /**
- * Updated 2026-09-03 (per Matt) to note the FDA-registered 503B outsourcing
- * facility - a real, verifiable fact distinct from an FDA drug approval.
+ * Updated 2026-09-03 (per Matt) to note the licensed 503A compounding pharmacy
+ * - a real, verifiable fact distinct from an FDA drug approval.
  * The formulations themselves remain compounded and not FDA-approved (no
  * NDA/ANDA exists for a fixed-dose tadalafil+sildenafil, or +oxytocin,
- * tablet) - do not drop that disclosure just because the facility is
- * FDA-registered.
+ * tablet) - do not drop that disclosure just because the pharmacy
+ * is licensed.
  */
 export const COMPOUNDED_ED_MINTS_REQUIRED =
-  "Beema Health's ED Mints formulations are compounded at an FDA-registered 503B outsourcing facility. They are not FDA-approved and are considered only when legally available and clinically appropriate.";
+  "Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.";
 
 /**
  * Beema Health's tadalafil and sildenafil are the FDA-approved generic versions of

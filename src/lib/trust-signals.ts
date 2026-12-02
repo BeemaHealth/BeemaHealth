@@ -46,7 +46,7 @@ export const TRUST_SIGNALS: TrustSignal[] = [
   },
   {
     icon: Factory,
-    label: "USA 503A-licensed pharmacies",
+    label: "USA 503A and licensed pharmacies",
     detail: "Compounded in licensed U.S. pharmacies.",
   },
 ];

@@ -111,6 +111,11 @@ export function ProductPlansDialog({
                 </ul>
               </div>
             ))}
+            {pricing.pillScheduleNote ? (
+              <p className="rounded-2xl bg-primary-soft p-4 text-sm leading-relaxed text-foreground">
+                {pricing.pillScheduleNote}
+              </p>
+            ) : null}
           </div>
 
           {/* Pinned to the bottom of the full-screen sheet so it sits in thumb reach on a phone. */}

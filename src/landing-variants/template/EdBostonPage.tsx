@@ -722,8 +722,8 @@ export function EdMintsBostonNewPage({
       pagePath={nationwide ? "/ed-mints/" : "/ed-mints-boston/"}
       hero={heroProps}
       proofStats={statsFor({
-        value: "503A/B",
-        label: "FDA-registered outsourcing pharmacies",
+        value: "503A",
+        label: "Licensed compounding pharmacy",
         stars: false,
       })}
       howItWorksTitle="How Beema Health's ED Mints care works"
@@ -800,7 +800,7 @@ export function EdMintsBostonNewPage({
               <p>
                 Beema Health offers two ED Mints formulations, each a
                 combination not sold as a single commercial product and prepared
-                at an FDA-registered 503B outsourcing facility. These
+                at a licensed 503A compounding pharmacy. These
                 formulations are not FDA-approved and are considered only when
                 legally available and clinically appropriate. Which option, if
                 any, may be appropriate for you is a decision your licensed
@@ -829,7 +829,7 @@ export function EdMintsBostonNewPage({
               {
                 icon: HeartPulse,
                 title: "Prescription medical care",
-                body: "These formulations are prescription products and aren't appropriate for everyone, including people on certain nitrate medications or with certain cardiovascular conditions. They are compounded at an FDA-registered 503B outsourcing facility, not FDA-approved, and considered only when legally available and clinically appropriate.",
+                body: "These formulations are prescription products and aren't appropriate for everyone, including people on certain nitrate medications or with certain cardiovascular conditions. They are compounded at a licensed 503A compounding pharmacy, not FDA-approved, and considered only when legally available and clinically appropriate.",
               },
               {
                 icon: HeartPulse,

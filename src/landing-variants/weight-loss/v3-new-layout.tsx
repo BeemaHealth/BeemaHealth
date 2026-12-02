@@ -278,7 +278,7 @@ function WeightLossNewLayout() {
           {
             icon: Pill,
             title: "Medication",
-            body: "Compounded in a U.S. 503A-licensed pharmacy.",
+            body: "Compounded in a U.S. 503A and licensed pharmacy.",
           },
           {
             icon: HeartPulse,

@@ -248,8 +248,10 @@ export const BLACK_FRIDAY_OFFERS = {
 
 /**
  * Per-pill price on the lowest-dose 3-month plan, before and after the
- * sildenafil/tadalafil code. Pills are priced as one a day, so a deal under
- * $1 reads "Less than $1 a day" (same bar as simplePerDaySentence).
+ * sildenafil/tadalafil code. A per-pill deal under $1 reads "Less than $1 a
+ * day", which stays true because the 16/48-pill plans are taken about every
+ * other day, not daily (see edEveryOtherDayNote()); same bar as
+ * simplePerDaySentence.
  */
 export function edBfPerPill(product: "sildenafil" | "tadalafil"): {
   regular: string;

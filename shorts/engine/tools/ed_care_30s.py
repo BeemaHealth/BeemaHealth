@@ -39,7 +39,7 @@ BEATS[0]["visual"] = {**W3, "texts": TEXTS_3D}            # every string drawn i
 CAPTION_BODY = ("Three options, one online process. Sildenafil and tadalafil tablets are FDA-approved generics. ED Mints are compounded "
                 "and not FDA-approved. A licensed provider reviews your history and decides if any of them is appropriate for you.")
 MEAT = {"id": "EDC-M1", "product": PRODUCT, "title": "ED care without the waiting room", "style": "world3d_story", "beats": BEATS,
-        "caption_bodies": [CAPTION_BODY], "claims": ["generic_fda_approved", "mints_503b", "process", "ed_private_discreet_delivery"],
+        "caption_bodies": [CAPTION_BODY], "claims": ["generic_fda_approved", "mints_503a", "process", "ed_private_discreet_delivery"],
         "review_flags": [
             "multi_product_video: sildenafil + tadalafil (FDA-approved generics) and compounded ED Mints in one video; confirm the generic vs compounded differentiation reads clearly in voice, chips and end card",
             "private_delivery_unverified: 'Private' overlay and the doorstep box imply discreet shipping; no Beema page says packaging is plain or unbranded; confirm with Bask/pharmacy before posting",

@@ -53,6 +53,8 @@ export type SimpleCompoundedPricing = {
    * describe the lowest dose.
    */
   doses?: readonly EdDosePlan[];
+  /** Every-other-day explanation for ED pill plans; see edEveryOtherDayNote(). */
+  pillScheduleNote?: string;
 };
 
 function quarterlyPlan(
@@ -164,6 +166,12 @@ export type EdDosePlan = {
   dose: string;
   monthly: { tablets: number; usd: number };
   quarterly: { tablets: number; usd: number };
+  /**
+   * True when the fill is meant to be taken about every other day, not daily
+   * (2026-12-02, per Matt): 16 pills last the 1-month plan and 48 last the
+   * 3-month plan. Plans without it (tadalafil 5mg, 30/90 pills) are daily.
+   */
+  everyOtherDay?: boolean;
 };
 
 /** Tadalafil (Health Warehouse), lowest dose first. */
@@ -177,11 +185,13 @@ export const ED_TADALAFIL_DOSE_PLANS: readonly EdDosePlan[] = [
     dose: "10mg",
     monthly: { tablets: 16, usd: 99 },
     quarterly: { tablets: 48, usd: 159 },
+    everyOtherDay: true,
   },
   {
     dose: "20mg",
     monthly: { tablets: 16, usd: 149 },
     quarterly: { tablets: 48, usd: 249 },
+    everyOtherDay: true,
   },
 ];
 
@@ -191,12 +201,34 @@ export const ED_SILDENAFIL_DOSE_PLANS: readonly EdDosePlan[] = [
     dose: "50mg or 100mg",
     monthly: { tablets: 16, usd: 89 },
     quarterly: { tablets: 48, usd: 129 },
+    everyOtherDay: true,
   },
 ];
 
+/**
+ * Explains why the 16-pill (1-month) and 48-pill (3-month) fills are not
+ * daily. Returns undefined when no plan is every-other-day. Counts come from
+ * the plans, never retyped. Shown wherever those pill counts or plan prices
+ * appear (plans popup, pricing FAQ).
+ */
+export function edEveryOtherDayNote(
+  plans: readonly EdDosePlan[],
+): string | undefined {
+  const eod = plans.filter((p) => p.everyOtherDay);
+  if (eod.length === 0) return undefined;
+  const { monthly, quarterly } = eod[0];
+  const scope =
+    eod.length < plans.length
+      ? `On the ${eod.map((p) => p.dose).join(" and ")} plans, the`
+      : "The";
+  return `${scope} 1-month plan includes ${monthly.tablets} pills and the 3-month plan includes ${quarterly.tablets}. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months.`;
+}
+
 function edPricing(plans: readonly EdDosePlan[]): SimpleCompoundedPricing {
   const lowest = plans[0];
+  const pillScheduleNote = edEveryOtherDayNote(plans);
   return {
+    ...(pillScheduleNote ? { pillScheduleNote } : {}),
     monthlyUsd: lowest.monthly.usd,
     quarterly: quarterlyPlan(lowest.quarterly.usd, lowest.monthly.usd),
     ...(plans.length > 1 ? { doses: plans } : {}),
@@ -417,14 +449,14 @@ export function simplePricingSentence(
     const quarterly = list(
       doses.map((d) => `${formatUsd(d.quarterly.usd)} for ${d.dose}`),
     );
-    return `${treatmentLabel} is ${monthly}. Quarterly plans are ${quarterly}, billed every 3 months (the ${doses[0].dose} plan works out to about ${formatUsd(q.monthlyEquivalentUsd)}/mo, saving ${formatUsd(q.savingsUsd)} vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee.`;
+    return `${treatmentLabel} is ${monthly}. Quarterly plans are ${quarterly}, billed every 3 months (the ${doses[0].dose} plan works out to about ${formatUsd(q.monthlyEquivalentUsd)}/mo, saving ${formatUsd(q.savingsUsd)} vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee.${pricing.pillScheduleNote ? ` ${pricing.pillScheduleNote}` : ""}`;
   }
   const monthlySentence = `${treatmentLabel} is ${formatUsd(pricing.monthlyUsd)}/month.`;
   if (!pricing.quarterly) {
     return `${monthlySentence} That's all-inclusive cash-pay pricing with no separate platform membership fee.`;
   }
   const q = pricing.quarterly;
-  return `${monthlySentence} A quarterly plan is ${formatUsd(q.totalUsd)} total, billed every 3 months (about ${formatUsd(q.monthlyEquivalentUsd)}/mo, saving ${formatUsd(q.savingsUsd)} vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee.`;
+  return `${monthlySentence} A quarterly plan is ${formatUsd(q.totalUsd)} total, billed every 3 months (about ${formatUsd(q.monthlyEquivalentUsd)}/mo, saving ${formatUsd(q.savingsUsd)} vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee.${pricing.pillScheduleNote ? ` ${pricing.pillScheduleNote}` : ""}`;
 }
 
 /** Whitelist of every USD amount these 5 products' pricing can explain - mirrors listKnownPricingUsdAmounts() in medication-pricing.ts. */

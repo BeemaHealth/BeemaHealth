@@ -16,7 +16,7 @@ HOOKS = [
  H("what", "There are two ED Mints formulations. Here's the difference."),
  H("what", "What does 'compounded' actually mean?"),
  H("what", "Compounded, not FDA-approved. Here's what that means for you."),
- H("what", "A 503B outsourcing facility makes these. Why does that matter?"),
+ H("what", "A 503A compounding pharmacy makes these. Why does that matter?"),
  H("honest", "Here's the honest difference between ED Mints and regular tablets."),
  H("honest", "Mints aren't for everyone. Here's how a provider decides."),
  H("honest", "Tablets are FDA-approved generics. Mints are compounded. Both are explained here."),
@@ -61,30 +61,30 @@ MEATS = [
    beat("ED Mints are compounded tablets that dissolve under the tongue. No water needed.", {"type":"product","bg":"cream","tags":["ED Mints","Compounded"]}, "Dissolves under the tongue", ["dissolve"]),
    beat("They combine sildenafil and tadalafil, two medicines from the PDE5 inhibitor family.", {"type":"diagram","preset":"pde5_flow","stage":"blocked","bg":"ink"}, "PDE5 inhibitors", ["PDE5"]),
    beat("They're compounded at an FDA-registered facility, but they are not FDA-approved. A provider decides if they're appropriate.", {"type":"warn","title":"Compounded. Not FDA-approved.","bg":"cream"}, "Not FDA-approved", ["not FDA-approved"]),
- ], ["ED Mints are compounded dissolving tablets with sildenafil and tadalafil. They are not FDA-approved. A provider decides if they're appropriate."], ["mints_503b","pde5_mechanism"], ["compounded_disclosure_required","formulation_accuracy: one formulation also contains oxytocin"]),
+ ], ["ED Mints are compounded dissolving tablets with sildenafil and tadalafil. They are not FDA-approved. A provider decides if they're appropriate."], ["mints_503a","pde5_mechanism"], ["compounded_disclosure_required","formulation_accuracy: one formulation also contains oxytocin"]),
  meat("M2", "Why dissolve?", "explainer", [
    beat("Most ED medicine is a swallowed tablet.", {"type":"product","bg":"honey","tags":["Tablet"]}, "Usually a swallowed tablet", ["swallowed"]),
    beat("ED Mints dissolve under the tongue instead. No water, nothing to swallow.", {"type":"product","bg":"cream","tags":["ED Mints"]}, "Dissolves instead", ["dissolve"]),
    beat("It's a different way to take the medicine. It isn't a promise of different results.", {"type":"kinetic","bg":"ink"}, None, ["isn't a promise"]),
    beat("They're compounded, not FDA-approved, and your provider decides if they fit.", {"type":"warn","title":"Compounded. Not FDA-approved.","bg":"cream"}, "Not FDA-approved", ["not FDA-approved"]),
- ], ["A dissolving tablet is a different way to take the medicine, not a promise of different results. Compounded, not FDA-approved."], ["mints_503b"], ["compounded_disclosure_required","no_absorption_or_speed_claims"]),
+ ], ["A dissolving tablet is a different way to take the medicine, not a promise of different results. Compounded, not FDA-approved."], ["mints_503a"], ["compounded_disclosure_required","no_absorption_or_speed_claims"]),
  meat("M3", "How to get ED Mints", "process", [
    beat("Start with a secure health questionnaire for the formulation you're curious about.", {"type":"steps","items":_ST,"reveal":1,"bg":"cream"}, "Questionnaire", ["questionnaire"]),
    beat("A licensed provider reviews it and decides if ED Mints are appropriate.", {"type":"steps","items":_ST,"reveal":2,"bg":"cream"}, "Provider review", ["provider"]),
    beat("If they are, a pharmacy prepares and ships them. Prescribing is never guaranteed.", {"type":"steps","items":_ST,"reveal":3,"bg":"cream"}, "Pharmacy ships", ["never guaranteed"]),
    beat("ED Mints are compounded and not FDA-approved.", {"type":"warn","title":"Compounded. Not FDA-approved.","bg":"ink"}, "Not FDA-approved", ["not FDA-approved"]),
- ], ["Questionnaire, provider review, pharmacy ships if appropriate. ED Mints are compounded and not FDA-approved."], ["process","mints_503b"], ["compounded_disclosure_required"]),
+ ], ["Questionnaire, provider review, pharmacy ships if appropriate. ED Mints are compounded and not FDA-approved."], ["process","mints_503a"], ["compounded_disclosure_required"]),
  meat("M4", "Mints versus tablets, honestly", "versus", [
    beat("Here's the honest difference between ED Mints and regular tablets.", {"type":"kinetic","bg":"ink"}, None, ["honest"]),
    beat("Beema Health's tadalafil and sildenafil tablets are FDA-approved generics.", {"type":"versus","myth":"Tablets","fact":"FDA-approved generics","labels":["Tadalafil, sildenafil","Status"],"bg":"cream"}, "Tablets", ["FDA-approved"]),
    beat("ED Mints are compounded. They dissolve under the tongue, and they are not FDA-approved.", {"type":"versus","myth":"ED Mints","fact":"Compounded, not FDA-approved","labels":["ED Mints","Status"],"bg":"cream"}, "Mints", ["not FDA-approved"]),
    beat("Your provider decides which one, if either, fits your health history.", {"type":"kinetic","bg":"honey"}, None, ["provider"]),
- ], ["Tablets are FDA-approved generics. ED Mints are compounded and not FDA-approved. Your provider decides which, if either."], ["generic_fda_approved","mints_503b"], ["compounded_disclosure_required","comparison_framing_review"]),
+ ], ["Tablets are FDA-approved generics. ED Mints are compounded and not FDA-approved. Your provider decides which, if either."], ["generic_fda_approved","mints_503a"], ["compounded_disclosure_required","comparison_framing_review"]),
  meat("M5", "Transparent price", "price", [
    beat("What do ED Mints cost? Let's be direct.", {"type":"kinetic","bg":"ink"}, None, ["cost"]),
    beat("A hundred and forty-nine dollars for a month, or a hundred and ninety-nine for three months.", {"type":"price","rows":[{"l":"1 month","v":"$149"},{"l":"3 months","v":"$199"}],"foot":"ED Mints, either formulation","bg":"cream"}, "Starting at $149", ["hundred and forty-nine"]),
    beat("It's cash pay with no insurance. ED Mints are compounded and not FDA-approved.", {"type":"warn","title":"Compounded. Not FDA-approved.","bg":"cream"}, "Not FDA-approved", ["not FDA-approved"]),
- ], ["ED Mints: $149 a month or $199 for three months. Cash pay. Compounded, not FDA-approved."], ["mints_503b"], ["price_dependent","compounded_disclosure_required"]),
+ ], ["ED Mints: $149 a month or $199 for three months. Cash pay. Compounded, not FDA-approved."], ["mints_503a"], ["price_dependent","compounded_disclosure_required"]),
 ]
 
 CTAS = [

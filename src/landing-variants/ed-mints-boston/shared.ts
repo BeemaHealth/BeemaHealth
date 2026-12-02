@@ -30,7 +30,7 @@ export const BOSTON_AREA_SERVED = [
 export const FAQ_ITEMS: TreatmentFaqItem[] = [
   {
     q: "What's the difference between the two ED Mints formulations?",
-    a: "Both are compounded combination formulations that dissolve under the tongue rather than being swallowed. One combines tadalafil and sildenafil at 12mg/60mg as a rapidly dissolving tablet (RDT); the other combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). Both are prepared at an FDA-registered 503B outsourcing facility and are not sold as single commercial products. Your licensed provider reviews your intake and recommends which option, if any, may be appropriate for your case; prescribing either is never guaranteed.",
+    a: "Both are compounded combination formulations that dissolve under the tongue rather than being swallowed. One combines tadalafil and sildenafil at 12mg/60mg as a rapidly dissolving tablet (RDT); the other combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). Both are prepared at a licensed 503A compounding pharmacy and are not sold as single commercial products. Your licensed provider reviews your intake and recommends which option, if any, may be appropriate for your case; prescribing either is never guaranteed.",
   },
   {
     q: "How do ED Mints work, and when should I take one?",
@@ -38,7 +38,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "Are ED Mints the same as generic Viagra or Cialis?",
-    a: "No. ED Mints are compounded, not FDA-approved, and are not the same product as any FDA-approved branded or generic medication, even when they share active ingredients. They're prepared at an FDA-registered 503B outsourcing facility as combination formulations not available as a single commercial product, and are considered only when legally available and clinically appropriate.",
+    a: "No. ED Mints are compounded, not FDA-approved, and are not the same product as any FDA-approved branded or generic medication, even when they share active ingredients. They're prepared at a licensed 503A compounding pharmacy as combination formulations not available as a single commercial product, and are considered only when legally available and clinically appropriate.",
   },
   {
     q: "How much do ED Mints cost through Beema Health?",

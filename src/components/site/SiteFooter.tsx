@@ -126,8 +126,8 @@ export function SiteFooter() {
               <HeaderLogo className="h-10" />
             </span>
             <p className="mt-4 text-sm leading-relaxed text-ink-foreground/70">
-              Medical care guided by independent medical professionals, USA
-              503A-licensed pharmacies, with transparent cash pricing, and
+              Medical care guided by independent medical professionals, USA 503A
+              and licensed pharmacies, with transparent cash pricing, and
               support designed for success.
             </p>
             <HoverLiftButton className="mt-6 block">

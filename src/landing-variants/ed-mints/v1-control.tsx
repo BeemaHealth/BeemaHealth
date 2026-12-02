@@ -162,8 +162,8 @@ function EdMintsControl() {
           </p>
           <p>
             Beema Health offers two ED Mints formulations, each a combination
-            not sold as a single commercial product and prepared at an
-            FDA-registered 503B outsourcing facility. These formulations are not
+            not sold as a single commercial product and prepared at a
+            licensed 503A compounding pharmacy. These formulations are not
             FDA-approved and are considered only when legally available and
             clinically appropriate. Which option, if any, may be appropriate for
             you is a decision your licensed provider makes individually.
@@ -261,7 +261,7 @@ function EdMintsControl() {
                   These formulations are prescription products and aren't
                   appropriate for everyone, including people on certain nitrate
                   medications or with certain cardiovascular conditions. They
-                  are compounded at an FDA-registered 503B outsourcing facility,
+                  are compounded at a licensed 503A compounding pharmacy,
                   not FDA-approved, and considered only when legally available
                   and clinically appropriate.
                 </p>

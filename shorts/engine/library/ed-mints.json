@@ -208,7 +208,7 @@
       "product": "ed-mints",
       "angle": "what",
       "kind": "question",
-      "text": "A 503B outsourcing facility makes these. Why does that matter?",
+      "text": "A 503A compounding pharmacy makes these. Why does that matter?",
       "words": 10,
       "est_seconds": 3.8,
       "price_dependent": false,
@@ -813,7 +813,7 @@
         "ED Mints are compounded dissolving tablets with sildenafil and tadalafil. They are not FDA-approved. A provider decides if they're appropriate."
       ],
       "claims": [
-        "mints_503b",
+        "mints_503a",
         "pde5_mechanism"
       ],
       "review_flags": [
@@ -891,7 +891,7 @@
         "A dissolving tablet is a different way to take the medicine, not a promise of different results. Compounded, not FDA-approved."
       ],
       "claims": [
-        "mints_503b"
+        "mints_503a"
       ],
       "review_flags": [
         "compounded_disclosure_required",
@@ -1008,7 +1008,7 @@
       ],
       "claims": [
         "process",
-        "mints_503b"
+        "mints_503a"
       ],
       "review_flags": [
         "compounded_disclosure_required"
@@ -1090,7 +1090,7 @@
       ],
       "claims": [
         "generic_fda_approved",
-        "mints_503b"
+        "mints_503a"
       ],
       "review_flags": [
         "compounded_disclosure_required",
@@ -1161,7 +1161,7 @@
         "ED Mints: $149 a month or $199 for three months. Cash pay. Compounded, not FDA-approved."
       ],
       "claims": [
-        "mints_503b"
+        "mints_503a"
       ],
       "review_flags": [
         "price_dependent",

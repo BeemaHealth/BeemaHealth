@@ -49,7 +49,7 @@
     {
       "id": "fda_approved_facility",
       "re": "fda[- ]approved (facility|pharmacy|lab|laboratory|manufacturer)",
-      "msg": "Do not call facilities FDA-approved. Use 'FDA-registered 503B outsourcing facility' only where verified."
+      "msg": "Do not call facilities FDA-approved. Use "licensed 503A compounding pharmacy" only where verified."
     },
     {
       "id": "legit_overclaim",

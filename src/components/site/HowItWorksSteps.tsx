@@ -61,7 +61,7 @@ function buildSteps(pharmacy: PharmacyKind): Step[] {
     {
       icon: Truck,
       title: "Prescription approved, filled, and shipped",
-      blurb: `If approved, your prescription moves to a ${pharmacy === "generic" ? "licensed" : "503A-licensed"} pharmacy and ships to your door, with status updates the whole way.`,
+      blurb: `If approved, your prescription moves to a ${pharmacy === "generic" ? "licensed" : "503A and licensed"} pharmacy and ships to your door, with status updates the whole way.`,
     },
   ];
 }

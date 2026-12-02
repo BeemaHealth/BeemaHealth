@@ -2,6 +2,7 @@ import {
   ED_MINTS_RDT_PRICING,
   ED_SILDENAFIL_DOSE_PLANS,
   ED_TADALAFIL_DOSE_PLANS,
+  edEveryOtherDayNote,
   type EdDosePlan,
 } from "@/lib/simple-treatment-pricing";
 
@@ -25,10 +26,14 @@ export type ProductPricing = {
   monthly: readonly PlanLine[];
   /** Optional per-month equivalent shown beside the 3-month plan. */
   quarterlyPerMonthUsd?: number;
+  /** Every-other-day explanation for the pill counts, when they apply. */
+  pillScheduleNote?: string;
 };
 
 function fromDosePlans(plans: readonly EdDosePlan[]): ProductPricing {
+  const pillScheduleNote = edEveryOtherDayNote(plans);
   return {
+    ...(pillScheduleNote ? { pillScheduleNote } : {}),
     quarterly: plans.map((p) => ({
       dose: p.dose,
       tablets: p.quarterly.tablets,
