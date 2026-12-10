@@ -89,7 +89,7 @@ const camAt = (keys: Key[], tg: number) => {
   const pos: V3 = [look[0] + d * Math.cos(el) * Math.sin(az), look[1] + d * Math.sin(el), look[2] + d * Math.cos(el) * Math.cos(az)];
   return {pos, look};
 };
-const Rig: React.FC<{pos: V3; look: V3; dy: number; W: number; H: number}> = ({pos, look, dy, W, H}) => {
+export const Rig: React.FC<{pos: V3; look: V3; dy: number; W: number; H: number}> = ({pos, look, dy, W, H}) => {
   const {camera} = useThree(); const c = camera as THREE.PerspectiveCamera;
   c.position.set(...pos); c.lookAt(...look); c.setViewOffset(W, H, 0, dy, W, H); c.updateProjectionMatrix(); c.updateMatrixWorld();
   return null;
@@ -112,12 +112,12 @@ const Chain: React.FC<{n: number; r: number; C: Record<string, string>; glow: nu
     </group>
   );
 };
-const Bill: React.FC<{text: string; at: V3; cam: V3; w?: number; h?: number; s?: number; o?: number; color?: string; bg?: string; ready: boolean}> = ({text, at, cam, w, h = 0.62, s = 1, o = 1, color = '#fff', bg = 'rgba(8,16,22,.82)', ready}) => {
+export const Bill: React.FC<{text: string; at: V3; cam: V3; w?: number; h?: number; s?: number; o?: number; color?: string; bg?: string; ready: boolean}> = ({text, at, cam, w, h = 0.62, s = 1, o = 1, color = '#fff', bg = 'rgba(8,16,22,.82)', ready}) => {
   const yaw = Math.atan2(cam[0] - at[0], cam[2] - at[2]);
   const ww = w ?? Math.min(4.6, 0.19 * text.length + 0.8);
   return <group position={at} rotation={[0, yaw, 0]}><Txt text={text} w={ww} h={h} s={s} o={o} color={color} bg={bg} border="#ffffff55" ready={ready} radius={0.3} /></group>;
 };
-const QMark: React.FC<{C: Record<string, string>; spin: number; s: number}> = ({C, spin, s}) => (
+export const QMark: React.FC<{C: Record<string, string>; spin: number; s: number}> = ({C, spin, s}) => (
   <group rotation={[0, spin, 0]} scale={s}>
     <mesh position={[0, 0.55, 0]} rotation={[0, 0, -0.5]}><torusGeometry args={[0.45, 0.14, 18, 40, Math.PI * 1.55]} /><meshStandardMaterial color={C.honeyLight} emissive={C.honey} emissiveIntensity={0.7} roughness={0.3} /></mesh>
     <mesh position={[0.05, -0.1, 0]}><cylinderGeometry args={[0.13, 0.13, 0.4, 16]} /><meshStandardMaterial color={C.honeyLight} emissive={C.honey} emissiveIntensity={0.7} /></mesh>
@@ -252,7 +252,7 @@ const Sign911: React.FC<SP> = ({tg, c, ready, cam}) => {
   );
 };
 
-const Stars: React.FC<{color: string}> = ({color}) => {
+export const Stars: React.FC<{color: string}> = ({color}) => {
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry(), a: number[] = [];
     for (let i = 0; i < 420; i++) { const r = 22 + ((i * 37) % 17), u = (((i * 97) % 360) * Math.PI) / 180, v = Math.acos(1 - ((i * 53) % 100) / 60 - 0.05); a.push(r * Math.sin(v) * Math.cos(u), r * Math.cos(v) * 0.8 + 6, r * Math.sin(v) * Math.sin(u)); }

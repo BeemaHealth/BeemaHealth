@@ -6,6 +6,7 @@ import {Chain3D} from './three';
 import {BuildScene, OriginScene, Cues} from './story3d';
 import {StageScene, StageSpec} from './stage3d';
 import {PeptideWorld} from './world3d';
+import {RxPathWorld} from './world_rx';
 import {GutMsgScene, ReceptorScene, AppetiteScene, CompoundScene, FdaScene, ProviderScene, NoChargeScene, BalanceScene, RadioScene, Glp1KeyScene, CentersScene, BeltScene} from './scenes3d';
 
 const METAPHOR_SCENES: Record<string, React.FC<{w: number; h: number; t: number; T: Cues; C: Record<string, string>; v?: Record<string, unknown>}>> = {gutmsg: GutMsgScene, receptors: ReceptorScene, appetite: AppetiteScene, compound: CompoundScene, fda: FdaScene, provider: ProviderScene, nocharge: NoChargeScene, balance: BalanceScene, radio: RadioScene, glp1key: Glp1KeyScene, centers: CentersScene, belt: BeltScene};
@@ -338,7 +339,8 @@ export const StageV: React.FC<VP> = ({seg, t, z, C, words}) => {
 /** One continuous 3D world for the whole video (all adjacent world3d segments are merged by Clip.tsx); the camera flies on the spoken words. */
 export const WorldV: React.FC<VP> = ({seg, t, z, C, words}) => {
   const dy = z.H / 2 - (z.vt + z.vb) / 2;       // slide the picture up so the action sits above the caption zone
-  return <div style={{position: 'absolute', left: 0, top: 0, width: z.W, height: z.H}}><PeptideWorld w={z.W} h={z.H} dy={dy} tg={seg.t0 + t} words={words} C={C} /></div>;
+  const World = seg.visual.world === 'rxpath' ? RxPathWorld : PeptideWorld;
+  return <div style={{position: 'absolute', left: 0, top: 0, width: z.W, height: z.H}}><World w={z.W} h={z.H} dy={dy} tg={seg.t0 + t} words={words} C={C} /></div>;
 };
 
 export const IsiV: React.FC<VP> = ({seg, t, dur, z, C, props}) => {

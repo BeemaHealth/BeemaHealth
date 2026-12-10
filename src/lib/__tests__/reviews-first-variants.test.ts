@@ -84,7 +84,9 @@ describe.each(Object.entries(drafts).map(([p, m]) => [pageOf(p), m.variant]))(
       const html = await render(draft);
       // "Your <event> code" is the heading of the big card.
       expect(html).not.toMatch(/>Your (<!-- -->)?Holiday/);
-      if (page !== "home") expect(html).toContain("Copy code");
+      // The hair-loss hub shows no copyable codes (removed 2026-12-10).
+      if (page === "hair-loss") expect(html).not.toContain("Copy code");
+      else if (page !== "home") expect(html).toContain("Copy code");
     });
 
     it("leaves the holiday page without the new blocks", async () => {
@@ -94,3 +96,13 @@ describe.each(Object.entries(drafts).map(([p, m]) => [pageOf(p), m.variant]))(
     });
   },
 );
+
+it("hair-loss Get Started buttons scroll to the formulations, not an intake", async () => {
+  const [, hairLoss] = Object.entries(drafts).find(
+    ([p]) => pageOf(p) === "hair-loss",
+  )!;
+  const html = await render(hairLoss.variant);
+  expect(html.match(/href="#hair-formulations"/g)).toHaveLength(2);
+  expect(html).toContain('id="hair-formulations"');
+  expect(html).not.toMatch(/cta_id=hair_(hero|footer)/);
+});

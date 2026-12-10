@@ -214,5 +214,10 @@
     "text": "The patient chooses which product to ask about; a licensed provider reviews the health history and prescribes that product only if appropriate. Prescribing is never guaranteed.",
     "source": "Matt, 2026-12-01 (approved description of the Beema Health flow for the blog article)",
     "status": "verified_by_matt"
+  },
+  "online_rx_warning_signs": {
+    "text": "A legitimate online service requires a prescription and a licensed clinician and pharmacy; sites that sell without a prescription or guarantee approval are warning signs.",
+    "source": "FDA, How to Buy Medicines Safely From an Online Pharmacy (https://www.fda.gov/consumers/consumer-updates/how-buy-medicines-safely-online-pharmacy), cited in the blog article, read 2026-12-10.",
+    "status": "verified"
   }
 }

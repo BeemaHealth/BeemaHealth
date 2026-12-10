@@ -5,6 +5,7 @@ import {
 } from "../template/PatientReviews";
 import { useReviewsFirst } from "../template/reviews-first";
 import { Link } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -31,7 +32,6 @@ import {
 } from "@/components/site/TreatmentPageBlocks";
 import { EASE_OUT, LineReveal } from "@/components/home/home-motion";
 import { Button } from "@/components/ui/button";
-import { CTA_IDS, resolveCta } from "@/lib/cta-ids";
 import {
   HAIRLOSS_FINASTERIDE_PRICING,
   HAIRLOSS_ORAL_MINOXIDIL_PRICING,
@@ -49,7 +49,6 @@ import type { LandingVariant } from "../types";
 import {
   BLACK_FRIDAY_OFFERS,
   BLACK_FRIDAY_PRODUCT_OFFERS,
-  BlackFridayHubOffers,
   BlackFridayText,
   type BlackFridayOffer,
 } from "../template/BlackFriday";
@@ -185,25 +184,19 @@ const BENEFITS = [
   },
 ];
 
+/** Hub "Get Started" buttons scroll here so the visitor picks a formulation. */
+const FORMULATIONS_ID = "hair-formulations";
+
+function scrollToFormulations(event: MouseEvent) {
+  event.preventDefault();
+  document
+    .getElementById(FORMULATIONS_ID)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function HairLossControl() {
   const reviewsFirst = useReviewsFirst();
-  const heroCta = resolveCta(CTA_IDS.hair_hero);
-  const footerCta = resolveCta(CTA_IDS.hair_footer);
   const reduceMotion = useReducedMotion();
-
-  const block1 = (
-    <>
-      <BlackFridayHubOffers
-        offers={[
-          {
-            ...BLACK_FRIDAY_PRODUCT_OFFERS.finasteride,
-            product: "finasteride or oral minoxidil",
-          },
-          BLACK_FRIDAY_PRODUCT_OFFERS.hairSprayMen,
-        ]}
-      />
-    </>
-  );
 
   return (
     <MarketingLayout>
@@ -250,13 +243,9 @@ function HairLossControl() {
           >
             <HoverLiftButton>
               <Button asChild size="xl">
-                <Link
-                  to={heroCta.to}
-                  search={heroCta.search}
-                  onClick={heroCta.onClick}
-                >
-                  {heroCta.label} <ArrowRight />
-                </Link>
+                <a href={`#${FORMULATIONS_ID}`} onClick={scrollToFormulations}>
+                  Get Started <ArrowRight />
+                </a>
               </Button>
             </HoverLiftButton>
             {reviewsFirst ? (
@@ -273,13 +262,13 @@ function HairLossControl() {
         <>
           <ReviewStrip />
           <PatientReviews />
-          {block1}
         </>
-      ) : (
-        <>{block1}</>
-      )}
+      ) : null}
 
-      <Section className="bg-muted/40 py-16 md:py-20">
+      <Section
+        id={FORMULATIONS_ID}
+        className="scroll-mt-20 bg-muted/40 py-16 md:py-20"
+      >
         <SectionHeading
           align="left"
           eyebrow="Choose your formulation"
@@ -420,13 +409,9 @@ function HairLossControl() {
                 size="xl"
                 className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
               >
-                <Link
-                  to={footerCta.to}
-                  search={footerCta.search}
-                  onClick={footerCta.onClick}
-                >
-                  {footerCta.label} <ArrowRight />
-                </Link>
+                <a href={`#${FORMULATIONS_ID}`} onClick={scrollToFormulations}>
+                  Get Started <ArrowRight />
+                </a>
               </Button>
             </HoverLiftButton>
           </div>

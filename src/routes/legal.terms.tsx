@@ -491,8 +491,9 @@ const SECTIONS: LegalSection[] = [
           </strong>{" "}
           Before Provider Review, a full refund is guaranteed. After Provider
           Review but before Shipment, a refund is guaranteed minus the disclosed
-          Provider consultation fee. After Shipment, the sale is final. See also
-          our{" "}
+          Provider consultation fee. If treatment is not prescribed, you are not
+          charged, including that fee. After Shipment, the sale is final. See
+          also our{" "}
           <Link
             to="/legal/refund/"
             className="text-foreground underline-offset-2 hover:underline"
@@ -544,10 +545,10 @@ const SECTIONS: LegalSection[] = [
             12.5 If treatment is not prescribed.
           </strong>{" "}
           If a Provider completes Provider Review and determines that a
-          prescription or requested treatment is not appropriate, the
-          medication, fulfillment, and shipping portions of the order will be
-          refunded. The disclosed Provider consultation or review fee remains
-          non-refundable because the clinical service was performed.
+          prescription or requested treatment is not appropriate, you will not
+          be charged for that order, including any Provider consultation or
+          review fee. Any amount already collected for that order will be
+          refunded.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
@@ -1271,7 +1272,7 @@ function TermsPage() {
       <Section>
         <LegalDocument
           title={`${LEGAL_BUSINESS_NAME} Terms of Service`}
-          lastUpdated="July 29, 2026"
+          lastUpdated="December 10, 2026"
           description="Beema Health coordinates access to independent healthcare Providers and other Care Partners. Beema Health does not practice medicine, nursing, or pharmacy. If you are experiencing a medical emergency, call 911 or seek immediate in-person emergency care."
           callout={
             <>
