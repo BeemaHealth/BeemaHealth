@@ -953,7 +953,8 @@ const COMPACT_ROWS = [
     to: "/bpc-157/",
     offer: BLACK_FRIDAY_PRODUCT_OFFERS.bpc157[1],
   },
-  { name: "GHK-Cu", to: "/ghk-cu/", offer: BLACK_FRIDAY_PRODUCT_OFFERS.ghkCu },
+  // Paused, see product-availability.ts:
+  // { name: "GHK-Cu", to: "/ghk-cu/", offer: BLACK_FRIDAY_PRODUCT_OFFERS.ghkCu },
 ] as const;
 
 function SmallCopyButton({ code }: { code: string }) {

@@ -156,8 +156,10 @@ const WELLNESS_ITEMS: NavItem[] = [
  */
 const PEPTIDES_ITEMS: NavItem[] = [
   { label: "BPC-157 Injections", to: "/bpc-157/" },
-  { label: "BPC-157 / TB-500 / GHK-Cu", to: "/bpc-157-tb-500-ghk-cu/" },
-  { label: "GHK-Cu", to: "/ghk-cu/" },
+  // Paused, see product-availability.ts:
+  // { label: "BPC-157 / TB-500 / GHK-Cu", to: "/bpc-157-tb-500-ghk-cu/" },
+  // Paused, see product-availability.ts:
+  // { label: "GHK-Cu", to: "/ghk-cu/" },
   { label: "MOTS-C", to: "/mots-c/" },
   { label: "Sermorelin", to: "/sermorelin/" },
 ];

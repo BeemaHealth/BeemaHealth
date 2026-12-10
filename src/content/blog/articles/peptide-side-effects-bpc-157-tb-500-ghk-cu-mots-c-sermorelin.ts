@@ -1,12 +1,9 @@
 import { defineArticle, h2, h3, p, ul } from "@/content/blog/build";
 
 /**
- * Educational article. Product links: /bpc-157/ (injection),
- * /ghk-cu/, /mots-c/, /sermorelin/. There is no
- * /tb-500/ page; TB-500 links to the combination page
- * (/bpc-157-tb-500-ghk-cu/). The October 2026 HHS interim policy covers
- * single-API products only, so counsel must confirm the combination before
- * deploy.
+ * Educational article. Product links: /bpc-157/ (injection), /mots-c/,
+ * /sermorelin/. GHK-Cu and the BPC-157 / TB-500 / GHK-Cu blend are paused
+ * (see product-availability.ts), so the article does not link or offer them.
  */
 export const article = defineArticle(
   {
@@ -64,7 +61,7 @@ export const article = defineArticle(
     ),
     h2("TB-500 side effects: why product identity matters"),
     p(
-      "TB-500 is commonly discussed in the context of wound healing and recovery. However, some articles blur the distinction between **TB-500**, a fragment associated with thymosin beta-4, and studies of **full-length thymosin beta-4**. Evidence about one substance or formulation cannot automatically be transferred to the other. Beema Health offers TB-500 only as part of a [combined BPC-157, TB-500, and GHK-Cu injection](/bpc-157-tb-500-ghk-cu/), and combinations have even less human safety research than single ingredients.",
+      "TB-500 is commonly discussed in the context of wound healing and recovery. However, some articles blur the distinction between **TB-500**, a fragment associated with thymosin beta-4, and studies of **full-length thymosin beta-4**. Evidence about one substance or formulation cannot automatically be transferred to the other. Combinations have even less human safety research than single ingredients.",
     ),
     p(
       "The FDA describes the substance it evaluated as **thymosin beta-4, fragment (LKKTETQ), also known as TB-500**. In its review, the FDA said it had not identified human exposure data for drug products containing that fragment. It highlighted possible immune responses related to aggregation or peptide impurities and said it lacked important information about human harm. See the [FDA's ingredient-specific assessment](https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks).",
@@ -82,7 +79,7 @@ export const article = defineArticle(
       "GHK-Cu side effects: topical and injectable use are different questions",
     ),
     p(
-      "GHK-Cu is a copper-binding peptide that appears in skincare research and some topical cosmetic products. Its interest in skin biology does not establish that **injecting** GHK-Cu is safe or effective. Beema Health offers [compounded GHK-Cu injections](/ghk-cu/), not a cosmetic serum.",
+      "GHK-Cu is a copper-binding peptide that appears in skincare research and some topical cosmetic products. Its interest in skin biology does not establish that **injecting** GHK-Cu is safe or effective.",
     ),
     h3("What about GHK-Cu creams or serums?"),
     p(

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import {
   canonicalUrl,
   breadcrumbJsonLd,
@@ -8,6 +8,10 @@ import {
 } from "@/lib/seo";
 import { trackPageViewed } from "@/lib/analytics";
 import { GHK_CU_PRICING } from "@/lib/simple-treatment-pricing";
+import {
+  GHK_CU_AVAILABLE,
+  PAUSED_PEPTIDE_FALLBACK_PATH,
+} from "@/lib/product-availability";
 import { LandingExperiment } from "@/landing-variants/runtime";
 import {
   TITLE,
@@ -17,6 +21,12 @@ import {
 } from "@/landing-variants/ghk-cu/shared";
 
 export const Route = createFileRoute("/ghk-cu")({
+  // Paused product (compliance): page code is kept, but nobody can reach it.
+  beforeLoad: () => {
+    if (!GHK_CU_AVAILABLE) {
+      throw redirect({ to: PAUSED_PEPTIDE_FALLBACK_PATH, replace: true });
+    }
+  },
   head: () => ({
     meta: [
       { title: TITLE },
