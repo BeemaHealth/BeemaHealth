@@ -73,6 +73,7 @@ import {
   PatientReviews,
   ReviewStrip,
 } from "../template/PatientReviews";
+import { MINT_PLAN_COMPARISONS } from "../ed-mints-boston/plan-comparison";
 import { useReviewsFirst } from "../template/reviews-first";
 
 /**
@@ -257,6 +258,22 @@ function IncludedCallout({
   );
 }
 
+/**
+ * Per-tablet price on the rapid dissolve 3-month plan (the lower of the two
+ * formulations), before and after the code, so the ED Mints card reads like the
+ * tadalafil and sildenafil cards.
+ */
+function edMintsPerTablet() {
+  const plan = MINT_PLAN_COMPARISONS.find((p) => p.id === "rdt")!.quarterly;
+  const off = BLACK_FRIDAY_OFFERS.edMints.discountUsd;
+  const perTablet = (usd: number) =>
+    `${formatUsd(Math.round((usd / plan.tablets) * 100) / 100)}/tablet`;
+  return {
+    regular: perTablet(plan.totalUsd),
+    deal: perTablet(plan.totalUsd - off),
+  };
+}
+
 function SexualHealthGetStartedModal() {
   const reviewsFirst = useReviewsFirst();
   const [startOpen, setStartOpen] = useState(false);
@@ -434,8 +451,17 @@ function SexualHealthGetStartedModal() {
                 </p>
                 <div className="mt-4 md:mt-5 md:min-h-[5.25rem]">
                   <p className="text-3xl font-bold tracking-tight text-foreground">
-                    {product.id === "tadalafil" ||
-                    product.id === "sildenafil" ? (
+                    {reviewsFirst && product.id === "ed-mints" ? (
+                      <>
+                        <s className="mr-2 text-lg font-normal text-muted-foreground">
+                          <span className="sr-only">Regular price </span>
+                          {edMintsPerTablet().regular}
+                        </s>
+                        <span className="sr-only">With code </span>
+                        from {edMintsPerTablet().deal}
+                      </>
+                    ) : product.id === "tadalafil" ||
+                      product.id === "sildenafil" ? (
                       <>
                         <s className="mr-2 text-lg font-normal text-muted-foreground">
                           <span className="sr-only">Regular price </span>
@@ -455,7 +481,9 @@ function SexualHealthGetStartedModal() {
                     ) : null}
                   </p>
                   <p className="mt-1 text-sm leading-snug text-muted-foreground">
-                    {product.headline.sub}
+                    {reviewsFirst && product.id === "ed-mints"
+                      ? "On the 3-month plan, rapid dissolve. Both formulations cost the same."
+                      : product.headline.sub}
                   </p>
                 </div>
                 {BF_BY_PRODUCT[product.id]?.plans?.[0] ? (

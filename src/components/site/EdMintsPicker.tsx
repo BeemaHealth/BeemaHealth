@@ -1,3 +1,9 @@
+import {
+  BLACK_FRIDAY_OFFERS,
+  OfferCode,
+} from "@/landing-variants/template/BlackFriday";
+import { useReviewsFirst } from "@/landing-variants/template/reviews-first";
+import { formatUsd } from "@/lib/medication-pricing";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -127,6 +133,11 @@ export function EdMintsPickerModal({
   /** `cta_location` for the formulation links. Omit to derive it from the id. */
   position?: CtaPosition;
 }) {
+  // Reviews-first pages show the same deal price as the card that opened this.
+  const reviewsFirst = useReviewsFirst();
+  const offer = BLACK_FRIDAY_OFFERS.edMints;
+  const quarter = offer.plans?.find((p) => p.label === "3-month plan");
+  const deal = reviewsFirst ? quarter : undefined;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <FullScreenMobileDialogContent>
@@ -156,9 +167,26 @@ export function EdMintsPickerModal({
           <p className="text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">
             Both formulations
           </p>
-          <p className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            from {formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}
-          </p>
+          {deal ? (
+            <>
+              <p className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                <s className="mr-2 text-lg font-medium text-muted-foreground">
+                  <span className="sr-only">Regular price </span>
+                  {formatUsd(deal.regularUsd / 3)}/mo
+                </s>
+                <span className="sr-only">With code </span>
+                from {formatUsd(deal.dealUsd / 3)}/mo
+              </p>
+              <p className="mb-2 text-xs text-muted-foreground">
+                On the 3-month plan ({formatUsd(deal.dealUsd)})
+              </p>
+              <OfferCode code={offer.code} />
+            </>
+          ) : (
+            <p className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              from {formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}
+            </p>
+          )}
         </div>
 
         {/* Each option is a link straight to its questionnaire: one tap, no
