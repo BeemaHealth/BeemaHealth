@@ -30,7 +30,7 @@ export const article: LearnArticle = {
   ],
   moneyPageHrefs: ["/weight-loss", "/semaglutide", "/tirzepatide"],
   datePublished: DATE,
-  dateModified: DATE,
+  dateModified: "2026-12-10",
   sources: [
     {
       label:
@@ -62,7 +62,7 @@ export const article: LearnArticle = {
     {
       question: "Does Beema Health offer tesamorelin?",
       answer:
-        "No. Beema Health does not offer tesamorelin, Egrifta, or growth-hormone secretagogue programs. Beema Health's live medical weight-loss evaluation, when a licensed provider agrees treatment is appropriate, is for compounded semaglutide or compounded tirzepatide. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.",
+        "No. Beema Health does not offer tesamorelin or Egrifta. Compounded sermorelin, a different molecule, is a separate service and is not a weight-loss treatment. Beema Health's live medical weight-loss evaluation, when a licensed provider agrees treatment is appropriate, is for compounded semaglutide or compounded tirzepatide. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.",
     },
     {
       question:

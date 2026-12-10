@@ -28,7 +28,7 @@ function NewLayout() {
         footerCtaId: "nad_footer",
         name: "NAD+",
         h1: "Compounded NAD+ injections, online",
-        lead: "Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, compounded NAD+ injections is prepared for you and shipped to your door. Prescribing is never guaranteed.",
+        lead: "Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, compounded NAD+ injections are prepared for you and shipped to your door. Prescribing is never guaranteed.",
         image: {
           src: nadInjectionPhoto,
           alt: "Vial of Beema Health compounded NAD+ injection",

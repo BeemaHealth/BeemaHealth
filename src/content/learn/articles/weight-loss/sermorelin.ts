@@ -8,7 +8,7 @@ export const article: LearnArticle = {
   title: "Sermorelin: Discontinued Pediatric GHRH Analog, Not a GLP-1",
   h1: "Sermorelin is not an FDA-approved adult weight-loss GLP-1",
   description:
-    "Sermorelin was Geref, a GHRH analog for pediatric growth-hormone testing. It was discontinued, is not a GLP-1, and Beema Health does not offer it.",
+    "Sermorelin was Geref, a GHRH analog for pediatric growth-hormone testing. It was discontinued, is not a GLP-1, and is not a weight-loss treatment.",
   keywords: [
     "sermorelin",
     "Geref",
@@ -28,9 +28,14 @@ export const article: LearnArticle = {
     "retatrutide",
     "best-glp-1-for-weight-loss",
   ],
-  moneyPageHrefs: ["/weight-loss", "/semaglutide", "/tirzepatide"],
+  moneyPageHrefs: [
+    "/sermorelin",
+    "/weight-loss",
+    "/semaglutide",
+    "/tirzepatide",
+  ],
   datePublished: DATE,
-  dateModified: DATE,
+  dateModified: "2026-12-10",
   sources: [
     {
       label:
@@ -61,7 +66,7 @@ export const article: LearnArticle = {
     {
       question: "Does Beema Health prescribe sermorelin?",
       answer:
-        "No. Beema Health does not offer sermorelin, Geref, or anti-aging growth-hormone protocols. Live evaluation is for compounded semaglutide or compounded tirzepatide when a licensed provider finds them appropriate and legally available. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.",
+        "Beema Health offers evaluation for compounded sermorelin injections, but not as a weight-loss treatment, and Beema Health does not sell Geref. A licensed provider decides whether it is appropriate, and a prescription is never guaranteed. Compounded sermorelin is not FDA-approved and is considered only when legally available and clinically appropriate.",
     },
     {
       question: "Is sermorelin a GLP-1 peptide for weight loss?",
@@ -71,7 +76,7 @@ export const article: LearnArticle = {
     {
       question: "Do compounded sermorelin vials equal Geref?",
       answer:
-        "No. Compounded preparations are not the discontinued branded product and have not been shown in modern obesity trials to match GLP-1 outcomes. Compounding a GHRH analog for adult fat loss is a different legal and clinical question from Beema Health's compounded semaglutide or tirzepatide program. Beema Health does not provide sermorelin compounding.",
+        "No. Compounded preparations are not the discontinued branded product and have not been shown in modern obesity trials to match GLP-1 outcomes. Compounding a GHRH analog for adult fat loss is a different legal and clinical question from Beema Health's compounded semaglutide or tirzepatide program.",
     },
     {
       question:
@@ -91,7 +96,7 @@ export const article: LearnArticle = {
       heading: "Geref's actual job, and why it left the market",
       body: [
         "Sermorelin is a 29-amino-acid analog of the N-terminal sequence of human growth hormone-releasing hormone. Under the brand Geref it was FDA-approved for diagnosing growth-hormone deficiency and for treating idiopathic GH deficiency in children with growth failure. In 2008, EMD Serono discontinued the products. FDA withdrew the NDAs in 2009. A 2013 Federal Register notice later confirmed the discontinuation was not because the agency found the products unsafe or ineffective. Commercial demand and manufacturing, not a toxicity scandal, ended branded supply.",
-        "This page is educational, not medical advice. Beema Health does not offer sermorelin today and does not advertise it as a fat-loss peptide.",
+        "This page is educational, not medical advice. Beema Health offers evaluation for compounded sermorelin injections and does not advertise it as a fat-loss peptide.",
       ],
     },
     {
@@ -118,7 +123,7 @@ export const article: LearnArticle = {
       id: "compounded-gray-market",
       heading: "Compounded and research-chemical sermorelin",
       body: [
-        "After Geref left the market, compounding pharmacies and internet vendors filled the gap. Compounded sermorelin is not FDA-approved as a finished drug. Research-labeled vials are not medicines. Beema Health will not sell either. Prescription status does not disappear because a website uses the word peptide.",
+        "After Geref left the market, compounding pharmacies and internet vendors filled the gap. Compounded sermorelin is not FDA-approved as a finished drug. Research-labeled vials are not medicines, and Beema Health does not sell them. Compounded sermorelin through Beema Health requires a licensed provider's prescription and is prepared by a licensed compounding pharmacy. Prescription status does not disappear because a website uses the word peptide.",
         "Athletes should also know that growth-hormone releasing factors are prohibited in sport under WADA rules. That is another reason this is not a casual wellness add-on.",
       ],
     },
@@ -131,7 +136,7 @@ export const article: LearnArticle = {
     },
     {
       id: "beema-status",
-      heading: "What Beema Health will discuss instead",
+      heading: "What Beema Health offers for weight loss",
       body: [
         "Beema Health offers cash-pay telehealth for medical weight loss in all 50 U.S. states. Licensed providers may prescribe compounded semaglutide or compounded tirzepatide when legally available and clinically appropriate. Compounded semaglutide is not FDA-approved. Compounded tirzepatide is not FDA-approved. Completing intake never guarantees a prescription.",
         "If a social ad promised sermorelin as a gentler Ozempic, that comparison is false on mechanism and false on evidence. Read GLP-1 education next, or the tesamorelin article if you need the other GHRH analog's labeled indication.",

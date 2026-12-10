@@ -25,7 +25,7 @@ function NewLayout() {
         footerCtaId: "sermorelin_footer",
         name: "sermorelin",
         h1: "Compounded sermorelin injections, online",
-        lead: "Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, compounded sermorelin injections is prepared for you and shipped to your door. Prescribing is never guaranteed.",
+        lead: "Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, compounded sermorelin injections are prepared for you and shipped to your door. Prescribing is never guaranteed.",
         image: {
           src: sermorelinInjectionPhoto,
           alt: "Vial of Beema Health compounded sermorelin injection",
