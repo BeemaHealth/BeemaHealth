@@ -15,7 +15,7 @@ const modules = import.meta.glob(
 
 describe("every ED Mints variant names the 503A pharmacy and never 503B", () => {
   const entries = Object.entries(modules);
-  it("finds the variants", () => expect(entries.length).toBe(13));
+  it("finds the variants", () => expect(entries.length).toBe(15));
 
   for (const [path, mod] of entries) {
     it(path, async () => {

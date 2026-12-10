@@ -3,6 +3,7 @@ import { createContext, useContext, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Copy, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useReviewsFirst } from "./reviews-first";
 import {
   BPC_157_CAPSULES_PRICING,
   BPC_157_PRICING,
@@ -453,6 +454,53 @@ function CopyCodeButton({ code, dark }: { code: string; dark?: boolean }) {
   );
 }
 
+/**
+ * Reviews-first pages: the deal lives on the price card itself. Event and end
+ * date, the code with a copy button, and (where there is no plans popup) the
+ * code terms behind a tap.
+ */
+export function OfferCode({
+  code,
+  terms,
+  className,
+}: {
+  code: string;
+  terms?: boolean;
+  className?: string;
+}) {
+  const ev = usePromoEvent();
+  return (
+    <div
+      className={cn(
+        "rounded-xl border border-dashed border-primary bg-primary-soft/60 px-3 py-2 text-left text-xs text-foreground",
+        className,
+      )}
+    >
+      <p className="font-bold">
+        {ev.name} deal · ends {ev.endsLabel}
+      </p>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <span className="min-w-0 select-all break-all font-mono text-sm font-extrabold">
+          {code}
+        </span>
+        <SmallCopyButton code={code} />
+      </div>
+      <p className="text-muted-foreground">One-time code, enter at checkout.</p>
+      {terms ? (
+        <details>
+          <summary className="w-fit cursor-pointer list-none py-1 underline underline-offset-2 [&::-webkit-details-marker]:hidden">
+            Code terms
+          </summary>
+          <p className="leading-relaxed text-muted-foreground">
+            {BLACK_FRIDAY_TERMS} Cash-pay when prescribed; prescribing is never
+            guaranteed.
+          </p>
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
 /** Big dark deal card shown above the pricing cards. */
 export function BlackFridayDealCard({
   offer,
@@ -462,6 +510,8 @@ export function BlackFridayDealCard({
   className?: string;
 }) {
   const ev = usePromoEvent();
+  // Reviews-first pages show the code on the price card instead.
+  if (useReviewsFirst()) return null;
   return (
     <div
       className={cn(
@@ -646,6 +696,23 @@ export function BlackFridayHubOffers({
   title?: string;
 }) {
   const ev = usePromoEvent();
+  if (useReviewsFirst()) {
+    return (
+      <section
+        aria-label={`${ev.name} codes`}
+        className="veya-container grid max-w-3xl gap-3 py-6 sm:grid-cols-3"
+      >
+        {offers.map((o) => (
+          <div key={`${o.code}-${o.product}`}>
+            <p className="mb-1 text-sm font-semibold text-foreground">
+              {formatUsd(o.discountUsd)} off {o.product}
+            </p>
+            <OfferCode code={o.code} terms />
+          </div>
+        ))}
+      </section>
+    );
+  }
   return (
     <section className="bg-background pb-4 pt-12 md:pt-16">
       <div className="veya-container">
@@ -693,12 +760,45 @@ export function BlackFridayPriceLine({
   offer,
   plan,
   className,
+  inLink,
 }: {
   offer: BlackFridayOffer;
   plan: BlackFridayPlan;
   className?: string;
+  /** Set when the line sits inside a link, where a button is not allowed. */
+  inLink?: boolean;
 }) {
   const m = planMonths(plan);
+  const reviewsFirst = useReviewsFirst();
+  if (reviewsFirst && !inLink) {
+    return (
+      <div className={cn("text-sm text-foreground", className)}>
+        <p>
+          <s className="text-muted-foreground">
+            <span className="sr-only">Regular price </span>
+            {formatUsd(plan.regularUsd / m)}/mo
+          </s>{" "}
+          <strong className="text-xl">
+            <span className="sr-only">Now </span>
+            {formatUsd(plan.dealUsd / m)}/mo
+          </strong>{" "}
+          {m > 1 ? `for ${m} months ` : ""}with code
+        </p>
+        <p className="mb-2 text-xs text-muted-foreground">
+          {m > 1 ? (
+            <ChargedOnlyIfPrescribed
+              totalUsd={plan.dealUsd}
+              regularUsd={plan.regularUsd}
+              months={m}
+            />
+          ) : (
+            `${formatUsd(plan.dealUsd)} total for the ${plan.label}`
+          )}
+        </p>
+        <OfferCode code={offer.code} />
+      </div>
+    );
+  }
   if (offer.monthlyFocus) {
     return (
       <p
@@ -889,6 +989,8 @@ function SmallCopyButton({ code }: { code: string }) {
  */
 export function BlackFridayCompactOffers() {
   const ev = usePromoEvent();
+  const reviewsFirst = useReviewsFirst();
+  const [showAll, setShowAll] = useState(false);
   return (
     <section className="bg-background pb-4 pt-10 md:pt-14">
       <div className="veya-container">
@@ -898,7 +1000,22 @@ export function BlackFridayCompactOffers() {
         <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
           Through {ev.endsLabel}. {BLACK_FRIDAY_TERMS}
         </p>
-        <ul className="mt-6 grid gap-x-6 gap-y-1 rounded-3xl border-2 border-primary bg-card p-3 shadow-soft sm:grid-cols-2 md:p-5 lg:grid-cols-3">
+        {reviewsFirst ? (
+          <div className="mt-4 text-center">
+            <Button
+              type="button"
+              variant="outline"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((v) => !v)}
+            >
+              {showAll ? "Hide offer codes" : "See all offer codes"}
+            </Button>
+          </div>
+        ) : null}
+        <ul
+          hidden={reviewsFirst && !showAll}
+          className="mt-6 grid gap-x-6 gap-y-1 rounded-3xl border-2 border-primary bg-card p-3 shadow-soft sm:grid-cols-2 md:p-5 lg:grid-cols-3"
+        >
           {COMPACT_ROWS.map(({ name, to, offer }) => (
             <li
               key={`${name}-${offer.code}`}

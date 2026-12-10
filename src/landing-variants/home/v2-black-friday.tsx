@@ -1,3 +1,5 @@
+import { PatientReviews, ReviewStrip } from "../template/PatientReviews";
+import { useReviewsFirst } from "../template/reviews-first";
 import { MarketingLayout } from "@/components/site/MarketingLayout";
 import { ScrollProgressBar } from "@/components/site/primitives";
 import { HowItWorksSteps } from "@/components/site/HowItWorksSteps";
@@ -19,25 +21,70 @@ import {
 } from "../template/BlackFriday";
 
 function HomeBlackFriday() {
+  const reviewsFirst = useReviewsFirst();
   const ev = usePromoEvent();
+  const block1 = (
+    <>
+      <TrustSignals />
+    </>
+  );
+
+  const block2 = (
+    <>
+      <BlackFridayCompactOffers />
+    </>
+  );
+
+  const block3 = (
+    <>
+      <HowItWorksSteps
+        eyebrow={null}
+        title={<LineReveal>How it works</LineReveal>}
+      />
+    </>
+  );
+
+  const block4 = (
+    <>
+      <MedicalTeamSection />
+    </>
+  );
+
+  const block5 = (
+    <>
+      <TreatmentShowcase
+        blackFriday={{
+          semaglutide: BLACK_FRIDAY_OFFERS.semaglutide,
+          tirzepatide: BLACK_FRIDAY_OFFERS.tirzepatide,
+        }}
+      />
+    </>
+  );
+
   return (
     <>
       <ScrollProgressBar />
       <MarketingLayout>
         <HomeHero promoLine={promoLine(ev)} />
-        <TrustSignals />
-        <BlackFridayCompactOffers />
-        <HowItWorksSteps
-          eyebrow={null}
-          title={<LineReveal>How it works</LineReveal>}
-        />
-        <MedicalTeamSection />
-        <TreatmentShowcase
-          blackFriday={{
-            semaglutide: BLACK_FRIDAY_OFFERS.semaglutide,
-            tirzepatide: BLACK_FRIDAY_OFFERS.tirzepatide,
-          }}
-        />
+        {reviewsFirst ? (
+          <>
+            <ReviewStrip />
+            <PatientReviews />
+            {block2}
+            {block5}
+            {block1}
+            {block3}
+            {block4}
+          </>
+        ) : (
+          <>
+            {block1}
+            {block2}
+            {block3}
+            {block4}
+            {block5}
+          </>
+        )}
         <WellnessLineupSection />
         <FreeResourcesSection />
         <MissionSection />

@@ -68,6 +68,12 @@ import {
   PATIENT_STORY_YOUTUBE_ID,
   PatientStoryVideo,
 } from "./PatientStoryVideo";
+import {
+  HERO_LINE,
+  PatientReviews,
+  ReviewStrip,
+} from "../template/PatientReviews";
+import { useReviewsFirst } from "../template/reviews-first";
 
 /**
  * Rebuilt sexual-health landing page (variant of the ED category hub). One
@@ -252,6 +258,7 @@ function IncludedCallout({
 }
 
 function SexualHealthGetStartedModal() {
+  const reviewsFirst = useReviewsFirst();
   const [startOpen, setStartOpen] = useState(false);
   const [edMintsOpen, setEdMintsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -295,92 +302,8 @@ function SexualHealthGetStartedModal() {
     );
   };
 
-  return (
-    <MarketingLayout>
-      {/* 1. Hero: what it is, what it does for me, why now. */}
-      <section className="bg-background pb-12 pt-6 md:pb-20 md:pt-14">
-        <div className="veya-container">
-          <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <h1 className="text-balance text-[1.7rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                  <BlackFridayText />: ED treatment savings
-                </h1>
-                {/* Desktop seal beside the heading; mobile gets it in the trust row below. */}
-                <LegitScriptSeal className="hidden w-20 lg:inline-block [&_img]:h-auto [&_img]:w-full" />
-                {/* Small clarity shot so the products are visible on a phone without scrolling. */}
-                <div
-                  aria-hidden
-                  className="relative -mt-1 h-28 w-24 shrink-0 sm:h-32 sm:w-28 lg:hidden"
-                >
-                  <img
-                    src={sildenafilPhoto}
-                    alt=""
-                    width={720}
-                    height={900}
-                    className="absolute right-0 top-0 h-[62%] w-auto object-contain drop-shadow-lg"
-                  />
-                  <img
-                    src={tadalafilPhoto}
-                    alt=""
-                    width={720}
-                    height={900}
-                    className="absolute bottom-0 left-0 h-[74%] w-auto object-contain drop-shadow-xl"
-                  />
-                </div>
-              </div>
-              <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 md:text-lg">
-                {HERO_LEAD}
-              </p>
-
-              <div className="mt-5">
-                <Button
-                  type="button"
-                  size="xl"
-                  className="w-full sm:w-auto"
-                  onClick={openStart}
-                >
-                  Get Started <ArrowRight />
-                </Button>
-              </div>
-
-              <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                You won&apos;t be charged anything if you&apos;re not
-                prescribed.
-              </p>
-            </div>
-
-            {/* Large clarity shot (desktop). Plain wrapper: LCP image, no initial opacity (see treatment-pages.md). */}
-            <div className="relative mx-auto hidden w-full max-w-md lg:mx-0 lg:block">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
-                <img
-                  src={sildenafilPhoto}
-                  alt={PRODUCTS[1].image.alt}
-                  width={720}
-                  height={900}
-                  className="absolute right-[6%] top-[5%] h-[56%] w-auto object-contain drop-shadow-xl"
-                />
-                <img
-                  src={edMintsPhoto}
-                  alt={PRODUCTS[2].image.alt}
-                  width={1024}
-                  height={1024}
-                  className="absolute bottom-[4%] right-[6%] h-[34%] w-auto object-contain drop-shadow-xl"
-                />
-                <img
-                  src={tadalafilPhoto}
-                  alt={PRODUCTS[0].image.alt}
-                  width={720}
-                  height={900}
-                  fetchPriority="high"
-                  className="absolute bottom-[5%] left-[5%] h-[68%] w-auto object-contain drop-shadow-2xl"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+  const proofBlock = (
+    <>
       {/* 2. At-a-glance proof. */}
       <section
         aria-label="Beema Health at a glance"
@@ -405,7 +328,11 @@ function SexualHealthGetStartedModal() {
           ))}
         </dl>
       </section>
+    </>
+  );
 
+  const storyBlock = (
+    <>
       {/* 3. Founder and patient story. */}
       {PATIENT_STORY_YOUTUBE_ID ? (
         <Section
@@ -441,7 +368,11 @@ function SexualHealthGetStartedModal() {
           </div>
         </Section>
       ) : null}
+    </>
+  );
 
+  const careBlock = (
+    <>
       {/* 4. How it works. */}
       <HowItWorksSteps
         eyebrow={null}
@@ -450,14 +381,20 @@ function SexualHealthGetStartedModal() {
       />
 
       <MedicalTeamSection className={LAZY_SECTION} />
+    </>
+  );
 
-      <BlackFridayHubOffers
-        offers={[
-          BLACK_FRIDAY_OFFERS.sildenafil,
-          BLACK_FRIDAY_OFFERS.tadalafil,
-          BLACK_FRIDAY_OFFERS.edMints,
-        ]}
-      />
+  const pricingBlock = (
+    <>
+      {reviewsFirst ? null : (
+        <BlackFridayHubOffers
+          offers={[
+            BLACK_FRIDAY_OFFERS.sildenafil,
+            BLACK_FRIDAY_OFFERS.tadalafil,
+            BLACK_FRIDAY_OFFERS.edMints,
+          ]}
+        />
+      )}
 
       {/* 5. The three products, each straight to its own questionnaire. */}
       <Section id="treatments" className="scroll-mt-20">
@@ -528,7 +465,14 @@ function SexualHealthGetStartedModal() {
                     className="mt-3"
                   />
                 ) : null}
-                {product.id !== "ed-mints" ? (
+                {reviewsFirst && product.id === "ed-mints" ? (
+                  <ProductPlansDialog
+                    name={product.name}
+                    pricing={product.pricing}
+                    blackFriday={BF_BY_PRODUCT[product.id]}
+                    onStart={() => setEdMintsOpen(true)}
+                  />
+                ) : product.id !== "ed-mints" ? (
                   <ProductPlansDialog
                     name={product.name}
                     pricing={product.pricing}
@@ -578,6 +522,113 @@ function SexualHealthGetStartedModal() {
           <p>{COMPOUNDED_ED_MINTS_REQUIRED}</p>
         </div>
       </Section>
+    </>
+  );
+
+  return (
+    <MarketingLayout>
+      {/* 1. Hero: what it is, what it does for me, why now. */}
+      <section className="bg-background pb-12 pt-6 md:pb-20 md:pt-14">
+        <div className="veya-container">
+          <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <h1 className="text-balance text-[1.7rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
+                  <BlackFridayText />: ED treatment savings
+                </h1>
+                {/* Desktop seal beside the heading; mobile gets it in the trust row below. */}
+                <LegitScriptSeal className="hidden w-20 lg:inline-block [&_img]:h-auto [&_img]:w-full" />
+                {/* Small clarity shot so the products are visible on a phone without scrolling. */}
+                <div
+                  aria-hidden
+                  className="relative -mt-1 h-28 w-24 shrink-0 sm:h-32 sm:w-28 lg:hidden"
+                >
+                  <img
+                    src={sildenafilPhoto}
+                    alt=""
+                    width={720}
+                    height={900}
+                    className="absolute right-0 top-0 h-[62%] w-auto object-contain drop-shadow-lg"
+                  />
+                  <img
+                    src={tadalafilPhoto}
+                    alt=""
+                    width={720}
+                    height={900}
+                    className="absolute bottom-0 left-0 h-[74%] w-auto object-contain drop-shadow-xl"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 md:text-lg">
+                {reviewsFirst ? HERO_LINE : HERO_LEAD}
+              </p>
+
+              <div className="mt-5">
+                <Button
+                  type="button"
+                  size="xl"
+                  className="w-full sm:w-auto"
+                  onClick={openStart}
+                >
+                  Get Started <ArrowRight />
+                </Button>
+              </div>
+
+              <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
+                You won&apos;t be charged anything if you&apos;re not
+                prescribed.
+                {reviewsFirst ? " Prescribing is never guaranteed." : null}
+              </p>
+            </div>
+
+            {/* Large clarity shot (desktop). Plain wrapper: LCP image, no initial opacity (see treatment-pages.md). */}
+            <div className="relative mx-auto hidden w-full max-w-md lg:mx-0 lg:block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
+                <img
+                  src={sildenafilPhoto}
+                  alt={PRODUCTS[1].image.alt}
+                  width={720}
+                  height={900}
+                  className="absolute right-[6%] top-[5%] h-[56%] w-auto object-contain drop-shadow-xl"
+                />
+                <img
+                  src={edMintsPhoto}
+                  alt={PRODUCTS[2].image.alt}
+                  width={1024}
+                  height={1024}
+                  loading={reviewsFirst ? "lazy" : undefined}
+                  className="absolute bottom-[4%] right-[6%] h-[34%] w-auto object-contain drop-shadow-xl"
+                />
+                <img
+                  src={tadalafilPhoto}
+                  alt={PRODUCTS[0].image.alt}
+                  width={720}
+                  height={900}
+                  fetchPriority="high"
+                  className="absolute bottom-[5%] left-[5%] h-[68%] w-auto object-contain drop-shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {reviewsFirst ? (
+        <>
+          <ReviewStrip />
+          <PatientReviews />
+          {pricingBlock}
+          {storyBlock}
+          {careBlock}
+        </>
+      ) : (
+        <>
+          {proofBlock}
+          {storyBlock}
+          {careBlock}
+          {pricingBlock}
+        </>
+      )}
 
       {/* 6. What one price covers: infographic with benefit callouts. */}
       <Section id="whats-included" className="scroll-mt-20">

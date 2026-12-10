@@ -20,3 +20,6 @@ export const GOOGLE_REVIEW_LINK_LABEL = "Leave a Google review";
  * and is a separate decision from a visible marketing badge.
  */
 export const GOOGLE_RATING_VALUE = "5.0";
+
+/** Review count shown beside the rating. Hand-maintained, like the rating. */
+export const GOOGLE_REVIEW_COUNT = 8;

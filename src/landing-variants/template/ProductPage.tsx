@@ -129,6 +129,7 @@ export function ProductPage({
           c.h1
         ),
         lead: c.lead,
+        compoundedNote: c.disclosure,
         cta: heroCta,
         images: [c.image],
         tiles: [

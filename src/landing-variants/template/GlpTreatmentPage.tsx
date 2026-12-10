@@ -1,3 +1,7 @@
+import {
+  COMPOUNDED_SEMA_REQUIRED,
+  COMPOUNDED_TIRZ_REQUIRED,
+} from "@/lib/compounded-disclosure";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { Link } from "@tanstack/react-router";
 import { MedicalTeamSection } from "@/components/site/MedicalTeamSection";
@@ -271,6 +275,10 @@ export function GlpTreatmentPage({
     ),
     lead: `Get a plan built around your health history. A licensed provider reviews it and, if appropriate, ships compounded ${lower} to your door${where}. Your plan price covers it. Starting your intake is free.`,
     cta: heroCta,
+    compoundedNote:
+      med === "semaglutide"
+        ? COMPOUNDED_SEMA_REQUIRED
+        : COMPOUNDED_TIRZ_REQUIRED,
     images: [imagery],
     tiles: [
       bf

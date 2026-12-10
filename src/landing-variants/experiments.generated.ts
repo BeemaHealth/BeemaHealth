@@ -2,35 +2,35 @@
 // Use "Make main" in the dashboard; it rewrites experiments.json and this file.
 // Only live variants are imported, so drafts and paused variants never ship.
 import type { ExperimentConfig } from "./types";
-import { variant as bpc157V0 } from "./bpc-157/v5-holiday";
-import { variant as bpc157CapsulesV0 } from "./bpc-157-capsules/v5-holiday";
-import { variant as bpc157Tb500GhkCuV0 } from "./bpc-157-tb-500-ghk-cu/v5-holiday";
-import { variant as edV0 } from "./ed/v5-holiday";
-import { variant as edMintsV0 } from "./ed-mints/v7-holiday";
-import { variant as edMintsBostonV0 } from "./ed-mints-boston/v7-holiday";
-import { variant as ghkCuV0 } from "./ghk-cu/v5-holiday";
-import { variant as glp1V0 } from "./glp-1/v7-holiday";
-import { variant as glp1HoustonV0 } from "./glp-1-houston/v8-holiday";
-import { variant as hairLossV0 } from "./hair-loss/v5-holiday";
-import { variant as hairLossSprayMenV0 } from "./hair-loss-spray-men/v7-holiday";
-import { variant as hairLossSprayWomenV0 } from "./hair-loss-spray-women/v7-holiday";
-import { variant as homeV0 } from "./home/v5-holiday";
-import { variant as motsCV0 } from "./mots-c/v5-holiday";
-import { variant as nadPlusV0 } from "./nad-plus/v7-holiday";
-import { variant as oralFinasterideV0 } from "./oral-finasteride/v7-holiday";
-import { variant as oralMinoxidilMenV0 } from "./oral-minoxidil-men/v7-holiday";
-import { variant as oralMinoxidilWomenV0 } from "./oral-minoxidil-women/v7-holiday";
-import { variant as semaglutideV0 } from "./semaglutide/v7-holiday";
-import { variant as semaglutideHoustonV0 } from "./semaglutide-houston/v7-holiday";
-import { variant as sermorelinV0 } from "./sermorelin/v7-holiday";
-import { variant as sexualHealthV0 } from "./sexual-health/v6-holiday";
-import { variant as sildenafilV0 } from "./sildenafil/v7-holiday";
-import { variant as sildenafilBostonV0 } from "./sildenafil-boston/v7-holiday";
-import { variant as tadalafilV0 } from "./tadalafil/v7-holiday";
-import { variant as tadalafilBostonV0 } from "./tadalafil-boston/v7-holiday";
-import { variant as tirzepatideV0 } from "./tirzepatide/v7-holiday";
-import { variant as tirzepatideHoustonV0 } from "./tirzepatide-houston/v7-holiday";
-import { variant as weightLossV0 } from "./weight-loss/v7-holiday";
+import { variant as bpc157V0 } from "./bpc-157/v6-reviews-first";
+import { variant as bpc157CapsulesV0 } from "./bpc-157-capsules/v6-reviews-first";
+import { variant as bpc157Tb500GhkCuV0 } from "./bpc-157-tb-500-ghk-cu/v6-reviews-first";
+import { variant as edV0 } from "./ed/v6-reviews-first";
+import { variant as edMintsV0 } from "./ed-mints/v8-reviews-first";
+import { variant as edMintsBostonV0 } from "./ed-mints-boston/v8-reviews-first";
+import { variant as ghkCuV0 } from "./ghk-cu/v6-reviews-first";
+import { variant as glp1V0 } from "./glp-1/v8-reviews-first";
+import { variant as glp1HoustonV0 } from "./glp-1-houston/v9-reviews-first";
+import { variant as hairLossV0 } from "./hair-loss/v6-reviews-first";
+import { variant as hairLossSprayMenV0 } from "./hair-loss-spray-men/v8-reviews-first";
+import { variant as hairLossSprayWomenV0 } from "./hair-loss-spray-women/v8-reviews-first";
+import { variant as homeV0 } from "./home/v6-reviews-first";
+import { variant as motsCV0 } from "./mots-c/v6-reviews-first";
+import { variant as nadPlusV0 } from "./nad-plus/v8-reviews-first";
+import { variant as oralFinasterideV0 } from "./oral-finasteride/v8-reviews-first";
+import { variant as oralMinoxidilMenV0 } from "./oral-minoxidil-men/v8-reviews-first";
+import { variant as oralMinoxidilWomenV0 } from "./oral-minoxidil-women/v8-reviews-first";
+import { variant as semaglutideV0 } from "./semaglutide/v8-reviews-first";
+import { variant as semaglutideHoustonV0 } from "./semaglutide-houston/v8-reviews-first";
+import { variant as sermorelinV0 } from "./sermorelin/v8-reviews-first";
+import { variant as sexualHealthV0 } from "./sexual-health/v7-reviews-first";
+import { variant as sildenafilV0 } from "./sildenafil/v8-reviews-first";
+import { variant as sildenafilBostonV0 } from "./sildenafil-boston/v8-reviews-first";
+import { variant as tadalafilV0 } from "./tadalafil/v8-reviews-first";
+import { variant as tadalafilBostonV0 } from "./tadalafil-boston/v8-reviews-first";
+import { variant as tirzepatideV0 } from "./tirzepatide/v8-reviews-first";
+import { variant as tirzepatideHoustonV0 } from "./tirzepatide-houston/v8-reviews-first";
+import { variant as weightLossV0 } from "./weight-loss/v8-reviews-first";
 
 export const EXPERIMENTS = {
   "bpc-157": {

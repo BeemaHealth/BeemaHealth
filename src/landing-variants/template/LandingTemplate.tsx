@@ -28,6 +28,9 @@ import { cn } from "@/lib/utils";
 import { useMedicationFromUrl } from "@/lib/medication-param";
 import type { MedicationId } from "@/lib/treatment-imagery";
 import { PatientStoryVideo } from "./PatientStoryVideo";
+import { HERO_LINE, PatientReviews, ReviewStrip } from "./PatientReviews";
+import { useReviewsFirst } from "./reviews-first";
+import { PriceFinePrint } from "./PriceFinePrint";
 import {
   PATIENT_STORY_YOUTUBE_ID,
   STORY_DISCLAIMER,
@@ -300,6 +303,10 @@ export type HeroProps = {
   tiles?: readonly PriceTile[];
   /** Small print under the tiles. Include <CancellationLink /> where useful. */
   priceNote?: ReactNode;
+  /** Reviews-first only: disclosure the shorter hero line no longer carries. */
+  compoundedNote?: string;
+  /** Replaces the default small print block under the tiles. */
+  finePrint?: ReactNode;
 };
 
 export function GoogleRatingLine() {
@@ -429,6 +436,7 @@ export function HeroSection({
   imageLayout = "single",
   tiles,
   priceNote,
+  finePrint,
 }: HeroProps) {
   const thumb = imageLayout === "single" ? "single" : "duo";
   return (
@@ -469,11 +477,14 @@ export function HeroSection({
 
             {tiles && tiles.length > 0 ? <HeroTiles tiles={tiles} /> : null}
 
-            <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-              {priceNote}
-              {priceNote ? " " : null}
-              You won&apos;t be charged anything if you&apos;re not prescribed.
-            </p>
+            {finePrint ?? (
+              <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
+                {priceNote}
+                {priceNote ? " " : null}
+                You won&apos;t be charged anything if you&apos;re not
+                prescribed.
+              </p>
+            )}
           </div>
 
           {/* Large clarity shot (desktop). Plain wrapper: LCP image, no initial opacity (see treatment-pages.md). */}
@@ -863,6 +874,22 @@ export const SECTION_ORDER: readonly SectionKey[] = [
   "guides",
 ];
 
+/** Reviews and pricing first; story, how it works and physicians after. */
+const REVIEWS_FIRST_ORDER: readonly SectionKey[] = [
+  "hero",
+  "proof",
+  "pricing",
+  "story",
+  "howItWorks",
+  "included",
+  "midCta",
+  "where",
+  "team",
+  "faq",
+  "finalCta",
+  "guides",
+];
+
 export type LandingTemplateProps = {
   /** Page path for the related-guides block, e.g. "/tirzepatide-houston/". */
   pagePath: string;
@@ -911,9 +938,30 @@ export type LandingTemplateProps = {
 export function LandingTemplate(props: LandingTemplateProps) {
   const { overrides = {}, insertAfter = {} } = props;
 
+  const reviewsFirst = useReviewsFirst();
+  const hero: HeroProps = reviewsFirst
+    ? {
+        ...props.hero,
+        lead: HERO_LINE,
+        finePrint: (
+          <PriceFinePrint
+            compoundedNote={props.hero.compoundedNote}
+            details={props.hero.priceNote}
+          />
+        ),
+      }
+    : props.hero;
+
   const defaults: Record<SectionKey, ReactNode> = {
-    hero: <HeroSection {...props.hero} />,
-    proof: <ProofStatsSection stats={props.proofStats} />,
+    hero: <HeroSection {...hero} />,
+    proof: reviewsFirst ? (
+      <>
+        <ReviewStrip />
+        <PatientReviews />
+      </>
+    ) : (
+      <ProofStatsSection stats={props.proofStats} />
+    ),
     story:
       props.story === null ? null : (
         <StorySection cta={props.hero.cta} {...props.story} />
@@ -953,7 +1001,7 @@ export function LandingTemplate(props: LandingTemplateProps) {
 
   return (
     <MarketingLayout>
-      {SECTION_ORDER.map((key) => (
+      {(reviewsFirst ? REVIEWS_FIRST_ORDER : SECTION_ORDER).map((key) => (
         <Fragment key={key}>
           {key in overrides ? overrides[key] : defaults[key]}
           {insertAfter[key]}

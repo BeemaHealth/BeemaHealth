@@ -1,3 +1,9 @@
+import {
+  HERO_LINE,
+  PatientReviews,
+  ReviewStrip,
+} from "../template/PatientReviews";
+import { useReviewsFirst } from "../template/reviews-first";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -180,9 +186,24 @@ const BENEFITS = [
 ];
 
 function HairLossControl() {
+  const reviewsFirst = useReviewsFirst();
   const heroCta = resolveCta(CTA_IDS.hair_hero);
   const footerCta = resolveCta(CTA_IDS.hair_footer);
   const reduceMotion = useReducedMotion();
+
+  const block1 = (
+    <>
+      <BlackFridayHubOffers
+        offers={[
+          {
+            ...BLACK_FRIDAY_PRODUCT_OFFERS.finasteride,
+            product: "finasteride or oral minoxidil",
+          },
+          BLACK_FRIDAY_PRODUCT_OFFERS.hairSprayMen,
+        ]}
+      />
+    </>
+  );
 
   return (
     <MarketingLayout>
@@ -211,7 +232,11 @@ function HairLossControl() {
                 <LineReveal delay={0.1}>licensed providers</LineReveal>
               </>
             }
-            description={`Beema Health offers FDA-approved generic oral medications and compounded topical hair loss formulations, from ${formatSimpleStartingAt(HAIRLOSS_FINASTERIDE_PRICING)}. Compounded medications are not FDA-approved.`}
+            description={
+              reviewsFirst
+                ? HERO_LINE
+                : `Beema Health offers FDA-approved generic oral medications and compounded topical hair loss formulations, from ${formatSimpleStartingAt(HAIRLOSS_FINASTERIDE_PRICING)}. Compounded medications are not FDA-approved.`
+            }
           />
           <motion.div
             className="mt-10 text-center"
@@ -234,19 +259,25 @@ function HairLossControl() {
                 </Link>
               </Button>
             </HoverLiftButton>
+            {reviewsFirst ? (
+              <p className="mx-auto mt-3 max-w-md text-xs text-muted-foreground">
+                Compounded medications are not FDA-approved. Prescribing is
+                never guaranteed.
+              </p>
+            ) : null}
           </motion.div>
         </div>
       </Section>
 
-      <BlackFridayHubOffers
-        offers={[
-          {
-            ...BLACK_FRIDAY_PRODUCT_OFFERS.finasteride,
-            product: "finasteride or oral minoxidil",
-          },
-          BLACK_FRIDAY_PRODUCT_OFFERS.hairSprayMen,
-        ]}
-      />
+      {reviewsFirst ? (
+        <>
+          <ReviewStrip />
+          <PatientReviews />
+          {block1}
+        </>
+      ) : (
+        <>{block1}</>
+      )}
 
       <Section className="bg-muted/40 py-16 md:py-20">
         <SectionHeading

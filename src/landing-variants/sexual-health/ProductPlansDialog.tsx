@@ -12,7 +12,12 @@ import { FullScreenMobileDialogContent } from "@/components/site/FullScreenMobil
 import type { resolveCta } from "@/lib/cta-ids";
 import { formatUsd } from "@/lib/medication-pricing";
 import type { ProductPricing } from "./pricing";
-import type { BlackFridayOffer } from "../template/BlackFriday";
+import {
+  BLACK_FRIDAY_TERMS,
+  OfferCode,
+  type BlackFridayOffer,
+} from "../template/BlackFriday";
+import { useReviewsFirst } from "../template/reviews-first";
 
 /**
  * "All doses and plans" button for a product card. Opens a popup with the
@@ -26,14 +31,18 @@ export function ProductPlansDialog({
   pricing,
   cta,
   blackFriday,
+  onStart,
 }: {
   name: string;
   pricing: ProductPricing;
-  cta: ReturnType<typeof resolveCta>;
+  cta?: ReturnType<typeof resolveCta>;
+  /** Used instead of `cta` when the next step is a picker (ED Mints). */
+  onStart?: () => void;
   /** Opt-in: show every plan with the coupon taken off. */
   blackFriday?: BlackFridayOffer;
 }) {
   const [open, setOpen] = useState(false);
+  const reviewsFirst = useReviewsFirst();
   const groups = [
     { label: "3-month plan", lines: pricing.quarterly },
     { label: "1-month plan", lines: pricing.monthly },
@@ -116,15 +125,37 @@ export function ProductPlansDialog({
                 {pricing.pillScheduleNote}
               </p>
             ) : null}
+            {reviewsFirst && blackFriday ? (
+              <>
+                <OfferCode code={blackFriday.code} />
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {BLACK_FRIDAY_TERMS}
+                </p>
+              </>
+            ) : null}
           </div>
 
           {/* Pinned to the bottom of the full-screen sheet so it sits in thumb reach on a phone. */}
           <div className="mt-auto space-y-3 pb-2">
-            <Button asChild size="xl" className="w-full">
-              <Link to={cta.to} search={cta.search} onClick={cta.onClick}>
+            {cta ? (
+              <Button asChild size="xl" className="w-full">
+                <Link to={cta.to} search={cta.search} onClick={cta.onClick}>
+                  Get started with {name} <ArrowRight />
+                </Link>
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                size="xl"
+                className="w-full"
+                onClick={() => {
+                  setOpen(false);
+                  onStart?.();
+                }}
+              >
                 Get started with {name} <ArrowRight />
-              </Link>
-            </Button>
+              </Button>
+            )}
             <p className="text-center text-xs text-muted-foreground">
               You won&apos;t be charged anything if you&apos;re not prescribed.
               Completing intake does not guarantee a prescription.

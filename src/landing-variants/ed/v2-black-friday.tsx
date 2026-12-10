@@ -1,3 +1,9 @@
+import {
+  HERO_LINE,
+  PatientReviews,
+  ReviewStrip,
+} from "../template/PatientReviews";
+import { useReviewsFirst } from "../template/reviews-first";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, HeartPulse, Pill } from "lucide-react";
@@ -55,91 +61,11 @@ const ELIGIBILITY_POINTS = [
 ];
 
 function EdControl() {
+  const reviewsFirst = useReviewsFirst();
   const reduceMotion = useReducedMotion();
 
-  return (
-    <MarketingLayout>
-      <Section className="relative overflow-hidden bg-grad-hero">
-        <div
-          aria-hidden
-          className="bg-mesh-glow mesh-drift pointer-events-none absolute inset-0 z-0"
-        />
-        <div
-          aria-hidden
-          className="bg-grain pointer-events-none absolute inset-0 z-0 text-foreground/[0.035]"
-        />
-        <div className="relative z-10">
-          <TreatmentBreadcrumb current="Generic ED Treatment" />
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-            <div>
-              <SectionHeading
-                as="h1"
-                align="left"
-                eyebrow="Nationwide telehealth ED care"
-                title={
-                  <>
-                    <LineReveal>
-                      <BlackFridayText />: Generic ED Treatment,{" "}
-                    </LineReveal>
-                    <LineReveal delay={0.1}>
-                      discreet and FDA-approved.
-                    </LineReveal>
-                  </>
-                }
-                description="Beema Health connects eligible adults with independent licensed providers for individualized ED care. Completing intake does not guarantee a prescription."
-                className="mx-0 max-w-xl text-left"
-              />
-              <motion.div
-                className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-                initial={false}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.6,
-                  delay: reduceMotion ? 0 : 0.4,
-                  ease: EASE_OUT,
-                }}
-              >
-                <HoverLiftButton>
-                  <Button asChild size="xl">
-                    <Link to="/ed/" hash="pricing">
-                      Compare formulations <ArrowRight />
-                    </Link>
-                  </Button>
-                </HoverLiftButton>
-                <Button asChild size="xl" variant="outline">
-                  <Link to="/ed/" hash="how-it-works">
-                    How it works
-                  </Link>
-                </Button>
-              </motion.div>
-              <p className="mt-6 max-w-md text-2xl font-bold text-foreground">
-                From {formatPerPillStartingAt(ED_TADALAFIL_PER_PILL_USD)}
-              </p>
-              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
-                Medication eligibility, formulation, and availability are
-                determined by a licensed provider and applicable law.
-              </p>
-            </div>
-            <motion.div
-              initial={false}
-              animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.7,
-                delay: reduceMotion ? 0 : 0.2,
-                ease: EASE_OUT,
-              }}
-              className="mx-auto w-full max-w-sm"
-            >
-              <TreatmentHeroArt icon={Pill} label="Generic ED Treatment" />
-              <TreatmentIncludedDropdown
-                items={WHATS_INCLUDED}
-                className="mt-6 w-full"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </Section>
-
+  const block1 = (
+    <>
       <BlackFridayHubOffers
         offers={[
           BLACK_FRIDAY_OFFERS.sildenafil,
@@ -147,7 +73,11 @@ function EdControl() {
           BLACK_FRIDAY_OFFERS.edMints,
         ]}
       />
+    </>
+  );
 
+  const block2 = (
+    <>
       <Section className="pt-0">
         <SectionHeading
           align="left"
@@ -187,14 +117,22 @@ function EdControl() {
           </Button>
         </div>
       </Section>
+    </>
+  );
 
+  const block3 = (
+    <>
       <HowItWorksSteps
         className="bg-muted/40"
         eyebrow="How it works"
         title="How Beema Health's ED care works"
         showCareFollowUpNote
       />
+    </>
+  );
 
+  const block4 = (
+    <>
       <Section id="pricing" className="pt-0">
         <SectionHeading
           align="left"
@@ -240,6 +178,114 @@ function EdControl() {
           </SurfaceCard>
         </div>
       </Section>
+    </>
+  );
+
+  return (
+    <MarketingLayout>
+      <Section className="relative overflow-hidden bg-grad-hero">
+        <div
+          aria-hidden
+          className="bg-mesh-glow mesh-drift pointer-events-none absolute inset-0 z-0"
+        />
+        <div
+          aria-hidden
+          className="bg-grain pointer-events-none absolute inset-0 z-0 text-foreground/[0.035]"
+        />
+        <div className="relative z-10">
+          <TreatmentBreadcrumb current="Generic ED Treatment" />
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+            <div>
+              <SectionHeading
+                as="h1"
+                align="left"
+                eyebrow="Nationwide telehealth ED care"
+                title={
+                  <>
+                    <LineReveal>
+                      <BlackFridayText />: Generic ED Treatment,{" "}
+                    </LineReveal>
+                    <LineReveal delay={0.1}>
+                      discreet and FDA-approved.
+                    </LineReveal>
+                  </>
+                }
+                description={
+                  reviewsFirst
+                    ? HERO_LINE
+                    : "Beema Health connects eligible adults with independent licensed providers for individualized ED care. Completing intake does not guarantee a prescription."
+                }
+                className="mx-0 max-w-xl text-left"
+              />
+              <motion.div
+                className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+                initial={false}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.6,
+                  delay: reduceMotion ? 0 : 0.4,
+                  ease: EASE_OUT,
+                }}
+              >
+                <HoverLiftButton>
+                  <Button asChild size="xl">
+                    <Link to="/ed/" hash="pricing">
+                      Compare formulations <ArrowRight />
+                    </Link>
+                  </Button>
+                </HoverLiftButton>
+                <Button asChild size="xl" variant="outline">
+                  <Link to="/ed/" hash="how-it-works">
+                    How it works
+                  </Link>
+                </Button>
+              </motion.div>
+              <p className="mt-6 max-w-md text-2xl font-bold text-foreground">
+                From {formatPerPillStartingAt(ED_TADALAFIL_PER_PILL_USD)}
+              </p>
+              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
+                Medication eligibility, formulation, and availability are
+                determined by a licensed provider and applicable law.
+                {reviewsFirst ? " Prescribing is never guaranteed." : null}
+              </p>
+            </div>
+            <motion.div
+              initial={false}
+              animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.7,
+                delay: reduceMotion ? 0 : 0.2,
+                ease: EASE_OUT,
+              }}
+              className="mx-auto w-full max-w-sm"
+            >
+              <TreatmentHeroArt icon={Pill} label="Generic ED Treatment" />
+              <TreatmentIncludedDropdown
+                items={WHATS_INCLUDED}
+                className="mt-6 w-full"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </Section>
+
+      {reviewsFirst ? (
+        <>
+          <ReviewStrip />
+          <PatientReviews />
+          {block1}
+          {block2}
+          {block4}
+          {block3}
+        </>
+      ) : (
+        <>
+          {block1}
+          {block2}
+          {block3}
+          {block4}
+        </>
+      )}
 
       <Section className="bg-muted/40 pt-0">
         <SectionHeading

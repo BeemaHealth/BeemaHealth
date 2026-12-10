@@ -9,8 +9,10 @@ import type {
 import { cn } from "@/lib/utils";
 import {
   BLACK_FRIDAY_TERMS,
+  OfferCode,
   type BlackFridayOffer,
 } from "@/landing-variants/template/BlackFriday";
+import { useReviewsFirst } from "@/landing-variants/template/reviews-first";
 import {
   COMPOUNDED_TIRZEPATIDE_PRICING,
   formatUsd,
@@ -232,6 +234,8 @@ function PricingDetailsButton({
 
 /** Tabs shown in the box. 6- and 12-month plans live in the "See all plans" modal. */
 const PLAN_TAB_ORDER: PlanLengthMonths[] = [1, 3];
+/** Reviews-first pages show every plan price on the card. */
+const ALL_PLAN_TABS: PlanLengthMonths[] = [1, 3, 6, 12];
 
 function PlanSelectorLockup({
   pricing,
@@ -248,6 +252,7 @@ function PlanSelectorLockup({
       : { kind: "plan", months: 3 },
   );
   const large = size === "lg";
+  const reviewsFirst = useReviewsFirst();
 
   const selectedPlan =
     selection.kind === "plan" ? getPlan(pricing, selection.months) : null;
@@ -275,7 +280,7 @@ function PlanSelectorLockup({
             hint="3 mo"
           />
         )}
-        {PLAN_TAB_ORDER.map((months) => (
+        {(reviewsFirst ? ALL_PLAN_TABS : PLAN_TAB_ORDER).map((months) => (
           <PlanTab
             key={months}
             selected={selection.kind === "plan" && selection.months === months}
@@ -294,6 +299,17 @@ function PlanSelectorLockup({
           large={large}
           blackFriday={blackFriday}
         />
+      ) : null}
+
+      {reviewsFirst &&
+      blackFriday &&
+      !(selection.kind === "plan" && selection.months === 3) ? (
+        <p className="text-xs text-muted-foreground">
+          The code below applies to the 3-month plan.
+        </p>
+      ) : null}
+      {reviewsFirst && blackFriday ? (
+        <OfferCode code={blackFriday.code} />
       ) : null}
 
       <AllPlansDialog pricing={pricing} blackFriday={blackFriday} />
@@ -423,6 +439,7 @@ function PlanPanel({
   large: boolean;
   blackFriday?: BlackFridayOffer;
 }) {
+  const reviewsFirst = useReviewsFirst();
   const baseline = pricing.monthlyUsd;
   const bfPlan = blackFriday?.plans?.find(
     (p) => p.label === `${plan.months}-month plan`,
@@ -456,9 +473,11 @@ function PlanPanel({
             </>
           )}
         </p>
-        <p className="mt-1.5 text-sm font-bold text-foreground">
-          Use code {blackFriday.code} at checkout
-        </p>
+        {reviewsFirst ? null : (
+          <p className="mt-1.5 text-sm font-bold text-foreground">
+            Use code {blackFriday.code} at checkout
+          </p>
+        )}
       </div>
     );
   }
@@ -530,6 +549,7 @@ function AllPlansDialog({
   const tirzDetails = tirzepatidePricingDetailsCopy();
   const semaDetails = semaglutidePricingDetailsCopy();
   const months: PlanLengthMonths[] = [1, 3, 6, 12];
+  const reviewsFirst = useReviewsFirst();
 
   return (
     <Dialog>
@@ -625,6 +645,10 @@ function AllPlansDialog({
             );
           })}
         </ul>
+
+        {reviewsFirst && blackFriday ? (
+          <OfferCode code={blackFriday.code} />
+        ) : null}
 
         <p className="text-xs leading-relaxed text-muted-foreground">
           {blackFriday

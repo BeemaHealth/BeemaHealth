@@ -1,10 +1,12 @@
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import {
   BlackFridayPriceLine,
+  OfferCode,
   bfPlanFor,
   type BlackFridayOffer,
   type BlackFridayOffers,
 } from "@/landing-variants/template/BlackFriday";
+import { useReviewsFirst } from "@/landing-variants/template/reviews-first";
 import { Link } from "@tanstack/react-router";
 import { ImageDisclaimer } from "@/components/site/ImageDisclaimer";
 import { useEffect, useState, type ReactNode } from "react";
@@ -576,6 +578,7 @@ export function SimpleTreatmentPricingCard({
   interactive = false,
   blackFriday,
 }: SimpleTreatmentPricingCardProps) {
+  const reviewsFirst = useReviewsFirst();
   const bfOne = bfPlanFor(blackFriday, "1-month plan");
   const bfThree = bfPlanFor(blackFriday, "3-month plan");
   const bfThreeOnly = bfThree && !pricing.quarterly ? bfThree : undefined;
@@ -679,9 +682,17 @@ export function SimpleTreatmentPricingCard({
         </p>
       ) : null}
       {bfOne || bfThree ? (
-        <p className="mt-3 text-sm font-semibold text-foreground">
-          Use code {(bfThree ?? bfOne)!.offer.code} at checkout
-        </p>
+        reviewsFirst ? (
+          <OfferCode
+            code={(bfThree ?? bfOne)!.offer.code}
+            terms
+            className="mt-3"
+          />
+        ) : (
+          <p className="mt-3 text-sm font-semibold text-foreground">
+            Use code {(bfThree ?? bfOne)!.offer.code} at checkout
+          </p>
+        )
       ) : null}
       <p className="mt-6 max-w-md text-xs leading-relaxed text-muted-foreground">
         All-inclusive cash-pay pricing for {label}: provider care, medication,
@@ -759,6 +770,7 @@ function InteractiveSimplePricingCard({
   blackFriday,
 }: Omit<SimpleTreatmentPricingCardProps, "perDayNote" | "interactive">) {
   const [months, setMonths] = useState<1 | 3>(3);
+  const reviewsFirst = useReviewsFirst();
   const q = pricing.quarterly;
   const isThreeMonth = months === 3;
   const bfOne = bfPlanFor(blackFriday, "1-month plan");
@@ -855,9 +867,13 @@ function InteractiveSimplePricingCard({
                 `1-month plan (regularly ${formatUsd(bf.plan.regularUsd)})`
               )}
             </p>
-            <p className="mt-1.5 text-sm font-bold text-foreground">
-              Use code {bf.offer.code} at checkout
-            </p>
+            {reviewsFirst ? (
+              <OfferCode code={bf.offer.code} terms className="mt-2" />
+            ) : (
+              <p className="mt-1.5 text-sm font-bold text-foreground">
+                Use code {bf.offer.code} at checkout
+              </p>
+            )}
           </>
         ) : isThreeMonth ? (
           <p className="mt-1.5 text-xs text-muted-foreground">
@@ -982,6 +998,7 @@ export function SimpleCategoryLineup({
               <BlackFridayPriceLine
                 offer={item.blackFriday}
                 plan={item.blackFriday.plans[0]}
+                inLink
               />
             ) : null}
             <p className="text-sm font-medium text-foreground/80">

@@ -680,6 +680,7 @@ export function EdMintsBostonNewPage({
     ),
     lead: nationwide ? NATIONWIDE_LEAD : BOSTON_LEAD,
     cta: startCta,
+    compoundedNote: COMPOUNDED_ED_MINTS_REQUIRED,
     images: [image],
     tiles: bf
       ? [
@@ -800,11 +801,11 @@ export function EdMintsBostonNewPage({
               <p>
                 Beema Health offers two ED Mints formulations, each a
                 combination not sold as a single commercial product and prepared
-                at a licensed 503A compounding pharmacy. These
-                formulations are not FDA-approved and are considered only when
-                legally available and clinically appropriate. Which option, if
-                any, may be appropriate for you is a decision your licensed
-                provider makes individually.
+                at a licensed 503A compounding pharmacy. These formulations are
+                not FDA-approved and are considered only when legally available
+                and clinically appropriate. Which option, if any, may be
+                appropriate for you is a decision your licensed provider makes
+                individually.
               </p>
               <ul className="space-y-2 text-sm text-foreground">
                 <li>

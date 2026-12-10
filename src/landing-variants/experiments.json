@@ -27,6 +27,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -64,6 +68,10 @@
         "weight": 0
       },
       "v8-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v9-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -97,6 +105,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -130,6 +142,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -163,6 +179,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -196,6 +216,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -225,6 +249,10 @@
         "weight": 0
       },
       "v6-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v7-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -254,6 +282,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -283,6 +315,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -312,6 +348,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -341,6 +381,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -370,6 +414,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -399,6 +447,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -428,6 +480,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -457,6 +513,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -486,6 +546,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -515,6 +579,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -544,6 +612,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -573,6 +645,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -598,6 +674,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -627,6 +707,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -656,6 +740,10 @@
         "weight": 0
       },
       "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -681,6 +769,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -706,6 +798,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -731,6 +827,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -756,6 +856,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -781,6 +885,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -806,6 +914,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }
@@ -831,6 +943,10 @@
         "weight": 0
       },
       "v5-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-reviews-first": {
         "status": "live",
         "weight": 100
       }

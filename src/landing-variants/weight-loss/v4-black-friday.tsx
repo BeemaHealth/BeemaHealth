@@ -224,6 +224,7 @@ function WeightLossNewLayout() {
         ),
         lead: "Get a plan built around your health history. A licensed provider reviews it and, if appropriate, prescribes compounded semaglutide or tirzepatide and ships it to your door. Your plan price covers it. Starting your intake is free.",
         cta: heroCta,
+        compoundedNote: COMPOUNDED_DISCLOSURE,
         images: [sema, tirz],
         imageLayout: "duo",
         tiles: heroTiles(),

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { formatUsd } from "@/lib/medication-pricing";
-import type { BlackFridayOffer } from "../template/BlackFriday";
+import { OfferCode, type BlackFridayOffer } from "../template/BlackFriday";
+import { useReviewsFirst } from "../template/reviews-first";
 import { MINT_PLAN_COMPARISONS } from "./plan-comparison";
 
 const money = (n: number) =>
@@ -25,6 +26,7 @@ export function MintsPlanTable({
   /** Opt-in: show each plan crossed out and priced with the coupon applied. */
   blackFriday?: BlackFridayOffer;
 }) {
+  const reviewsFirst = useReviewsFirst();
   const p = MINT_PLAN_COMPARISONS.find((c) => c.id === id);
   if (!p) return null;
   const bfOne = blackFriday?.plans?.find((l) => l.label === "1-month plan");
@@ -87,7 +89,7 @@ export function MintsPlanTable({
             {formatUsd(threeUsd)}
           </span>{" "}
           billed every 3 months (save {formatUsd(saveUsd)})
-          {blackFriday ? (
+          {blackFriday && !reviewsFirst ? (
             <>
               {" "}
               with code{" "}
@@ -101,6 +103,9 @@ export function MintsPlanTable({
           or {bfOne ? was(bfOne.regularUsd, "text-xs") : null}
           {formatUsd(oneUsd)} for 1 month
         </p>
+        {reviewsFirst && blackFriday ? (
+          <OfferCode code={blackFriday.code} terms className="mt-3" />
+        ) : null}
       </div>
       <details className="group rounded-xl border border-border">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">

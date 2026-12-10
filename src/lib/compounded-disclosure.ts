@@ -33,3 +33,9 @@ export const GENERIC_TADALAFIL_REQUIRED =
 
 export const GENERIC_SILDENAFIL_REQUIRED =
   "Beema Health's sildenafil is the FDA-approved generic version of Viagra - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation.";
+
+/**
+ * Short form for the hero small print on compounded products. The full
+ * required sentence stays under "See details" and in the pricing section.
+ */
+export const COMPOUNDED_SHORT_NOTE = "Compounded, not FDA-approved.";

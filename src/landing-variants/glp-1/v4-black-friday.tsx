@@ -1,3 +1,11 @@
+import { COMPOUNDED_DISCLOSURE } from "@/lib/compounded-disclosure";
+import {
+  HERO_LINE,
+  PatientReviews,
+  ReviewStrip,
+} from "../template/PatientReviews";
+import { useReviewsFirst } from "../template/reviews-first";
+import { PriceFinePrint } from "../template/PriceFinePrint";
 import { useEffect, useState } from "react";
 import { ImageDisclaimer } from "@/components/site/ImageDisclaimer";
 import { Link } from "@tanstack/react-router";
@@ -199,6 +207,7 @@ function IncludedCallout({
 }
 
 function Glp1NationalNewLayout() {
+  const reviewsFirst = useReviewsFirst();
   const ev = usePromoEvent();
   const market: Glp1Market = "national";
   const copy = getGlp1Copy(market);
@@ -242,100 +251,23 @@ function Glp1NationalNewLayout() {
     },
   ];
 
-  return (
-    <MarketingLayout>
-      <section
-        {...{ [STICKY_HERO_ATTR]: "" }}
-        className="bg-background pb-12 pt-6 md:pb-20 md:pt-14"
+  const priceNote = (
+    <>
+      {ev.name} codes are one-time codes for the 3-month plan, through{" "}
+      {ev.endsLabel}. Cash-pay when prescribed. Prescribing is up to your
+      provider and is never guaranteed. Product images are illustrative. See our{" "}
+      <Link
+        to="/legal/refund/"
+        className="underline underline-offset-2 hover:text-foreground"
       >
-        <div className="veya-container">
-          <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <h1 className="text-balance text-[1.7rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                  <BlackFridayText /> GLP-1 savings
-                </h1>
-                {/* Desktop seal beside the heading; mobile gets it in the trust row below. */}
-                <LegitScriptSeal className="hidden w-20 lg:inline-block [&_img]:h-auto [&_img]:w-full" />
-                {/* Small clarity shot so the product is visible on a phone without scrolling. */}
-                <div
-                  aria-hidden
-                  className="relative -mt-1 h-28 w-24 shrink-0 sm:h-32 sm:w-28 lg:hidden"
-                >
-                  <img
-                    src={tirzImagery.src}
-                    alt=""
-                    width={tirzImagery.width}
-                    height={tirzImagery.height}
-                    className="absolute right-0 top-0 h-[62%] w-auto object-contain drop-shadow-lg"
-                  />
-                  <img
-                    src={semaImagery.src}
-                    alt=""
-                    width={semaImagery.width}
-                    height={semaImagery.height}
-                    className="absolute bottom-0 left-0 h-[72%] w-auto object-contain drop-shadow-xl"
-                  />
-                </div>
-              </div>
-              <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 md:text-lg">
-                {HERO_LEAD}
-              </p>
+        cancellation and refund policy
+      </Link>
+      . You won&apos;t be charged anything if you&apos;re not prescribed.
+    </>
+  );
 
-              <div className="mt-5">
-                <Button asChild size="xl" className="w-full sm:w-auto">
-                  <Link
-                    to={heroCta.to}
-                    search={heroCta.search}
-                    onClick={heroCta.onClick}
-                  >
-                    {heroCta.label} <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-
-              <HeroTiles tiles={priceTiles} />
-              <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                {ev.name} codes are one-time codes for the 3-month plan, through{" "}
-                {ev.endsLabel}. Cash-pay when prescribed. Prescribing is up to
-                your provider and is never guaranteed. Product images are
-                illustrative. See our{" "}
-                <Link
-                  to="/legal/refund/"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  cancellation and refund policy
-                </Link>
-                . You won&apos;t be charged anything if you&apos;re not
-                prescribed.
-              </p>
-            </div>
-
-            {/* Large clarity shot (desktop). Plain wrapper: LCP image, no initial opacity (see treatment-pages.md). */}
-            <div className="relative mx-auto hidden w-full max-w-md lg:mx-0 lg:block">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
-                <img
-                  src={tirzImagery.src}
-                  alt={tirzImagery.alt}
-                  width={tirzImagery.width}
-                  height={tirzImagery.height}
-                  className="absolute right-[8%] top-[6%] h-[58%] w-auto object-contain drop-shadow-xl"
-                />
-                <img
-                  src={semaImagery.src}
-                  alt={semaImagery.alt}
-                  width={semaImagery.width}
-                  height={semaImagery.height}
-                  fetchPriority="high"
-                  className="absolute bottom-[5%] left-[6%] h-[66%] w-auto object-contain drop-shadow-2xl"
-                />
-                <ImageDisclaimer overlay />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+  const block1 = (
+    <>
       <section
         aria-label="Beema Health at a glance"
         className="border-y border-border bg-muted/40"
@@ -359,7 +291,11 @@ function Glp1NationalNewLayout() {
           ))}
         </dl>
       </section>
+    </>
+  );
 
+  const block2 = (
+    <>
       <Section id="whats-included" className="scroll-mt-20">
         <motion.div {...reveal}>
           <SectionHeading
@@ -413,7 +349,11 @@ function Glp1NationalNewLayout() {
           </figcaption>
         </motion.figure>
       </Section>
+    </>
+  );
 
+  const block3 = (
+    <>
       <SafetySection
         cards={[
           {
@@ -430,7 +370,11 @@ function Glp1NationalNewLayout() {
           },
         ]}
       />
+    </>
+  );
 
+  const block4 = (
+    <>
       {PATIENT_STORY_YOUTUBE_ID ? (
         <Section
           id="patient-story"
@@ -463,7 +407,11 @@ function Glp1NationalNewLayout() {
           </div>
         </Section>
       ) : null}
+    </>
+  );
 
+  const block5 = (
+    <>
       <Section className="bg-muted/40 py-14 md:py-20">
         <motion.div {...reveal} className="mx-auto max-w-3xl text-center">
           <h2 className="text-balance text-3xl font-bold text-foreground md:text-4xl">
@@ -490,7 +438,11 @@ function Glp1NationalNewLayout() {
           </p>
         </motion.div>
       </Section>
+    </>
+  );
 
+  const block6 = (
+    <>
       <Section id="cash-pricing" className="scroll-mt-20">
         <motion.div {...reveal}>
           <SectionHeading
@@ -580,6 +532,119 @@ function Glp1NationalNewLayout() {
           </Link>
         </p>
       </Section>
+    </>
+  );
+
+  return (
+    <MarketingLayout>
+      <section
+        {...{ [STICKY_HERO_ATTR]: "" }}
+        className="bg-background pb-12 pt-6 md:pb-20 md:pt-14"
+      >
+        <div className="veya-container">
+          <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <h1 className="text-balance text-[1.7rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl md:text-5xl">
+                  <BlackFridayText /> GLP-1 savings
+                </h1>
+                {/* Desktop seal beside the heading; mobile gets it in the trust row below. */}
+                <LegitScriptSeal className="hidden w-20 lg:inline-block [&_img]:h-auto [&_img]:w-full" />
+                {/* Small clarity shot so the product is visible on a phone without scrolling. */}
+                <div
+                  aria-hidden
+                  className="relative -mt-1 h-28 w-24 shrink-0 sm:h-32 sm:w-28 lg:hidden"
+                >
+                  <img
+                    src={tirzImagery.src}
+                    alt=""
+                    width={tirzImagery.width}
+                    height={tirzImagery.height}
+                    className="absolute right-0 top-0 h-[62%] w-auto object-contain drop-shadow-lg"
+                  />
+                  <img
+                    src={semaImagery.src}
+                    alt=""
+                    width={semaImagery.width}
+                    height={semaImagery.height}
+                    className="absolute bottom-0 left-0 h-[72%] w-auto object-contain drop-shadow-xl"
+                  />
+                </div>
+              </div>
+              <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-foreground/80 md:text-lg">
+                {reviewsFirst ? HERO_LINE : HERO_LEAD}
+              </p>
+
+              <div className="mt-5">
+                <Button asChild size="xl" className="w-full sm:w-auto">
+                  <Link
+                    to={heroCta.to}
+                    search={heroCta.search}
+                    onClick={heroCta.onClick}
+                  >
+                    {heroCta.label} <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+
+              <HeroTiles tiles={priceTiles} />
+              {reviewsFirst ? (
+                <PriceFinePrint
+                  compoundedNote={COMPOUNDED_DISCLOSURE}
+                  details={priceNote}
+                />
+              ) : (
+                <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
+                  {priceNote}
+                </p>
+              )}
+            </div>
+
+            {/* Large clarity shot (desktop). Plain wrapper: LCP image, no initial opacity (see treatment-pages.md). */}
+            <div className="relative mx-auto hidden w-full max-w-md lg:mx-0 lg:block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
+                <img
+                  src={tirzImagery.src}
+                  alt={tirzImagery.alt}
+                  width={tirzImagery.width}
+                  height={tirzImagery.height}
+                  className="absolute right-[8%] top-[6%] h-[58%] w-auto object-contain drop-shadow-xl"
+                />
+                <img
+                  src={semaImagery.src}
+                  alt={semaImagery.alt}
+                  width={semaImagery.width}
+                  height={semaImagery.height}
+                  fetchPriority="high"
+                  className="absolute bottom-[5%] left-[6%] h-[66%] w-auto object-contain drop-shadow-2xl"
+                />
+                <ImageDisclaimer overlay />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {reviewsFirst ? (
+        <>
+          <ReviewStrip />
+          <PatientReviews />
+          {block6}
+          {block4}
+          {block2}
+          {block3}
+          {block5}
+        </>
+      ) : (
+        <>
+          {block1}
+          {block2}
+          {block3}
+          {block4}
+          {block5}
+          {block6}
+        </>
+      )}
 
       <HowItWorksSteps
         eyebrow={null}
