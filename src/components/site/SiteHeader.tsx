@@ -146,6 +146,7 @@ const HAIR_SECTIONS: NavSection[] = [
 const WELLNESS_ITEMS: NavItem[] = [
   { label: "NAD+", to: "/nad-plus/" },
   { label: "Sermorelin", to: "/sermorelin/" },
+  { label: "Trazodone (Sleep)", to: "/trazodone/" },
 ];
 
 /**

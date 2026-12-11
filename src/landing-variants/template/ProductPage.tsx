@@ -83,6 +83,10 @@ export type ProductPageConfig = {
   safetyCards: readonly SafetyCard[];
   /** Compliance sentence shown under the pricing card (e.g. compounded). */
   disclosure?: string;
+  /** Short disclosure kept visible in the reviews-first hero. */
+  shortDisclosure?: string;
+  /** True for a product that never runs a promo code. */
+  noPromo?: boolean;
   faqTitle: string;
   faqDescription: string;
 };
@@ -130,6 +134,8 @@ export function ProductPage({
         ),
         lead: c.lead,
         compoundedNote: c.disclosure,
+        shortNote: c.shortDisclosure,
+        hasOffer: !c.noPromo,
         cta: heroCta,
         images: [c.image],
         tiles: [

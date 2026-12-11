@@ -97,6 +97,8 @@ export const CTA_IDS = {
   peptide_blend_footer: "peptide_blend_footer",
   ghk_cu_hero: "ghk_cu_hero",
   ghk_cu_footer: "ghk_cu_footer",
+  trazodone_hero: "trazodone_hero",
+  trazodone_footer: "trazodone_footer",
   how_it_works: "how_it_works",
   faq: "faq",
   safety: "safety",
@@ -262,6 +264,13 @@ const PEPTIDE_BLEND_INTAKE_URL =
 const GHK_CU_INTAKE_URL = "https://q.beemahealth.com/start-online-visit/ghkcu";
 
 /**
+ * Confirmed production Bask questionnaire URL (2026-12-10) for trazodone,
+ * given directly by Matt.
+ */
+const TRAZODONE_INTAKE_URL =
+  "https://q.beemahealth.com/start-online-visit/trazodone";
+
+/**
  * Money-page architecture (2026-09-03): each product that has a confirmed
  * Bask URL gets its own dedicated landing page (/tadalafil, /sildenafil,
  * /oral-finasteride, /ed-mints, /tirzepatide, /semaglutide) whose CTA goes
@@ -408,6 +417,8 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
   peptide_blend_footer: { label: "Get Started", to: PEPTIDE_BLEND_INTAKE_URL },
   ghk_cu_hero: { label: "Get Started", to: GHK_CU_INTAKE_URL },
   ghk_cu_footer: { label: "Get Started", to: GHK_CU_INTAKE_URL },
+  trazodone_hero: { label: "Get Started", to: TRAZODONE_INTAKE_URL },
+  trazodone_footer: { label: "Get Started", to: TRAZODONE_INTAKE_URL },
   /**
    * Category hub pages (2026-08-27) mix multiple products each, so there's
    * no single correct Bask intake path - these default to one product in

@@ -212,6 +212,14 @@ export const PRODUCT_PAGES: PageDef[] = [
     routeFile: "src/routes/sermorelin.tsx",
   },
   {
+    id: "trazodone",
+    path: "/trazodone/",
+    group: "product",
+    variants: true,
+    title: "Trazodone",
+    routeFile: "src/routes/trazodone.tsx",
+  },
+  {
     id: "mots-c",
     path: "/mots-c/",
     group: "product",
@@ -326,6 +334,7 @@ const CTA_PREFIX_TO_PAGE: readonly [string, string][] = [
   ["oral_minoxidil_women_", "oral-minoxidil-women"],
   ["nad_", "nad-plus"],
   ["sermorelin_", "sermorelin"],
+  ["trazodone_", "trazodone"],
   ["mots_c_", "mots-c"],
   ["ghk_cu_", "ghk-cu"],
   ["peptide_blend_", "bpc-157-tb-500-ghk-cu"],

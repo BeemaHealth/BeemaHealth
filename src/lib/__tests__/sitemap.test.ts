@@ -38,6 +38,7 @@ const EXPECTED_PATHS = [
   "/ed-mints-boston/",
   "/nad-plus/",
   "/sermorelin/",
+  "/trazodone/",
   "/mots-c/",
   "/bpc-157/",
   "/sexual-health/",

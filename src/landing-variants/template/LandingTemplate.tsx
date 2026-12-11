@@ -305,6 +305,10 @@ export type HeroProps = {
   priceNote?: ReactNode;
   /** Reviews-first only: disclosure the shorter hero line no longer carries. */
   compoundedNote?: string;
+  /** Reviews-first only: disclosure that stays visible in the small print. */
+  shortNote?: string;
+  /** Reviews-first only: false when the page runs no promo. */
+  hasOffer?: boolean;
   /** Replaces the default small print block under the tiles. */
   finePrint?: ReactNode;
 };
@@ -946,6 +950,8 @@ export function LandingTemplate(props: LandingTemplateProps) {
         finePrint: (
           <PriceFinePrint
             compoundedNote={props.hero.compoundedNote}
+            shortNote={props.hero.shortNote}
+            hasOffer={props.hero.hasOffer}
             details={props.hero.priceNote}
           />
         ),

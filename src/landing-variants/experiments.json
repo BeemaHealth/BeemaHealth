@@ -951,5 +951,18 @@
         "weight": 100
       }
     }
+  },
+  "trazodone": {
+    "experimentId": "trazodone-e1",
+    "variants": {
+      "v1-control": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v2-reviews-first": {
+        "status": "live",
+        "weight": 100
+      }
+    }
   }
 }

@@ -30,6 +30,7 @@ import { variant as tadalafilV0 } from "./tadalafil/v8-reviews-first";
 import { variant as tadalafilBostonV0 } from "./tadalafil-boston/v8-reviews-first";
 import { variant as tirzepatideV0 } from "./tirzepatide/v8-reviews-first";
 import { variant as tirzepatideHoustonV0 } from "./tirzepatide-houston/v8-reviews-first";
+import { variant as trazodoneV0 } from "./trazodone/v2-reviews-first";
 import { variant as weightLossV0 } from "./weight-loss/v8-reviews-first";
 
 export const EXPERIMENTS = {
@@ -144,6 +145,10 @@ export const EXPERIMENTS = {
   "tirzepatide-houston": {
     experimentId: "tirzepatide-houston-e1",
     variants: [{ variant: tirzepatideHoustonV0, weight: 100 }],
+  },
+  trazodone: {
+    experimentId: "trazodone-e1",
+    variants: [{ variant: trazodoneV0, weight: 100 }],
   },
   "weight-loss": {
     experimentId: "weight-loss-e1",

@@ -9,9 +9,15 @@ import { usePromoEvent } from "./BlackFriday";
  */
 export function PriceFinePrint({
   compoundedNote,
+  shortNote,
+  hasOffer = true,
   details,
 }: {
   compoundedNote?: string;
+  /** Disclosure that must stay visible, e.g. off-label use. */
+  shortNote?: string;
+  /** False on pages with no promo, so no end date is claimed. */
+  hasOffer?: boolean;
   details: ReactNode;
 }) {
   const ev = usePromoEvent();
@@ -23,8 +29,9 @@ export function PriceFinePrint({
   return (
     <div className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
       <p>
-        Offer ends {ev.endsLabel}. No charge unless prescribed; prescribing is
-        never guaranteed.
+        {hasOffer ? `Offer ends ${ev.endsLabel}. ` : null}No charge unless
+        prescribed; prescribing is never guaranteed.
+        {shortNote ? ` ${shortNote}` : null}
         {compounded ? ` ${COMPOUNDED_SHORT_NOTE}` : null}{" "}
         <button
           type="button"

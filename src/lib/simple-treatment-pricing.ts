@@ -388,6 +388,16 @@ export const GHK_CU_PRICING: SimpleCompoundedPricing = {
   quarterly: quarterlyPlan(597, 299),
 };
 
+/**
+ * Trazodone (new 2026-12-10, per Matt's cost sheet): FDA-approved generic
+ * tablets, offered for sleep only (off-label). $89 for 30 tablets, $99 for
+ * 90 tablets. 50 mg and 100 mg cost the same.
+ */
+export const TRAZODONE_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 89,
+  quarterly: quarterlyPlan(99, 89),
+};
+
 /** Short card headline, e.g. "$169/mo". */
 export function formatSimpleStartingAt(
   pricing: SimpleCompoundedPricing,
@@ -481,6 +491,7 @@ export function listKnownSimpleTreatmentPricingUsdAmounts(): number[] {
     BPC_157_CAPSULES_PRICING,
     BPC_TB500_GHK_CU_PRICING,
     GHK_CU_PRICING,
+    TRAZODONE_PRICING,
   ]) {
     amounts.add(roundMoney(pricing.monthlyUsd));
     if (pricing.quarterly) {

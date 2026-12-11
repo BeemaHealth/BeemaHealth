@@ -9,6 +9,10 @@ import {
 import { describe, expect, it } from "vitest";
 import { HERO_LINE } from "@/landing-variants/template/PatientReviews";
 import type { LandingVariant } from "@/landing-variants/types";
+import {
+  BOXED_WARNING,
+  OFF_LABEL_SHORT,
+} from "@/landing-variants/trazodone/shared";
 import { PATIENT_REVIEWS } from "@/lib/patient-reviews";
 
 type Modules = Record<string, { variant: LandingVariant }>;
@@ -21,6 +25,11 @@ const holidays: Modules = import.meta.glob(
   { eager: true },
 );
 const pageOf = (p: string) => p.split("/").at(-2)!;
+/** Reviews-first pages with no promo, covered by their own test below. */
+const NO_PROMO_PAGES = ["trazodone"];
+const promoDrafts = Object.entries(drafts).filter(
+  ([p]) => !NO_PROMO_PAGES.includes(pageOf(p)),
+);
 
 async function render(variant: LandingVariant): Promise<string> {
   const Page = variant.Component;
@@ -34,12 +43,12 @@ async function render(variant: LandingVariant): Promise<string> {
 }
 
 it("has a reviews-first variant for every holiday page", () => {
-  expect(Object.keys(drafts).map(pageOf).sort()).toEqual(
+  expect(promoDrafts.map(([p]) => pageOf(p)).sort()).toEqual(
     Object.keys(holidays).map(pageOf).sort(),
   );
 });
 
-describe.each(Object.entries(drafts).map(([p, m]) => [pageOf(p), m.variant]))(
+describe.each(promoDrafts.map(([p, m]) => [pageOf(p), m.variant]))(
   "%s reviews-first variant",
   (page, draft) => {
     const live = Object.entries(holidays).find(([p]) => pageOf(p) === page)![1]
@@ -105,4 +114,19 @@ it("hair-loss Get Started buttons scroll to the formulations, not an intake", as
   expect(html.match(/href="#hair-formulations"/g)).toHaveLength(2);
   expect(html).toContain('id="hair-formulations"');
   expect(html).not.toMatch(/cta_id=hair_(hero|footer)/);
+});
+
+it("trazodone reviews-first keeps off-label visible and claims no offer", async () => {
+  const [, trazodone] = Object.entries(drafts).find(
+    ([p]) => pageOf(p) === "trazodone",
+  )!;
+  const html = await render(trazodone.variant);
+  expect(html).toContain('id="reviews"');
+  expect(html).toContain(HERO_LINE);
+  expect(html).not.toContain("Offer ends");
+  expect(html).not.toContain("Copy code");
+  expect(
+    html.slice(html.indexOf("No charge unless"), html.indexOf("See details")),
+  ).toContain(OFF_LABEL_SHORT);
+  expect(html).toContain(BOXED_WARNING.slice(0, 60));
 });

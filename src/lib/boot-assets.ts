@@ -21,6 +21,7 @@ import hairLossSprayWomenPhoto from "@/assets/treatments/hair-loss-spray-women-b
 import oralMinoxidilPhoto from "@/assets/treatments/oral-minoxidil-tablets-bottle.webp";
 import nadInjectionPhoto from "@/assets/treatments/nad-injection-vial.webp";
 import sermorelinInjectionPhoto from "@/assets/treatments/sermorelin-injection-vial.webp";
+import trazodonePhoto from "@/assets/treatments/trazodone-oral-tablets-bottle.webp";
 import motsCInjectionPhoto from "@/assets/treatments/mots-c-injection-vial.webp";
 import bpc157InjectionPhoto from "@/assets/treatments/bpc-157-injection-vial.webp";
 import bpc157CapsulesPhoto from "@/assets/treatments/bpc-157-capsules-bottle.webp";
@@ -105,6 +106,8 @@ export function criticalBootImageUrls(pathname: string): string[] {
       return [nadInjectionPhoto];
     case "/sermorelin":
       return [sermorelinInjectionPhoto];
+    case "/trazodone":
+      return [trazodonePhoto];
     case "/mots-c":
       return [motsCInjectionPhoto];
     case "/bpc-157":

@@ -122,10 +122,11 @@ describe("GetStartedModal category/product config", () => {
 
   it("shows step 2 for Wellness now that NAD+ and Sermorelin are both live (2026-09-17)", () => {
     const wellness = GET_STARTED_CATEGORIES.find((c) => c.id === "wellness")!;
-    expect(wellness.products).toHaveLength(2);
+    expect(wellness.products).toHaveLength(3);
     expect(wellness.products.map((p) => p.label)).toEqual([
       "NAD+",
       "Sermorelin",
+      "Trazodone (Sleep)",
     ]);
     expect(wellness.directCtaId).toBeUndefined();
     expect(autoAdvanceCtaId(wellness)).toBeNull();

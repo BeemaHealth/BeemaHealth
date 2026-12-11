@@ -58,6 +58,10 @@ Added 2026-08-27, first pass, restructured 2026-08-28/29. These are **not** GLP-
 
 Educational (not commercial) companions live at `/learn/`. Program pages pull those guides from `src/content/learn/money-page-guides.ts`. Learn copy is unsigned; do not treat it as clinician-reviewed. Spec: `docs/features/learn.md`.
 
+## Trazodone (sleep, added 2026-12-10)
+
+`/trazodone/` is an FDA-approved generic, not compounded, offered **for sleep only**. Its FDA approval is for major depressive disorder, so sleep use is off-label: keep `OFF_LABEL_STATEMENT` and `BOXED_WARNING` (both in `src/landing-variants/trazodone/shared.ts`) on the page, and never call it an FDA-approved sleep aid. Listed in the Wellness nav dropdown and the Get Started picker. Price: `TRAZODONE_PRICING`.
+
 ## Money-page architecture (2026-09-03)
 
 Every product with a confirmed Bask URL gets its own dedicated **money page** - the page whose "Get Started" CTA goes straight to that product's Bask questionnaire, no intermediate hop:

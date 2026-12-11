@@ -203,6 +203,11 @@ export const GET_STARTED_CATEGORIES: GetStartedCategory[] = [
     products: [
       { kind: "cta", label: "NAD+", ctaId: CTA_IDS.nad_hero },
       { kind: "cta", label: "Sermorelin", ctaId: CTA_IDS.sermorelin_hero },
+      {
+        kind: "cta",
+        label: "Trazodone (Sleep)",
+        ctaId: CTA_IDS.trazodone_hero,
+      },
     ],
   },
 ];

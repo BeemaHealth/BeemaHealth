@@ -13,6 +13,7 @@ import { Route as YoutubeRouteImport } from './routes/youtube'
 import { Route as XRouteImport } from './routes/x'
 import { Route as WeightLossRouteImport } from './routes/weight-loss'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as TrazodoneRouteImport } from './routes/trazodone'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TirzepatideHoustonRouteImport } from './routes/tirzepatide-houston'
 import { Route as TirzepatideRouteImport } from './routes/tirzepatide'
@@ -134,6 +135,11 @@ const WeightLossRoute = WeightLossRouteImport.update({
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrazodoneRoute = TrazodoneRouteImport.update({
+  id: '/trazodone',
+  path: '/trazodone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsRoute = ToolsRouteImport.update({
@@ -709,6 +715,7 @@ export interface FileRoutesByFullPath {
   '/tirzepatide': typeof TirzepatideRoute
   '/tirzepatide-houston': typeof TirzepatideHoustonRoute
   '/tools': typeof ToolsRouteWithChildren
+  '/trazodone': typeof TrazodoneRoute
   '/verify-email': typeof VerifyEmailRouteWithChildren
   '/weight-loss': typeof WeightLossRoute
   '/x': typeof XRoute
@@ -812,6 +819,7 @@ export interface FileRoutesByTo {
   '/tiktok': typeof TiktokRoute
   '/tirzepatide': typeof TirzepatideRoute
   '/tirzepatide-houston': typeof TirzepatideHoustonRoute
+  '/trazodone': typeof TrazodoneRoute
   '/weight-loss': typeof WeightLossRoute
   '/x': typeof XRoute
   '/youtube': typeof YoutubeRoute
@@ -917,6 +925,7 @@ export interface FileRoutesById {
   '/tirzepatide': typeof TirzepatideRoute
   '/tirzepatide-houston': typeof TirzepatideHoustonRoute
   '/tools': typeof ToolsRouteWithChildren
+  '/trazodone': typeof TrazodoneRoute
   '/verify-email': typeof VerifyEmailRouteWithChildren
   '/weight-loss': typeof WeightLossRoute
   '/x': typeof XRoute
@@ -1027,6 +1036,7 @@ export interface FileRouteTypes {
     | '/tirzepatide'
     | '/tirzepatide-houston'
     | '/tools'
+    | '/trazodone'
     | '/verify-email'
     | '/weight-loss'
     | '/x'
@@ -1130,6 +1140,7 @@ export interface FileRouteTypes {
     | '/tiktok'
     | '/tirzepatide'
     | '/tirzepatide-houston'
+    | '/trazodone'
     | '/weight-loss'
     | '/x'
     | '/youtube'
@@ -1234,6 +1245,7 @@ export interface FileRouteTypes {
     | '/tirzepatide'
     | '/tirzepatide-houston'
     | '/tools'
+    | '/trazodone'
     | '/verify-email'
     | '/weight-loss'
     | '/x'
@@ -1343,6 +1355,7 @@ export interface RootRouteChildren {
   TirzepatideRoute: typeof TirzepatideRoute
   TirzepatideHoustonRoute: typeof TirzepatideHoustonRoute
   ToolsRoute: typeof ToolsRouteWithChildren
+  TrazodoneRoute: typeof TrazodoneRoute
   VerifyEmailRoute: typeof VerifyEmailRouteWithChildren
   WeightLossRoute: typeof WeightLossRoute
   XRoute: typeof XRoute
@@ -1391,6 +1404,13 @@ declare module '@tanstack/react-router' {
       path: '/verify-email'
       fullPath: '/verify-email'
       preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trazodone': {
+      id: '/trazodone'
+      path: '/trazodone'
+      fullPath: '/trazodone'
+      preLoaderRoute: typeof TrazodoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools': {
@@ -2317,6 +2337,7 @@ const rootRouteChildren: RootRouteChildren = {
   TirzepatideRoute: TirzepatideRoute,
   TirzepatideHoustonRoute: TirzepatideHoustonRoute,
   ToolsRoute: ToolsRouteWithChildren,
+  TrazodoneRoute: TrazodoneRoute,
   VerifyEmailRoute: VerifyEmailRouteWithChildren,
   WeightLossRoute: WeightLossRoute,
   XRoute: XRoute,
