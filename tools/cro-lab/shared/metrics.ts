@@ -383,7 +383,10 @@ export function compareToBaseline(v: Totals, base: Totals | null): Evidence {
     v.trackedVisitors < MIN_VISITORS ||
     base.trackedVisitors < MIN_VISITORS ||
     v.clickers < MIN_CLICKERS ||
-    base.clickers < MIN_CLICKERS
+    base.clickers < MIN_CLICKERS ||
+    // A stage can outnumber its base; the proportion test cannot handle that.
+    v.clickers > v.trackedVisitors ||
+    base.clickers > base.trackedVisitors
   ) {
     return { level: "insufficient", label: "Insufficient data" };
   }
@@ -719,4 +722,45 @@ export function trackingWarningText(
   if (totals.trackedDays === 0)
     return `Handoff tracking was not running on any of the ${days(totals.days)} with traffic in this date range, so there is no handoff rate.${started}`;
   return `The handoff rate is incomplete: handoff tracking was not running on ${totals.untrackedDays} of the ${days(totals.days)} with traffic in this date range. The rate uses only the ${totals.trackedVisitors.toLocaleString("en-US")} visitors from the ${days(totals.trackedDays)} tracked, not all ${totals.visitors.toLocaleString("en-US")}.${started} Pick a range that starts on or after that date for a clean rate.`;
+}
+
+/** Rates the variants table can show. Labels are "<stage> of <base>". */
+export const RATE_OPTIONS = [
+  { key: "handoff", label: "Handoff rate", of: "visitors" },
+  { key: "signup-handoffs", label: "Signup rate", of: "handoffs" },
+  { key: "signup-visitors", label: "Signup rate", of: "visitors" },
+  { key: "checkout-handoffs", label: "Checkout rate", of: "handoffs" },
+  { key: "checkout-visitors", label: "Checkout rate", of: "visitors" },
+  { key: "purchase-handoffs", label: "Purchase rate", of: "handoffs" },
+  { key: "purchase-visitors", label: "Purchase rate", of: "visitors" },
+] as const;
+export type RateKey = (typeof RATE_OPTIONS)[number]["key"];
+
+export const isRateKey = (value: unknown): value is RateKey =>
+  RATE_OPTIONS.some((o) => o.key === value);
+
+/**
+ * `totals` recast for the chosen rate: `rate` and its numerator (`clickers`)
+ * and denominator (`trackedVisitors`) are swapped, so lift and evidence work
+ * the same for every rate. rate is null when it cannot be computed.
+ */
+export function rateTotals(
+  totals: Totals,
+  down: DownstreamTotals | null,
+  key: RateKey,
+): Totals {
+  if (key === "handoff") return totals;
+  const [stage, of] = key.split("-") as [
+    "signup" | "checkout" | "purchase",
+    "handoffs" | "visitors",
+  ];
+  const num = down ? down[`${stage}s`] : null;
+  const den = of === "handoffs" ? totals.clickers : totals.trackedVisitors;
+  const known = num !== null && den !== null && den > 0;
+  return {
+    ...totals,
+    clickers: known ? num : null,
+    trackedVisitors: den ?? 0,
+    rate: known ? num / den : null,
+  };
 }

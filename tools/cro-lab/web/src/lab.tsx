@@ -14,9 +14,10 @@ import type {
   Mode,
   PathRow,
 } from "@shared/types.ts";
+import { isPeriod, type Period } from "@shared/period.ts";
 import { api, ApiError } from "./api.ts";
 
-export type Period = "1" | "3" | "7" | "14" | "30" | "all";
+export type { Period };
 
 type Ctx = {
   mode: Mode;
@@ -62,9 +63,7 @@ export function LabProvider({ children }: { children: ReactNode }) {
   );
   const [period, setPeriodRaw] = useState<Period>(() => {
     const saved = read("cro.period", "30");
-    return ["1", "3", "7", "14", "30", "all"].includes(saved)
-      ? (saved as Period)
-      : "30";
+    return isPeriod(saved) ? saved : "30";
   });
   const [state, setState] = useState<LabState | null>(null);
   const [rows, setRows] = useState<DailyRow[]>([]);

@@ -20,6 +20,7 @@ import {
   PathsPanel,
   TrackingWarning,
 } from "../components/Funnel.tsx";
+import { PurchaseSources } from "../components/PurchaseSources.tsx";
 import {
   bySource,
   downstreamRates,
@@ -86,8 +87,14 @@ function PageCard({
       : undefined;
   const up = (s.lift ?? 0) >= 0;
   return (
-    <button
+    <div
+      role="link"
+      tabIndex={0}
       onClick={() => go("page", s.page.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && e.target === e.currentTarget)
+          go("page", s.page.id);
+      }}
       style={{ animationDelay: `${i * 40}ms` }}
       className="rise group flex cursor-pointer flex-col gap-4 rounded-xl border border-line bg-surface/80 p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-teal/40 hover:bg-surface"
     >
@@ -242,12 +249,27 @@ function PageCard({
           </p>
         </div>
       )}
-    </button>
+    </div>
   );
 }
 
 const FUNNEL_KEY = "cro.overviewFunnel";
 const CARD_FUNNEL_KEY = "cro.cardFunnels";
+const SOURCES_KEY = "cro.overviewSources";
+const readOpen = (key: string) => {
+  try {
+    return localStorage.getItem(key) === "open";
+  } catch {
+    return false;
+  }
+};
+const saveOpen = (key: string, open: boolean) => {
+  try {
+    localStorage.setItem(key, open ? "open" : "closed");
+  } catch {
+    /* preference only */
+  }
+};
 const readHidden = (key: string) => {
   try {
     return localStorage.getItem(key) === "hidden";
@@ -266,6 +288,8 @@ const saveHidden = (key: string, hidden: boolean) => {
 function Totals({ period, group }: { period: Period; group: PageGroup }) {
   const { state, rows, paths, downstream } = useLab();
   const [hidden, setHidden] = useState(() => readHidden(FUNNEL_KEY));
+  // Closed until opened; the choice is remembered.
+  const [sourcesOpen, setSourcesOpen] = useState(() => readOpen(SOURCES_KEY));
   if (!state) return null;
   if (metricsUnavailable(state, rows)) return null;
   const label = GROUP_LABEL[group];
@@ -351,18 +375,35 @@ function Totals({ period, group }: { period: Period; group: PageGroup }) {
             sub={`of checkouts · ${fmtPct(rates.purchaseOfVisitors)} of visitors`}
           />
         </div>
-        <button
-          onClick={toggle}
-          aria-expanded={!hidden}
-          className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-2.5 text-xs font-medium hover:bg-raised"
-        >
-          {hidden ? (
-            <ChevronDown className="size-3.5" />
-          ) : (
-            <ChevronUp className="size-3.5" />
-          )}
-          {hidden ? "Show total funnel" : "Hide total funnel"}
-        </button>
+        <div className="flex shrink-0 flex-col items-stretch gap-2">
+          <button
+            onClick={toggle}
+            aria-expanded={!hidden}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-2.5 text-xs font-medium hover:bg-raised"
+          >
+            {hidden ? (
+              <ChevronDown className="size-3.5" />
+            ) : (
+              <ChevronUp className="size-3.5" />
+            )}
+            {hidden ? "Show total funnel" : "Hide total funnel"}
+          </button>
+          <button
+            onClick={() => {
+              setSourcesOpen(!sourcesOpen);
+              saveOpen(SOURCES_KEY, !sourcesOpen);
+            }}
+            aria-expanded={sourcesOpen}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-line-strong px-2.5 text-xs font-medium hover:bg-raised"
+          >
+            {sourcesOpen ? (
+              <ChevronUp className="size-3.5" />
+            ) : (
+              <ChevronDown className="size-3.5" />
+            )}
+            {sourcesOpen ? "Hide purchase sources" : "Show purchase sources"}
+          </button>
+        </div>
       </div>
       <p className="mt-2 text-[11px] text-faint">
         Visitors are the sum of daily users across these pages.{" "}
@@ -372,6 +413,15 @@ function Totals({ period, group }: { period: Period; group: PageGroup }) {
             ? `Handoffs and rate use the ${t.trackedDays} tracked ${t.trackedDays === 1 ? "day" : "days"} only.`
             : ""}
       </p>
+      {sourcesOpen && (
+        <div className="mt-4 border-t border-line pt-4">
+          <PurchaseSources
+            pages={state.pages}
+            rows={rows.filter((r) => r.date >= from && r.date <= to)}
+            down={downstream.filter((r) => r.date >= from && r.date <= to)}
+          />
+        </div>
+      )}
       {!hidden && t.visitors > 0 && (
         <div className="mt-4 border-t border-line pt-4">
           <TrackingWarning totals={t} since={state.analytics.trackingStart} />

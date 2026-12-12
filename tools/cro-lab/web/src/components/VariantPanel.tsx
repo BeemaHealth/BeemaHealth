@@ -27,6 +27,7 @@ import {
   sumRows,
   variantReport,
 } from "@shared/metrics.ts";
+import { DATA_FROM } from "@shared/period.ts";
 import { fmtDateKey, fmtDateTime } from "@shared/time.ts";
 import { api, ApiError } from "../api.ts";
 import { useLab } from "../lab.tsx";
@@ -234,8 +235,7 @@ export function VariantPanel({
     .filter((d) => d.variantId === variantId)
     .sort((a, b) => a.startUtc.localeCompare(b.startUtc));
   const noData = metricsUnavailable(state!, rows);
-  const { from, to } = rangeFor("all");
-  const wantedRange = rangeFor(period);
+  const { from, to } = rangeFor(period);
 
   const report = useMemo(
     () =>
@@ -244,11 +244,11 @@ export function VariantPanel({
         deployments: deps,
         pageId,
         variantId,
-        from: period === "all" ? from : wantedRange.from,
+        from,
         to,
         windowIds: windowSel === "all" ? undefined : [windowSel],
       }),
-    [rows, deps, pageId, variantId, period, windowSel],
+    [rows, deps, pageId, variantId, from, to, windowSel],
   );
   const variantPathRows = useMemo(
     () =>
@@ -257,11 +257,11 @@ export function VariantPanel({
         deployments: deps,
         pageId,
         variantId,
-        from: period === "all" ? from : wantedRange.from,
+        from,
         to,
         windowIds: windowSel === "all" ? undefined : [windowSel],
       }),
-    [paths, deps, pageId, variantId, period, windowSel],
+    [paths, deps, pageId, variantId, from, to, windowSel],
   );
   const filtered = useMemo(
     () =>
@@ -280,11 +280,11 @@ export function VariantPanel({
         pageRows: rows,
         deployments: deps,
         variantId,
-        from: period === "all" ? from : wantedRange.from,
+        from,
         to,
         windowIds: windowSel === "all" ? undefined : [windowSel],
       }),
-    [downstream, pageId, report, rows, deps, variantId, period, windowSel],
+    [downstream, pageId, report, rows, deps, variantId, from, to, windowSel],
   );
   // The funnel graphic shows the Bask stages only when no source is picked.
   const down =
@@ -311,8 +311,8 @@ export function VariantPanel({
             deployments: deps,
             pageId,
             variantId: baseId,
-            from,
-            to,
+            from: DATA_FROM,
+            to: today(),
           }).totals
         : null,
     [rows, deps, pageId, baseId, variantId],

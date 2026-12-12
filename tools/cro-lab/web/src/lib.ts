@@ -1,5 +1,6 @@
 import type {
   DailyRow,
+  DownstreamRow,
   PageGroup,
   LabState,
   PageDef,
@@ -13,6 +14,10 @@ import {
   compareToBaseline,
   observedLift,
   sumRows,
+  isRateKey,
+  rateTotals,
+  type RateKey,
+  variantDownstream,
   variantReport,
   variantStatus,
   type DownstreamTotals,
@@ -21,8 +26,13 @@ import {
   type VariantReport,
 } from "@shared/metrics.ts";
 import { SHARED_CTA_NOTE } from "@shared/pages.ts";
-import { addDays, denverDate, fmtDateKey } from "@shared/time.ts";
-import type { Period } from "./lab.tsx";
+import { denverDate, fmtDateKey } from "@shared/time.ts";
+import {
+  DATA_FROM,
+  customRange,
+  periodRange,
+  type Period,
+} from "@shared/period.ts";
 
 /** True when there is no usable GA4 data to show (not connected, signed out, or empty). */
 export const metricsUnavailable = (state: LabState, rows: DailyRow[]) =>
@@ -33,19 +43,20 @@ export const metricsUnavailable = (state: LabState, rows: DailyRow[]) =>
 export const today = () => denverDate(new Date());
 
 export function rangeFor(period: Period): { from: string; to: string } {
-  const to = today();
-  return {
-    from: period === "all" ? "2026-08-01" : addDays(to, -(Number(period) - 1)),
-    to,
-  };
+  return periodRange(period, today());
 }
 
 export const periodLabel = (p: Period) => {
   const { from, to } = rangeFor(p);
   const dates =
     from === to ? fmtDateKey(to) : `${fmtDateKey(from)} - ${fmtDateKey(to)}`;
-  const name =
-    p === "all" ? "All time" : p === "1" ? "Today so far" : `Last ${p} days`;
+  const name = customRange(p)
+    ? "Custom range"
+    : p === "all"
+      ? "All time"
+      : p === "1"
+        ? "Today so far"
+        : `Last ${p} days`;
   return `${name} (${dates})`;
 };
 
@@ -55,12 +66,14 @@ export type VariantRow = {
   report: VariantReport;
   /** All-time report (every window), used as the baseline comparison. */
   allTime: VariantReport;
+  /** Bask signups, checkouts and purchases in range. null when untracked. */
+  down: DownstreamTotals | null;
+  /** The selected rate in range; `lift` and `evidence` compare this one. */
+  rate: number | null;
   windows: LabState["data"]["deployments"];
   evidence: Evidence;
   lift: number | null;
 };
-
-const ALL_FROM = "2026-08-01";
 
 export function pageRows(
   state: LabState,
@@ -68,6 +81,8 @@ export function pageRows(
   pageId: string,
   period: Period,
   baselineId: string | null,
+  downstream: DownstreamRow[],
+  rateKey: RateKey,
 ): VariantRow[] {
   const { from, to } = rangeFor(period);
   const deps = state.data.deployments;
@@ -84,30 +99,54 @@ export function pageRows(
   const reports = new Map(
     variants.map((v) => [
       v.id,
-      { range: make(v, from, to), all: make(v, ALL_FROM, to) },
+      { range: make(v, from, to), all: make(v, DATA_FROM, today()) },
     ]),
   );
+  const downFor = (id: string, report: VariantReport, f: string, t: string) =>
+    report.totals.clickers === null
+      ? null
+      : variantDownstream({
+          down: downstream,
+          pageId,
+          report,
+          pageRows: rows,
+          deployments: deps,
+          variantId: id,
+          from: f,
+          to: t,
+        });
   const base = baselineId ? reports.get(baselineId) : undefined;
+  const baseTotals =
+    base && baselineId
+      ? rateTotals(
+          base.all.totals,
+          downFor(baselineId, base.all, DATA_FROM, today()),
+          rateKey,
+        )
+      : null;
   return variants.map((v) => {
     const r = reports.get(v.id)!;
     const isBase = v.id === baselineId;
+    const down = downFor(v.id, r.range, from, to);
+    const totals = rateTotals(r.range.totals, down, rateKey);
     return {
       variant: v,
       status: variantStatus(state.data, v),
       report: r.range,
       allTime: r.all,
+      down,
+      rate: totals.rate,
       windows: deps
         .filter((d) => d.pageId === pageId && d.variantId === v.id)
         .sort((a, b) => a.startUtc.localeCompare(b.startUtc)),
       evidence:
-        isBase || !base
+        isBase || !baseTotals
           ? ({
               level: "none",
               label: isBase ? "Baseline" : "No baseline",
             } as Evidence)
-          : compareToBaseline(r.range.totals, base.all.totals),
-      lift:
-        isBase || !base ? null : observedLift(r.range.totals, base.all.totals),
+          : compareToBaseline(totals, baseTotals),
+      lift: isBase || !baseTotals ? null : observedLift(totals, baseTotals),
     };
   });
 }
@@ -245,8 +284,8 @@ export function summarize(
           deployments: deps,
           pageId: page.id,
           variantId: prev.id,
-          from: ALL_FROM,
-          to,
+          from: DATA_FROM,
+          to: today(),
         }).totals;
         evidence = compareToBaseline(totals, prevTotals);
         lift = observedLift(totals, prevTotals);
@@ -386,6 +425,7 @@ export const GROUP_LABEL: Record<PageGroup, string> = {
   product: "Product pages",
 };
 
+const RATE_KEY = "cro-lab:rate";
 const GROUP_KEY = "cro.overviewGroup";
 
 /** Which Overview tab was last open; shared so "back" from a page returns to it. */
@@ -402,6 +442,24 @@ export function readGroup(): PageGroup {
 export function saveGroup(group: PageGroup): void {
   try {
     localStorage.setItem(GROUP_KEY, group);
+  } catch {
+    /* preference only */
+  }
+}
+
+/** The rate column last picked on a page view. */
+export function readRate(): RateKey {
+  try {
+    const stored = localStorage.getItem(RATE_KEY);
+    return isRateKey(stored) ? stored : "handoff";
+  } catch {
+    return "handoff";
+  }
+}
+
+export function saveRate(key: RateKey): void {
+  try {
+    localStorage.setItem(RATE_KEY, key);
   } catch {
     /* preference only */
   }

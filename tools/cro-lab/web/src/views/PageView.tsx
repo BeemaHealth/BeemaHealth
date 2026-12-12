@@ -16,6 +16,7 @@ import {
 import { useMemo, useState } from "react";
 import { fmtInt, fmtLift, fmtPct } from "@shared/format.ts";
 import { fmtDay } from "@shared/time.ts";
+import { RATE_OPTIONS, type RateKey } from "@shared/metrics.ts";
 import { CANONICAL_ORIGIN } from "@shared/pages.ts";
 import { api, ApiError } from "../api.ts";
 import { go, useLab } from "../lab.tsx";
@@ -31,6 +32,8 @@ import {
   metricsUnavailable,
   pageRows,
   previewUrl,
+  readRate,
+  saveRate,
   stagingPreviewUrl,
   saveGroup,
   summarize,
@@ -47,7 +50,17 @@ import {
   cx,
 } from "../ui.tsx";
 
-type SortKey = "name" | "status" | "visitors" | "clickers" | "rate" | "lift";
+type SortKey =
+  | "name"
+  | "status"
+  | "visitors"
+  | "clickers"
+  | "signups"
+  | "checkouts"
+  | "purchases"
+  | "rate"
+  | "lift";
+const DOWNSTREAM_COLUMNS = ["signups", "checkouts", "purchases"] as const;
 const STATUS_ORDER = {
   live: 0,
   ready: 1,
@@ -64,7 +77,7 @@ export function PageView({
   pageId: string;
   variantId?: string;
 }) {
-  const { state, rows, period, mode, setState } = useLab();
+  const { state, rows, downstream, period, mode, setState } = useLab();
   const [create, setCreate] = useState<string | null>(null);
   const [mainFor, setMainFor] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({
@@ -73,12 +86,25 @@ export function PageView({
   });
   const [baseline, setBaseline] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [rateKey, setRateKey] = useState<RateKey>(readRate);
+  const rateOption = RATE_OPTIONS.find((o) => o.key === rateKey)!;
   const page = state!.pages.find((p) => p.id === pageId);
   const baselineId =
     baseline ?? (page ? defaultBaseline(state!, pageId) : null);
   const table = useMemo(
-    () => (page ? pageRows(state!, rows, pageId, period, baselineId) : []),
-    [state, rows, pageId, period, baselineId, page],
+    () =>
+      page
+        ? pageRows(
+            state!,
+            rows,
+            pageId,
+            period,
+            baselineId,
+            downstream,
+            rateKey,
+          )
+        : [],
+    [state, rows, pageId, period, baselineId, page, downstream, rateKey],
   );
   if (!page)
     return (
@@ -103,8 +129,12 @@ export function PageView({
         return r.report.totals.visitors;
       case "clickers":
         return r.report.totals.clickers ?? -1;
+      case "signups":
+      case "checkouts":
+      case "purchases":
+        return r.down?.[k] ?? -1;
       case "rate":
-        return r.report.totals.rate ?? -1;
+        return r.rate ?? -1;
       case "lift":
         return r.lift ?? -999;
     }
@@ -322,6 +352,24 @@ export function PageView({
               {table.length}
             </span>
           </h2>
+          <label className="ml-auto flex items-center gap-2 text-xs text-faint">
+            Rate shown
+            <select
+              value={rateKey}
+              onChange={(e) => {
+                const key = e.target.value as RateKey;
+                setRateKey(key);
+                saveRate(key);
+              }}
+              className="rounded-md border border-line-strong bg-bg px-2 py-1 text-xs text-ink"
+            >
+              {RATE_OPTIONS.map((o) => (
+                <option key={o.key} value={o.key}>
+                  {o.label} of {o.of}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="flex items-center gap-2 text-xs text-faint">
             Compare against
             <select
@@ -338,7 +386,7 @@ export function PageView({
           </label>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px] text-sm">
+          <table className="w-full min-w-[1300px] text-sm">
             <thead className="border-b border-line text-left text-[11px] text-faint">
               <tr>
                 {head("name", "Variant")}
@@ -357,7 +405,10 @@ export function PageView({
                 </th>
                 {head("visitors", "Visitors", true)}
                 {head("clickers", "Handoffs", true)}
-                {head("rate", "Rate", true)}
+                {head("signups", "Signups", true)}
+                {head("checkouts", "Checkouts", true)}
+                {head("purchases", "Purchases", true)}
+                {head("rate", `${rateOption.label} of ${rateOption.of}`, true)}
                 {head("lift", "vs baseline", true)}
                 <th
                   scope="col"
@@ -431,11 +482,26 @@ export function PageView({
                         <span className="text-faint">–</span>
                       )}
                     </td>
+                    {DOWNSTREAM_COLUMNS.map((k) => (
+                      <td key={k} className="num px-3 py-3 text-right">
+                        {noData ? (
+                          "n/a"
+                        ) : inRange ? (
+                          r.down ? (
+                            fmtInt(r.down[k])
+                          ) : (
+                            "n/a"
+                          )
+                        ) : (
+                          <span className="text-faint">–</span>
+                        )}
+                      </td>
+                    ))}
                     <td className="num px-3 py-3 text-right font-semibold">
                       {noData ? (
                         "n/a"
                       ) : inRange ? (
-                        fmtPct(t.rate)
+                        fmtPct(r.rate)
                       ) : (
                         <span className="font-normal text-faint">–</span>
                       )}

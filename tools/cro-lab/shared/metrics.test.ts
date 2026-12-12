@@ -17,6 +17,9 @@ import {
   sumRows,
   validateWindows,
   variantReport,
+  RATE_OPTIONS,
+  isRateKey,
+  rateTotals,
 } from "./metrics.ts";
 import {
   denverDate,
@@ -574,4 +577,21 @@ test("variantPaths splits a switch day by minute and pathSummary counts distinct
   assert.equal(sum.landed, 11);
   assert.equal(sum.destinations[0].sessions, 2);
   assert.equal(sum.destinations[0].pages, 1);
+});
+
+test("rateTotals swaps in the chosen numerator and denominator", () => {
+  const totals = {
+    ...sumRows([]),
+    visitors: 200,
+    trackedVisitors: 200,
+    clickers: 40,
+    rate: 0.2,
+  };
+  const down = { signups: 20, checkouts: 10, purchases: 4 };
+  const rates = RATE_OPTIONS.map((o) => rateTotals(totals, down, o.key).rate);
+  assert.deepEqual(rates, [0.2, 0.5, 0.1, 0.25, 0.05, 0.1, 0.02]);
+  assert.equal(rateTotals(totals, null, "signup-visitors").rate, null);
+  const none = { ...totals, clickers: 0 };
+  assert.equal(rateTotals(none, down, "signup-handoffs").rate, null);
+  assert.ok(isRateKey("purchase-visitors") && !isRateKey("bogus"));
 });

@@ -1,4 +1,10 @@
 import { AlertTriangle } from "lucide-react";
+import {
+  useCallback,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import { fmtInt, fmtPct } from "@shared/format.ts";
 import {
   pathSummary,
@@ -10,6 +16,29 @@ import {
 } from "@shared/metrics.ts";
 import type { PathRow } from "@shared/types.ts";
 import { cx } from "../ui.tsx";
+import { SourcePopover } from "./SourcePopover.tsx";
+import { useDismiss } from "./useDismiss.ts";
+
+/** Open state and trigger props for the box that groups the smaller sources. */
+function useRestBox() {
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const root = useDismiss<HTMLDivElement>(open, close);
+  const trigger = {
+    role: "button",
+    tabIndex: 0,
+    "aria-expanded": open,
+    "aria-label": "Show the other sources",
+    className: "cursor-pointer hover:[&_rect]:stroke-teal",
+    onClick: () => setOpen((o) => !o),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      setOpen((o) => !o);
+    },
+  };
+  return { open, root, trigger };
+}
 
 const KIND_COLOR: Record<string, string> = {
   "Paid search": "bg-teal",
@@ -177,6 +206,7 @@ export function FunnelGraphic({
   const gap = 4;
   const y2 = H1 + gap;
   // Top 4 sources feed in from above; the rest are grouped.
+  const restBox = useRestBox();
   const ranked = [...sources]
     .filter((r) => r.totals.visitors > 0)
     .sort((a, b) => b.totals.visitors - a.totals.visitors);
@@ -219,250 +249,268 @@ export function FunnelGraphic({
   const labelX = (w: number) => cx0 + w / 2 + 18;
   return (
     <div>
-      <svg
-        viewBox={`0 0 ${W} ${TOP + bodyH}`}
-        className="mx-auto w-full max-w-[720px]"
-        role="img"
-        aria-label={`Funnel: ${totals.visitors} landing visitors${tracked ? `, ${totals.clickers} intake handoffs, ${fmtPct(totals.rate)} rate` : ", handoffs not tracked for this period"}${showDown ? `, ${down.signups} Bask signups, ${down.checkouts} Bask checkouts, ${down.purchases} Bask purchases` : ""}`}
-      >
-        {shown.map((r, i) => {
-          const px = ((i + 0.5) / shown.length) * W;
-          const tx = tl + ((i + 0.5) / shown.length) * (tr - tl);
-          const share = r.n / Math.max(1, totals.visitors);
-          return (
-            <g key={r.label}>
-              <path
-                d={`M${px},${pillH} C${px},${TOP - 24} ${tx},${TOP - 40} ${tx},${TOP}`}
-                className="stroke-teal/45"
-                fill="none"
-                strokeWidth={Math.max(1.5, share * 14)}
-                strokeLinecap="round"
-              />
-              <rect
-                x={px - pillW / 2}
-                y={0}
-                width={pillW}
-                height={pillH}
-                rx={10}
-                className="fill-raised stroke-line-strong"
-              />
-              <text
-                x={px}
-                y={18}
-                textAnchor="middle"
-                className="fill-soft text-[11px]"
+      <div ref={restBox.root} className="relative mx-auto w-full max-w-[720px]">
+        <svg
+          viewBox={`0 0 ${W} ${TOP + bodyH}`}
+          className="w-full"
+          role={rest.length ? "group" : "img"}
+          aria-label={`Funnel: ${totals.visitors} landing visitors${tracked ? `, ${totals.clickers} intake handoffs, ${fmtPct(totals.rate)} rate` : ", handoffs not tracked for this period"}${showDown ? `, ${down.signups} Bask signups, ${down.checkouts} Bask checkouts, ${down.purchases} Bask purchases` : ""}`}
+        >
+          {shown.map((r, i) => {
+            const px = ((i + 0.5) / shown.length) * W;
+            const tx = tl + ((i + 0.5) / shown.length) * (tr - tl);
+            const share = r.n / Math.max(1, totals.visitors);
+            return (
+              <g
+                key={r.label}
+                {...(rest.length && i === shown.length - 1
+                  ? restBox.trigger
+                  : {})}
               >
-                {trim(r.label)}
-              </text>
-              <text
-                x={px}
-                y={36}
-                textAnchor="middle"
-                className="num fill-ink text-[15px] font-semibold"
-              >
-                {fmtInt(r.n)}
-              </text>
-            </g>
-          );
-        })}
-        <g transform={`translate(0,${TOP})`}>
-          <polygon
-            points={`${tl},0 ${tr},0 ${mr},${H1} ${ml},${H1}`}
-            className="fill-teal/70"
-          />
-          <text
-            x={cx0}
-            y={H1 / 2 - 10}
-            textAnchor="middle"
-            className="num fill-bg text-[40px] font-bold"
-          >
-            {fmtInt(totals.visitors)}
-          </text>
-          <text
-            x={cx0}
-            y={H1 / 2 + 16}
-            textAnchor="middle"
-            className="fill-bg text-[14px] font-semibold"
-          >
-            Landing page visitors
-          </text>
-          <text
-            x={cx0}
-            y={H1 / 2 + 36}
-            textAnchor="middle"
-            className="fill-bg text-[12px]"
-          >
-            {`over ${totals.days} ${totals.days === 1 ? "day" : "days"}`}
-          </text>
-          {tracked ? (
-            <>
-              <polygon
-                points={`${ml},${y2} ${mr},${y2} ${sr},${y2 + H2} ${sl},${y2 + H2}`}
-                className="fill-amber"
-              />
-              <text
-                x={cx0}
-                y={y2 + H2 / 2 + 11}
-                textAnchor="middle"
-                className="num fill-bg text-[32px] font-bold"
-              >
-                {fmtInt(totals.clickers)}
-              </text>
-              <text
-                x={labelX(midW)}
-                y={y2 + H2 / 2 - 2}
-                className="fill-ink text-[13px] font-semibold"
-              >
-                Intake handoffs ({fmtPct(totals.rate)})
-              </text>
-              <text
-                x={labelX(midW)}
-                y={y2 + H2 / 2 + 15}
-                className="fill-soft text-[11px]"
-              >
-                {`of ${fmtInt(totals.trackedVisitors)} visitors on ${totals.trackedDays} ${totals.trackedDays === 1 ? "day" : "days"}${totals.untrackedDays > 0 ? " with tracking" : ""}`}
-              </text>
-              {!showDown && (
-                <>
-                  <path
-                    d={`M${cx0},${y2 + H2 + 6} v14 m-7,-7 l7,7 l7,-7`}
-                    className="stroke-amber"
-                    fill="none"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <text
-                    x={cx0}
-                    y={y2 + H2 + 40}
-                    textAnchor="middle"
-                    className="fill-soft text-[13px] font-medium"
-                  >
-                    To Bask intake
-                  </text>
-                </>
-              )}
-              {showDown && (
-                <>
-                  <line
-                    x1={cx0 - spoutW / 2 - 10}
-                    x2={labelX(spoutW) + 120}
-                    y1={y2 + H2 + baskGap / 2}
-                    y2={y2 + H2 + baskGap / 2}
-                    className="stroke-line-strong"
-                    strokeDasharray="4 4"
-                  />
-                  <text
-                    x={labelX(spoutW)}
-                    y={y2 + H2 + baskGap / 2 - 4}
-                    className="fill-soft text-[11px]"
-                  >
-                    Bask intake starts here
-                  </text>
-                  <polygon
-                    points={`${sl},${y3} ${sr},${y3} ${s3r},${y3 + H3} ${s3l},${y3 + H3}`}
-                    className="fill-sky"
-                  />
-                  <text
-                    x={cx0}
-                    y={y3 + H3 / 2 + 10}
-                    textAnchor="middle"
-                    className="num fill-bg text-[28px] font-bold"
-                  >
-                    {fmtInt(down.signups)}
-                  </text>
-                  <text
-                    x={labelX(spoutW)}
-                    y={y3 + H3 / 2 + 5}
-                    className="fill-ink text-[13px] font-semibold"
-                  >
-                    Bask signups ({fmtPct(rates.signupOfHandoff)} of handoffs)
-                  </text>
-                  <text
-                    x={labelX(spoutW)}
-                    y={y3 + H3 / 2 + 21}
-                    className="fill-soft text-[11px]"
-                  >
-                    {fmtPct(rates.signupOfVisitors)} of landing visitors
-                  </text>
-                  <polygon
-                    points={`${s3l},${y4} ${s3r},${y4} ${s4r},${y4 + H3} ${s4l},${y4 + H3}`}
-                    className="fill-amber"
-                  />
-                  <text
-                    x={cx0}
-                    y={y4 + H3 / 2 + 10}
-                    textAnchor="middle"
-                    className="num fill-bg text-[28px] font-bold"
-                  >
-                    {fmtInt(down.checkouts)}
-                  </text>
-                  <text
-                    x={labelX(w3)}
-                    y={y4 + H3 / 2 + 5}
-                    className="fill-ink text-[13px] font-semibold"
-                  >
-                    Bask checkouts ({fmtPct(rates.checkoutOfSignup)} of signups)
-                  </text>
-                  <text
-                    x={labelX(w3)}
-                    y={y4 + H3 / 2 + 21}
-                    className="fill-soft text-[11px]"
-                  >
-                    {fmtPct(rates.checkoutOfVisitors)} of landing visitors
-                  </text>
-                  <polygon
-                    points={`${s4l},${y5} ${s4r},${y5} ${s5r},${y5 + H3} ${s5l},${y5 + H3}`}
-                    className="fill-teal"
-                  />
-                  <text
-                    x={cx0}
-                    y={y5 + H3 / 2 + 10}
-                    textAnchor="middle"
-                    className="num fill-bg text-[28px] font-bold"
-                  >
-                    {fmtInt(down.purchases)}
-                  </text>
-                  <text
-                    x={labelX(w4)}
-                    y={y5 + H3 / 2 + 5}
-                    className="fill-ink text-[13px] font-semibold"
-                  >
-                    Bask purchases ({fmtPct(rates.purchaseOfCheckout)} of
-                    checkouts)
-                  </text>
-                  <text
-                    x={labelX(w4)}
-                    y={y5 + H3 / 2 + 21}
-                    className="fill-soft text-[11px]"
-                  >
-                    {fmtPct(rates.purchaseOfVisitors)} of landing visitors
-                  </text>
-                </>
-              )}
-              {drop > 0 && (
+                <path
+                  d={`M${px},${pillH} C${px},${TOP - 24} ${tx},${TOP - 40} ${tx},${TOP}`}
+                  className="stroke-teal/45"
+                  fill="none"
+                  strokeWidth={Math.max(1.5, share * 14)}
+                  strokeLinecap="round"
+                />
+                <rect
+                  x={px - pillW / 2}
+                  y={0}
+                  width={pillW}
+                  height={pillH}
+                  rx={10}
+                  className="fill-raised stroke-line-strong"
+                />
                 <text
-                  x={tr}
-                  y={H1 + 4}
-                  textAnchor="end"
-                  className="num fill-soft text-[12px]"
+                  x={px}
+                  y={18}
+                  textAnchor="middle"
+                  className="fill-soft text-[11px]"
                 >
-                  {fmtInt(drop)} did not continue
+                  {trim(r.label)}
                 </text>
-              )}
-            </>
-          ) : (
+                <text
+                  x={px}
+                  y={36}
+                  textAnchor="middle"
+                  className="num fill-ink text-[15px] font-semibold"
+                >
+                  {fmtInt(r.n)}
+                </text>
+              </g>
+            );
+          })}
+          <g transform={`translate(0,${TOP})`}>
+            <polygon
+              points={`${tl},0 ${tr},0 ${mr},${H1} ${ml},${H1}`}
+              className="fill-teal/70"
+            />
             <text
               x={cx0}
-              y={y2 + 40}
+              y={H1 / 2 - 10}
               textAnchor="middle"
-              className="fill-soft text-[13px]"
+              className="num fill-bg text-[40px] font-bold"
             >
-              Handoff tracking did not exist for these dates.
+              {fmtInt(totals.visitors)}
             </text>
-          )}
-        </g>
-      </svg>
+            <text
+              x={cx0}
+              y={H1 / 2 + 16}
+              textAnchor="middle"
+              className="fill-bg text-[14px] font-semibold"
+            >
+              Landing page visitors
+            </text>
+            <text
+              x={cx0}
+              y={H1 / 2 + 36}
+              textAnchor="middle"
+              className="fill-bg text-[12px]"
+            >
+              {`over ${totals.days} ${totals.days === 1 ? "day" : "days"}`}
+            </text>
+            {tracked ? (
+              <>
+                <polygon
+                  points={`${ml},${y2} ${mr},${y2} ${sr},${y2 + H2} ${sl},${y2 + H2}`}
+                  className="fill-amber"
+                />
+                <text
+                  x={cx0}
+                  y={y2 + H2 / 2 + 11}
+                  textAnchor="middle"
+                  className="num fill-bg text-[32px] font-bold"
+                >
+                  {fmtInt(totals.clickers)}
+                </text>
+                <text
+                  x={labelX(midW)}
+                  y={y2 + H2 / 2 - 2}
+                  className="fill-ink text-[13px] font-semibold"
+                >
+                  Intake handoffs ({fmtPct(totals.rate)})
+                </text>
+                <text
+                  x={labelX(midW)}
+                  y={y2 + H2 / 2 + 15}
+                  className="fill-soft text-[11px]"
+                >
+                  {`of ${fmtInt(totals.trackedVisitors)} visitors on ${totals.trackedDays} ${totals.trackedDays === 1 ? "day" : "days"}${totals.untrackedDays > 0 ? " with tracking" : ""}`}
+                </text>
+                {!showDown && (
+                  <>
+                    <path
+                      d={`M${cx0},${y2 + H2 + 6} v14 m-7,-7 l7,7 l7,-7`}
+                      className="stroke-amber"
+                      fill="none"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <text
+                      x={cx0}
+                      y={y2 + H2 + 40}
+                      textAnchor="middle"
+                      className="fill-soft text-[13px] font-medium"
+                    >
+                      To Bask intake
+                    </text>
+                  </>
+                )}
+                {showDown && (
+                  <>
+                    <line
+                      x1={cx0 - spoutW / 2 - 10}
+                      x2={labelX(spoutW) + 120}
+                      y1={y2 + H2 + baskGap / 2}
+                      y2={y2 + H2 + baskGap / 2}
+                      className="stroke-line-strong"
+                      strokeDasharray="4 4"
+                    />
+                    <text
+                      x={labelX(spoutW)}
+                      y={y2 + H2 + baskGap / 2 - 4}
+                      className="fill-soft text-[11px]"
+                    >
+                      Bask intake starts here
+                    </text>
+                    <polygon
+                      points={`${sl},${y3} ${sr},${y3} ${s3r},${y3 + H3} ${s3l},${y3 + H3}`}
+                      className="fill-sky"
+                    />
+                    <text
+                      x={cx0}
+                      y={y3 + H3 / 2 + 10}
+                      textAnchor="middle"
+                      className="num fill-bg text-[28px] font-bold"
+                    >
+                      {fmtInt(down.signups)}
+                    </text>
+                    <text
+                      x={labelX(spoutW)}
+                      y={y3 + H3 / 2 + 5}
+                      className="fill-ink text-[13px] font-semibold"
+                    >
+                      Bask signups ({fmtPct(rates.signupOfHandoff)} of handoffs)
+                    </text>
+                    <text
+                      x={labelX(spoutW)}
+                      y={y3 + H3 / 2 + 21}
+                      className="fill-soft text-[11px]"
+                    >
+                      {fmtPct(rates.signupOfVisitors)} of landing visitors
+                    </text>
+                    <polygon
+                      points={`${s3l},${y4} ${s3r},${y4} ${s4r},${y4 + H3} ${s4l},${y4 + H3}`}
+                      className="fill-amber"
+                    />
+                    <text
+                      x={cx0}
+                      y={y4 + H3 / 2 + 10}
+                      textAnchor="middle"
+                      className="num fill-bg text-[28px] font-bold"
+                    >
+                      {fmtInt(down.checkouts)}
+                    </text>
+                    <text
+                      x={labelX(w3)}
+                      y={y4 + H3 / 2 + 5}
+                      className="fill-ink text-[13px] font-semibold"
+                    >
+                      Bask checkouts ({fmtPct(rates.checkoutOfSignup)} of
+                      signups)
+                    </text>
+                    <text
+                      x={labelX(w3)}
+                      y={y4 + H3 / 2 + 21}
+                      className="fill-soft text-[11px]"
+                    >
+                      {fmtPct(rates.checkoutOfVisitors)} of landing visitors
+                    </text>
+                    <polygon
+                      points={`${s4l},${y5} ${s4r},${y5} ${s5r},${y5 + H3} ${s5l},${y5 + H3}`}
+                      className="fill-teal"
+                    />
+                    <text
+                      x={cx0}
+                      y={y5 + H3 / 2 + 10}
+                      textAnchor="middle"
+                      className="num fill-bg text-[28px] font-bold"
+                    >
+                      {fmtInt(down.purchases)}
+                    </text>
+                    <text
+                      x={labelX(w4)}
+                      y={y5 + H3 / 2 + 5}
+                      className="fill-ink text-[13px] font-semibold"
+                    >
+                      Bask purchases ({fmtPct(rates.purchaseOfCheckout)} of
+                      checkouts)
+                    </text>
+                    <text
+                      x={labelX(w4)}
+                      y={y5 + H3 / 2 + 21}
+                      className="fill-soft text-[11px]"
+                    >
+                      {fmtPct(rates.purchaseOfVisitors)} of landing visitors
+                    </text>
+                  </>
+                )}
+                {drop > 0 && (
+                  <text
+                    x={tr}
+                    y={H1 + 4}
+                    textAnchor="end"
+                    className="num fill-soft text-[12px]"
+                  >
+                    {fmtInt(drop)} did not continue
+                  </text>
+                )}
+              </>
+            ) : (
+              <text
+                x={cx0}
+                y={y2 + 40}
+                textAnchor="middle"
+                className="fill-soft text-[13px]"
+              >
+                Handoff tracking did not exist for these dates.
+              </text>
+            )}
+          </g>
+        </svg>
+        {restBox.open && rest.length > 0 && (
+          <SourcePopover
+            sources={rest.map((r) => ({
+              label: r.sourceMedium,
+              n: r.totals.visitors,
+            }))}
+            top={(pillH / (TOP + bodyH)) * 100}
+            right={((W / shown.length - pillW) / 2 / W) * 100}
+          />
+        )}
+      </div>
       {showDown && downNote && (
         <p className="mt-1 text-center text-[11px] text-faint">{downNote}</p>
       )}
@@ -491,6 +539,7 @@ export function MiniFunnel({
   const [tl, tr] = edge(full);
   const [ml, mr] = edge(midW);
   const [sl, sr] = edge(Math.max(56, midW * 0.6));
+  const restBox = useRestBox();
   const ranked = [...sources]
     .filter((r) => r.totals.visitors > 0)
     .sort((a, b) => b.totals.visitors - a.totals.visitors);
@@ -531,172 +580,204 @@ export function MiniFunnel({
   const labelX = (w: number) => cx0 + w / 2 + 10;
   const bodyH = tracked ? (showDown ? y5 + H3 : H1 + H2 + 4) : H1;
   return (
-    <svg
-      viewBox={`0 0 ${W} ${TOP + bodyH}`}
-      className="w-full"
-      role="img"
-      aria-label={`${totals.visitors} visitors${tracked ? `, ${totals.clickers} handoffs` : ", handoffs not tracked"}${showDown ? `, ${down.signups} Bask signups, ${down.checkouts} Bask checkouts, ${down.purchases} Bask purchases` : ""}`}
+    // The page card around this opens the page on click; this area does not.
+    <div
+      ref={restBox.root}
+      className="relative"
+      onClick={(e) => restBox.open && e.stopPropagation()}
     >
-      {shown.map((r, i) => {
-        const px = ((i + 0.5) / shown.length) * W;
-        const tx = tl + ((i + 0.5) / shown.length) * (tr - tl);
-        const share = r.n / Math.max(1, totals.visitors);
-        return (
-          <g key={r.label}>
-            <path
-              d={`M${px},${pillH} C${px},${TOP - 10} ${tx},${TOP - 18} ${tx},${TOP}`}
-              className="stroke-teal/45"
-              fill="none"
-              strokeWidth={Math.max(1, share * 8)}
-              strokeLinecap="round"
-            />
-            <rect
-              x={px - pillW / 2}
-              y={0}
-              width={pillW}
-              height={pillH}
-              rx={6}
-              className="fill-raised stroke-line-strong"
-            />
-            <text
-              x={px}
-              y={12}
-              textAnchor="middle"
-              className="fill-soft text-[8px]"
+      <svg
+        viewBox={`0 0 ${W} ${TOP + bodyH}`}
+        className="w-full"
+        role={rest.length ? "group" : "img"}
+        aria-label={`${totals.visitors} visitors${tracked ? `, ${totals.clickers} handoffs` : ", handoffs not tracked"}${showDown ? `, ${down.signups} Bask signups, ${down.checkouts} Bask checkouts, ${down.purchases} Bask purchases` : ""}`}
+      >
+        {shown.map((r, i) => {
+          const px = ((i + 0.5) / shown.length) * W;
+          const tx = tl + ((i + 0.5) / shown.length) * (tr - tl);
+          const share = r.n / Math.max(1, totals.visitors);
+          return (
+            <g
+              key={r.label}
+              {...(rest.length && i === shown.length - 1
+                ? {
+                    ...restBox.trigger,
+                    onClick: (e: MouseEvent) => {
+                      e.stopPropagation();
+                      restBox.trigger.onClick();
+                    },
+                    onKeyDown: (e: KeyboardEvent) => {
+                      e.stopPropagation();
+                      restBox.trigger.onKeyDown(e);
+                    },
+                  }
+                : {})}
             >
-              {trim(r.label)}
-            </text>
-            <text
-              x={px}
-              y={25}
-              textAnchor="middle"
-              className="num fill-ink text-[11px] font-semibold"
-            >
-              {fmtInt(r.n)}
-            </text>
-          </g>
-        );
-      })}
-      <g transform={`translate(0,${TOP})`}>
-        <polygon
-          points={`${tl},0 ${tr},0 ${mr},${H1} ${ml},${H1}`}
-          className="fill-teal/70"
+              <path
+                d={`M${px},${pillH} C${px},${TOP - 10} ${tx},${TOP - 18} ${tx},${TOP}`}
+                className="stroke-teal/45"
+                fill="none"
+                strokeWidth={Math.max(1, share * 8)}
+                strokeLinecap="round"
+              />
+              <rect
+                x={px - pillW / 2}
+                y={0}
+                width={pillW}
+                height={pillH}
+                rx={6}
+                className="fill-raised stroke-line-strong"
+              />
+              <text
+                x={px}
+                y={12}
+                textAnchor="middle"
+                className="fill-soft text-[8px]"
+              >
+                {trim(r.label)}
+              </text>
+              <text
+                x={px}
+                y={25}
+                textAnchor="middle"
+                className="num fill-ink text-[11px] font-semibold"
+              >
+                {fmtInt(r.n)}
+              </text>
+            </g>
+          );
+        })}
+        <g transform={`translate(0,${TOP})`}>
+          <polygon
+            points={`${tl},0 ${tr},0 ${mr},${H1} ${ml},${H1}`}
+            className="fill-teal/70"
+          />
+          <text
+            x={cx0}
+            y={H1 / 2 + 7}
+            textAnchor="middle"
+            className="num fill-bg text-[20px] font-bold"
+          >
+            {fmtInt(totals.visitors)}
+          </text>
+          {tracked && (
+            <>
+              <polygon
+                points={`${ml},${H1 + 4} ${mr},${H1 + 4} ${sr},${H1 + H2 + 4} ${sl},${H1 + H2 + 4}`}
+                className="fill-amber"
+              />
+              <text
+                x={cx0}
+                y={H1 + 4 + H2 / 2 + 6}
+                textAnchor="middle"
+                className="num fill-bg text-[17px] font-bold"
+              >
+                {fmtInt(totals.clickers)}
+              </text>
+              {showDown && (
+                <>
+                  <text
+                    x={labelX(midW)}
+                    y={y2 + H2 / 2 + 3}
+                    className="fill-soft text-[9px]"
+                  >
+                    Handoffs
+                  </text>
+                  <polygon
+                    points={`${sl},${y3} ${sr},${y3} ${s3r},${y3 + H3} ${s3l},${y3 + H3}`}
+                    className="fill-sky"
+                  />
+                  <text
+                    x={cx0}
+                    y={y3 + H3 / 2 + 5}
+                    textAnchor="middle"
+                    className="num fill-bg text-[14px] font-bold"
+                  >
+                    {fmtInt(down.signups)}
+                  </text>
+                  <text
+                    x={labelX(spoutW)}
+                    y={y3 + H3 / 2 + 3}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`Signups ${fmtPct(rates.signupOfHandoff)} of handoffs`}
+                  </text>
+                  <text
+                    x={labelX(spoutW)}
+                    y={y3 + H3 / 2 + 14}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`${fmtPct(rates.signupOfVisitors)} of visitors`}
+                  </text>
+                  <polygon
+                    points={`${s3l},${y4} ${s3r},${y4} ${s4r},${y4 + H3} ${s4l},${y4 + H3}`}
+                    className="fill-amber"
+                  />
+                  <text
+                    x={cx0}
+                    y={y4 + H3 / 2 + 5}
+                    textAnchor="middle"
+                    className="num fill-bg text-[14px] font-bold"
+                  >
+                    {fmtInt(down.checkouts)}
+                  </text>
+                  <text
+                    x={labelX(w3)}
+                    y={y4 + H3 / 2 + 3}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`Checkouts ${fmtPct(rates.checkoutOfSignup)} of signups`}
+                  </text>
+                  <text
+                    x={labelX(w3)}
+                    y={y4 + H3 / 2 + 14}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`${fmtPct(rates.checkoutOfVisitors)} of visitors`}
+                  </text>
+                  <polygon
+                    points={`${s4l},${y5} ${s4r},${y5} ${s5r},${y5 + H3} ${s5l},${y5 + H3}`}
+                    className="fill-teal"
+                  />
+                  <text
+                    x={cx0}
+                    y={y5 + H3 / 2 + 5}
+                    textAnchor="middle"
+                    className="num fill-bg text-[14px] font-bold"
+                  >
+                    {fmtInt(down.purchases)}
+                  </text>
+                  <text
+                    x={labelX(w4)}
+                    y={y5 + H3 / 2 + 3}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`Purchases ${fmtPct(rates.purchaseOfCheckout)} of checkouts`}
+                  </text>
+                  <text
+                    x={labelX(w4)}
+                    y={y5 + H3 / 2 + 14}
+                    className="fill-soft text-[9px]"
+                  >
+                    {`${fmtPct(rates.purchaseOfVisitors)} of visitors`}
+                  </text>
+                </>
+              )}
+            </>
+          )}
+        </g>
+      </svg>
+      {restBox.open && rest.length > 0 && (
+        <SourcePopover
+          sources={rest.map((r) => ({
+            label: r.sourceMedium,
+            n: r.totals.visitors,
+          }))}
+          top={(pillH / (TOP + bodyH)) * 100}
+          right={Math.max(0, ((W / shown.length - pillW) / 2 / W) * 100)}
         />
-        <text
-          x={cx0}
-          y={H1 / 2 + 7}
-          textAnchor="middle"
-          className="num fill-bg text-[20px] font-bold"
-        >
-          {fmtInt(totals.visitors)}
-        </text>
-        {tracked && (
-          <>
-            <polygon
-              points={`${ml},${H1 + 4} ${mr},${H1 + 4} ${sr},${H1 + H2 + 4} ${sl},${H1 + H2 + 4}`}
-              className="fill-amber"
-            />
-            <text
-              x={cx0}
-              y={H1 + 4 + H2 / 2 + 6}
-              textAnchor="middle"
-              className="num fill-bg text-[17px] font-bold"
-            >
-              {fmtInt(totals.clickers)}
-            </text>
-            {showDown && (
-              <>
-                <text
-                  x={labelX(midW)}
-                  y={y2 + H2 / 2 + 3}
-                  className="fill-soft text-[9px]"
-                >
-                  Handoffs
-                </text>
-                <polygon
-                  points={`${sl},${y3} ${sr},${y3} ${s3r},${y3 + H3} ${s3l},${y3 + H3}`}
-                  className="fill-sky"
-                />
-                <text
-                  x={cx0}
-                  y={y3 + H3 / 2 + 5}
-                  textAnchor="middle"
-                  className="num fill-bg text-[14px] font-bold"
-                >
-                  {fmtInt(down.signups)}
-                </text>
-                <text
-                  x={labelX(spoutW)}
-                  y={y3 + H3 / 2 + 3}
-                  className="fill-soft text-[9px]"
-                >
-                  {`Signups ${fmtPct(rates.signupOfHandoff)} of handoffs`}
-                </text>
-                <text
-                  x={labelX(spoutW)}
-                  y={y3 + H3 / 2 + 14}
-                  className="fill-soft text-[9px]"
-                >
-                  {`${fmtPct(rates.signupOfVisitors)} of visitors`}
-                </text>
-                <polygon
-                  points={`${s3l},${y4} ${s3r},${y4} ${s4r},${y4 + H3} ${s4l},${y4 + H3}`}
-                  className="fill-amber"
-                />
-                <text
-                  x={cx0}
-                  y={y4 + H3 / 2 + 5}
-                  textAnchor="middle"
-                  className="num fill-bg text-[14px] font-bold"
-                >
-                  {fmtInt(down.checkouts)}
-                </text>
-                <text
-                  x={labelX(w3)}
-                  y={y4 + H3 / 2 + 3}
-                  className="fill-soft text-[9px]"
-                >
-                  {`Checkouts ${fmtPct(rates.checkoutOfSignup)} of signups`}
-                </text>
-                <text
-                  x={labelX(w3)}
-                  y={y4 + H3 / 2 + 14}
-                  className="fill-soft text-[9px]"
-                >
-                  {`${fmtPct(rates.checkoutOfVisitors)} of visitors`}
-                </text>
-                <polygon
-                  points={`${s4l},${y5} ${s4r},${y5} ${s5r},${y5 + H3} ${s5l},${y5 + H3}`}
-                  className="fill-teal"
-                />
-                <text
-                  x={cx0}
-                  y={y5 + H3 / 2 + 5}
-                  textAnchor="middle"
-                  className="num fill-bg text-[14px] font-bold"
-                >
-                  {fmtInt(down.purchases)}
-                </text>
-                <text
-                  x={labelX(w4)}
-                  y={y5 + H3 / 2 + 3}
-                  className="fill-soft text-[9px]"
-                >
-                  {`Purchases ${fmtPct(rates.purchaseOfCheckout)} of checkouts`}
-                </text>
-                <text
-                  x={labelX(w4)}
-                  y={y5 + H3 / 2 + 14}
-                  className="fill-soft text-[9px]"
-                >
-                  {`${fmtPct(rates.purchaseOfVisitors)} of visitors`}
-                </text>
-              </>
-            )}
-          </>
-        )}
-      </g>
-    </svg>
+      )}
+    </div>
   );
 }
 
