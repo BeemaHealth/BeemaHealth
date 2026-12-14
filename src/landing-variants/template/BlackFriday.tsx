@@ -4,6 +4,8 @@ import { Link } from "@tanstack/react-router";
 import { Check, Copy, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useReviewsFirst } from "./reviews-first";
+import { PROMO_APPLIED_LINE } from "@/lib/promo";
+import { usePromoApplied } from "@/lib/use-promo-applied";
 import {
   BPC_157_CAPSULES_PRICING,
   BPC_157_PRICING,
@@ -427,8 +429,32 @@ export const BLACK_FRIDAY_PRODUCT_OFFERS = {
   ],
 } as const;
 
-export const BLACK_FRIDAY_TERMS =
-  "This is a one-time code: it applies to this purchase only, and later payments return to the regular price. One redemption per patient. Can't be combined with other offers. Enter the code at checkout.";
+const BASE_TERMS =
+  "This is a one-time code: it applies to this purchase only, and later payments return to the regular price. One redemption per patient. Can't be combined with other offers.";
+
+export const BLACK_FRIDAY_TERMS = `${BASE_TERMS} Enter the code at checkout.`;
+
+function promoTerms(applied: boolean): string {
+  return applied ? `${BASE_TERMS} ${PROMO_APPLIED_LINE}.` : BLACK_FRIDAY_TERMS;
+}
+
+/** "Use code X at checkout", or the applied wording for coupon-link visitors. */
+export function CheckoutCodeLine({
+  code,
+  className,
+}: {
+  code: string;
+  className?: string;
+}) {
+  const applied = usePromoApplied(code);
+  return (
+    <p className={className}>
+      {applied
+        ? `Code ${code}: ${PROMO_APPLIED_LINE.toLowerCase()}`
+        : `Use code ${code} at checkout`}
+    </p>
+  );
+}
 
 function CopyCodeButton({ code, dark }: { code: string; dark?: boolean }) {
   const [copied, setCopied] = useState(false);
@@ -469,6 +495,7 @@ export function OfferCode({
   className?: string;
 }) {
   const ev = usePromoEvent();
+  const applied = usePromoApplied(code);
   return (
     <div
       className={cn(
@@ -485,14 +512,18 @@ export function OfferCode({
         </span>
         <SmallCopyButton code={code} />
       </div>
-      <p className="text-muted-foreground">One-time code, enter at checkout.</p>
+      <p className="text-muted-foreground">
+        {applied
+          ? `One-time code. ${PROMO_APPLIED_LINE}.`
+          : "One-time code, enter at checkout."}
+      </p>
       {terms ? (
         <details>
           <summary className="w-fit cursor-pointer list-none py-1 underline underline-offset-2 [&::-webkit-details-marker]:hidden">
             Code terms
           </summary>
           <p className="leading-relaxed text-muted-foreground">
-            {BLACK_FRIDAY_TERMS} Cash-pay when prescribed; prescribing is never
+            {promoTerms(applied)} Cash-pay when prescribed; prescribing is never
             guaranteed.
           </p>
         </details>
@@ -510,6 +541,7 @@ export function BlackFridayDealCard({
   className?: string;
 }) {
   const ev = usePromoEvent();
+  const applied = usePromoApplied(offer.code);
   // Reviews-first pages show the code on the price card instead.
   if (useReviewsFirst()) return null;
   return (
@@ -595,12 +627,12 @@ export function BlackFridayDealCard({
             <CopyCodeButton code={offer.code} dark />
           </div>
           <p className="mt-3 text-[11px] leading-snug text-foreground/70">
-            Enter at checkout
+            {applied ? PROMO_APPLIED_LINE : "Enter at checkout"}
           </p>
         </div>
       </div>
       <p className="relative px-6 pb-6 text-xs leading-relaxed text-foreground/70 md:px-9">
-        {BLACK_FRIDAY_TERMS} Cash-pay when prescribed; prescribing is never
+        {promoTerms(applied)} Cash-pay when prescribed; prescribing is never
         guaranteed.
       </p>
     </div>

@@ -9,6 +9,7 @@ import type {
 import { cn } from "@/lib/utils";
 import {
   BLACK_FRIDAY_TERMS,
+  CheckoutCodeLine,
   OfferCode,
   type BlackFridayOffer,
 } from "@/landing-variants/template/BlackFriday";
@@ -474,9 +475,10 @@ function PlanPanel({
           )}
         </p>
         {reviewsFirst ? null : (
-          <p className="mt-1.5 text-sm font-bold text-foreground">
-            Use code {blackFriday.code} at checkout
-          </p>
+          <CheckoutCodeLine
+            code={blackFriday.code}
+            className="mt-1.5 text-sm font-bold text-foreground"
+          />
         )}
       </div>
     );
@@ -499,9 +501,10 @@ function PlanPanel({
             months={3}
           />
         </p>
-        <p className="mt-1.5 text-sm font-bold text-foreground">
-          Use code {pricing.promoCode} at checkout
-        </p>
+        <CheckoutCodeLine
+          code={pricing.promoCode}
+          className="mt-1.5 text-sm font-bold text-foreground"
+        />
       </div>
     );
   }

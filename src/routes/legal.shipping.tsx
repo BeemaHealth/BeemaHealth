@@ -1,3 +1,4 @@
+import { REFUND_CUTOFF_SENTENCE } from "@/lib/refund-policy";
 import { useEffect } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
@@ -270,13 +271,11 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <LegalP>
-          Request cancellation as soon as possible. A cancellation may not be
-          possible after a pharmacy begins compounding, preparing, or dispensing
-          medication or after the package has shipped. For patient safety and
-          legal reasons, prescription and compounded medications generally
-          cannot be returned, restocked, or resold after dispensing. Do not mail
-          medication back unless Beema Health or the dispensing pharmacy gives
-          you written instructions.
+          {REFUND_CUTOFF_SENTENCE} For patient safety and legal reasons,
+          prescription and compounded medications generally cannot be returned,
+          restocked, or resold after dispensing. Do not mail medication back
+          unless Beema Health or the dispensing pharmacy gives you written
+          instructions.
         </LegalP>
         <LegalP>
           A damaged, incorrect, lost, misdelivered, or potentially
@@ -333,7 +332,7 @@ function ShippingPage() {
       <Section>
         <LegalDocument
           title="Shipping Policy"
-          lastUpdated="July 29, 2026"
+          lastUpdated="December 14, 2026"
           description="This Shipping Policy applies when prescription medication or another product is fulfilled and shipped through a pharmacy or fulfillment partner integrated with Beema Health. It does not apply to a prescription you elect to fill independently at a pharmacy outside the Beema Health platform."
           callout={
             <>

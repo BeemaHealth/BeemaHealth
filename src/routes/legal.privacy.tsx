@@ -1263,11 +1263,10 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <LegalP>
-          Prices, discounts, promotions, medication costs, consultation fees,
-          subscription rates, and other offers displayed on our website or in
-          advertisements are subject to change at any time, subject to
-          applicable law and any express written terms governing an existing
-          purchase or subscription.
+          Prices, discounts, promotions, medication costs, subscription rates,
+          and other offers displayed on our website or in advertisements are
+          subject to change at any time, subject to applicable law and any
+          express written terms governing an existing purchase or subscription.
         </LegalP>
         <LegalP>
           A price shown in an advertisement, social-media post, email, search
@@ -1310,7 +1309,7 @@ function PrivacyPage() {
       <Section>
         <LegalDocument
           title="Privacy Policy"
-          lastUpdated="July 29, 2026"
+          lastUpdated="December 14, 2026"
           description={`${LEGAL_BUSINESS_NAME} ("Beema Health," "we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, disclose, retain, and protect personal information when you visit beemahealth.com, join our waitlist, use a Beema Health patient portal, communicate with us, or use any website, application, product, or service that links to this Privacy Policy (collectively, the "Services").`}
           callout={
             <>

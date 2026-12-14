@@ -291,10 +291,7 @@ export const article = defineArticle(
       "One concern patients may have when applying for prescription medication online is whether they will lose money if their healthcare provider determines that they are not eligible.",
     ),
     p(
-      "At Beema Health, patients who are not prescribed treatment are not charged for the medication or medical intake review.",
-    ),
-    p(
-      "This means you do not pay a separate provider review fee if your healthcare provider declines to prescribe treatment.",
+      "At Beema Health, if you are not prescribed treatment, you don't pay anything.",
     ),
     p(
       "However, it is important to understand the difference between being declined before treatment and requesting a refund after medication has been dispensed and shipped.",
@@ -303,7 +300,7 @@ export const article = defineArticle(
       "Prescription medication sales are final once shipped, subject to applicable law and any relevant medication quality or fulfillment concerns.",
     ),
     p(
-      "Beema Health's approach is intended to remove unnecessary financial pressure from the initial prescribing decision. Patients should feel comfortable providing accurate medical information without worrying that disclosing a health condition could cause them to lose an evaluation fee.",
+      "Beema Health's approach is intended to remove unnecessary financial pressure from the initial prescribing decision. Patients should feel comfortable providing accurate medical information without worrying that disclosing a health condition could cost them money.",
     ),
     p(
       "Your health should always come before obtaining a particular prescription.",

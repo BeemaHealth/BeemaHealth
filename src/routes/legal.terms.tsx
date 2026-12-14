@@ -1,3 +1,7 @@
+import {
+  PAYMENT_AT_CHECKOUT_SENTENCE,
+  REFUND_CUTOFF_SENTENCE,
+} from "@/lib/refund-policy";
 import { useEffect } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
@@ -378,10 +382,9 @@ const SECTIONS: LegalSection[] = [
         </LegalP>
         <LegalP>
           You are responsible for all amounts disclosed before purchase, which
-          may include Provider consultation fees, medication costs, pharmacy
-          fulfillment, shipping, laboratory fees, taxes, and other charges.
-          Services obtained outside the Beema Health platform are not included
-          unless expressly stated.
+          may include medication costs, pharmacy fulfillment, shipping,
+          laboratory fees, taxes, and other charges. Services obtained outside
+          the Beema Health platform are not included unless expressly stated.
         </LegalP>
         <LegalP>
           Beema Health does not guarantee insurance reimbursement, prior
@@ -440,9 +443,8 @@ const SECTIONS: LegalSection[] = [
         </LegalP>
         <LegalP>
           Cancellation stops future renewals but does not automatically cancel
-          or refund an order that has already entered Provider review, pharmacy
-          processing, or shipment. Refund eligibility for an in-process order is
-          determined under Section 12.
+          or refund an order that has already reached the pharmacy. Refund
+          eligibility for an order is determined under Section 12.
         </LegalP>
       </>
     ),
@@ -453,10 +455,10 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <LegalP>
-          Prices, Provider fees, medication costs, shipping charges, plan terms,
-          discounts, promotions, and product availability may change at any time
-          before purchase or renewal, subject to applicable law. We will provide
-          notice of changes to recurring charges when required.
+          Prices, medication costs, shipping charges, plan terms, discounts,
+          promotions, and product availability may change at any time before
+          purchase or renewal, subject to applicable law. We will provide notice
+          of changes to recurring charges when required.
         </LegalP>
         <LegalP>
           A price displayed in an advertisement, social-media post, email,
@@ -489,11 +491,7 @@ const SECTIONS: LegalSection[] = [
           <strong className="font-semibold text-foreground">
             Core refund rule:
           </strong>{" "}
-          Before Provider Review, a full refund is guaranteed. After Provider
-          Review but before Shipment, a refund is guaranteed minus the disclosed
-          Provider consultation fee. If treatment is not prescribed, you are not
-          charged, including that fee. After Shipment, the sale is final. See
-          also our{" "}
+          {PAYMENT_AT_CHECKOUT_SENTENCE} {REFUND_CUTOFF_SENTENCE} See also our{" "}
           <Link
             to="/legal/refund/"
             className="text-foreground underline-offset-2 hover:underline"
@@ -506,62 +504,46 @@ const SECTIONS: LegalSection[] = [
           <strong className="font-semibold text-foreground">
             12.1 Definitions.
           </strong>{" "}
-          &quot;Provider Review&quot; occurs when a licensed Provider has
-          reviewed your submitted clinical information or otherwise performed
-          the clinical evaluation associated with the order.
-          &quot;Shipment&quot; occurs when the dispensing pharmacy transfers the
-          medication or product to the shipping carrier.
+          An order reaches the pharmacy when it is sent to the dispensing
+          pharmacy to be filled. &quot;Shipment&quot; occurs when the dispensing
+          pharmacy transfers the medication or product to the shipping carrier.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
-            12.2 Cancellation before Provider Review.
+            12.2 Cancellation before your order reaches the pharmacy.
           </strong>{" "}
-          If we receive your cancellation request before Provider Review occurs,
-          you are guaranteed a full refund of all amounts paid for the canceled
-          order.
+          If we receive your cancellation request before your order reaches the
+          pharmacy, you are guaranteed a full refund of all amounts paid for the
+          canceled order.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
-            12.3 Cancellation after Provider Review but before Shipment.
+            12.3 After your order reaches the pharmacy.
           </strong>{" "}
-          If we receive your cancellation request after Provider Review occurs
-          but before Shipment, you are guaranteed a refund of all amounts paid
-          for the canceled order minus the applicable Provider consultation or
-          review fee. The Provider fee compensates the independent Provider or
-          medical group for clinical services already performed and is
-          non-refundable once Provider Review has occurred.
+          Once your order reaches the pharmacy, it is final and is not refunded,
+          except where required by law. Prescription medications cannot be
+          restocked or resold, even if the package remains unopened.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
-            12.4 After Shipment.
+            12.4 If treatment is not prescribed.
           </strong>{" "}
-          Once Shipment occurs, the order is final and cannot be canceled,
-          returned, or refunded, except where required by law. Prescription
-          medications cannot be restocked or resold after shipment, even if the
-          package remains unopened.
+          {PAYMENT_AT_CHECKOUT_SENTENCE} This applies whenever a licensed
+          Provider determines that a prescription or requested treatment is not
+          appropriate. The refund covers all amounts collected for that order
+          and is issued to your original payment method.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
-            12.5 If treatment is not prescribed.
+            12.5 Multi-month and recurring plans.
           </strong>{" "}
-          If a Provider completes Provider Review and determines that a
-          prescription or requested treatment is not appropriate, you will not
-          be charged for that order, including any Provider consultation or
-          review fee. Any amount already collected for that order will be
-          refunded.
+          A prepaid multi-month plan is a single purchase. Once its first order
+          reaches the pharmacy, the plan amount is not refunded, including for
+          months that have not yet shipped. You may cancel future renewals.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
-            12.6 Multi-shipment and recurring plans.
-          </strong>{" "}
-          For a plan involving multiple shipments, each shipment is evaluated
-          separately. Amounts attributable to medication that has already
-          shipped are final. Future unshipped orders may be canceled, subject to
-          whether Provider Review has occurred for the applicable order.
-        </LegalP>
-        <LegalP>
-          <strong className="font-semibold text-foreground">
-            12.7 How to cancel.
+            12.6 How to cancel.
           </strong>{" "}
           You may request cancellation through the cancellation feature in your
           account, by emailing{" "}
@@ -1272,7 +1254,7 @@ function TermsPage() {
       <Section>
         <LegalDocument
           title={`${LEGAL_BUSINESS_NAME} Terms of Service`}
-          lastUpdated="December 10, 2026"
+          lastUpdated="December 14, 2026"
           description="Beema Health coordinates access to independent healthcare Providers and other Care Partners. Beema Health does not practice medicine, nursing, or pharmacy. If you are experiencing a medical emergency, call 911 or seek immediate in-person emergency care."
           callout={
             <>

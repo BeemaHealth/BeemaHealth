@@ -1,9 +1,15 @@
 import { BASK_INTAKE_HOST } from "@/lib/gtm";
+import {
+  isValidPromoValue,
+  PROMO_PARAM,
+  PROMO_SOURCE_PARAM,
+} from "@/lib/promo";
 
 const SESSION_KEY = "beemahealth_pending_utms";
 
 /**
- * Query keys Bask copies into `signUpSearchParams` for ad attribution.
+ * Query keys Bask copies into `signUpSearchParams` for ad attribution
+ * and coupons.
  * Must survive the marketing-site → q.beemahealth.com hop via resolveCta().
  */
 export const BASK_HANDOFF_PARAM_KEYS = [
@@ -14,6 +20,8 @@ export const BASK_HANDOFF_PARAM_KEYS = [
   "utm_content",
   "fbclid",
   "gclid",
+  PROMO_SOURCE_PARAM,
+  PROMO_PARAM,
 ] as const;
 
 export type BaskHandoffParamKey = (typeof BASK_HANDOFF_PARAM_KEYS)[number];
@@ -74,6 +82,9 @@ export type UtmParams = {
   fbclid: string;
   /** Google click id - not PHI. */
   gclid: string;
+  /** Coupon link params - see lib/promo.ts. Not PHI. */
+  [PROMO_SOURCE_PARAM]: string;
+  [PROMO_PARAM]: string;
   landing_page_slug: string;
   /** On-site CTA that led here (e.g. home_hero) - not PHI. */
   cta_id: string;
@@ -167,7 +178,10 @@ export function readUtmsFromUrl(
   const result: Partial<UtmParams> = {};
   for (const key of BASK_HANDOFF_PARAM_KEYS) {
     const val = params.get(key);
-    if (val) result[key] = val.slice(0, ATTR_VALUE_MAX);
+    if (!val) continue;
+    const isPromo = key === PROMO_PARAM || key === PROMO_SOURCE_PARAM;
+    if (isPromo && !isValidPromoValue(val)) continue;
+    result[key] = val.slice(0, ATTR_VALUE_MAX);
   }
   const cta = params.get("cta_id");
   if (cta) result.cta_id = cta.slice(0, 64);

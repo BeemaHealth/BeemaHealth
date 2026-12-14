@@ -1,6 +1,7 @@
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import {
   BlackFridayPriceLine,
+  CheckoutCodeLine,
   OfferCode,
   bfPlanFor,
   type BlackFridayOffer,
@@ -689,9 +690,10 @@ export function SimpleTreatmentPricingCard({
             className="mt-3"
           />
         ) : (
-          <p className="mt-3 text-sm font-semibold text-foreground">
-            Use code {(bfThree ?? bfOne)!.offer.code} at checkout
-          </p>
+          <CheckoutCodeLine
+            code={(bfThree ?? bfOne)!.offer.code}
+            className="mt-3 text-sm font-semibold text-foreground"
+          />
         )
       ) : null}
       <p className="mt-6 max-w-md text-xs leading-relaxed text-muted-foreground">
@@ -870,9 +872,10 @@ function InteractiveSimplePricingCard({
             {reviewsFirst ? (
               <OfferCode code={bf.offer.code} terms className="mt-2" />
             ) : (
-              <p className="mt-1.5 text-sm font-bold text-foreground">
-                Use code {bf.offer.code} at checkout
-              </p>
+              <CheckoutCodeLine
+                code={bf.offer.code}
+                className="mt-1.5 text-sm font-bold text-foreground"
+              />
             )}
           </>
         ) : isThreeMonth ? (

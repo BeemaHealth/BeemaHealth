@@ -1,3 +1,7 @@
+import {
+  PAYMENT_AT_CHECKOUT_SENTENCE,
+  REFUND_CUTOFF_SENTENCE,
+} from "@/lib/refund-policy";
 import { useEffect } from "react";
 import { breadcrumbJsonLd, canonicalUrl } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -20,7 +24,7 @@ export const Route = createFileRoute("/legal/refund")({
       {
         name: "description",
         content:
-          "Beema Health refund policy for prescription products. All sales are final; contact support if you believe a prescription was filled in error.",
+          "Beema Health refund policy for prescription products. Full refund before your order reaches the pharmacy; contact support if a prescription was filled in error.",
       },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/legal/refund") }],
@@ -45,11 +49,12 @@ const SECTIONS: LegalSection[] = [
     title: "Refund Policy",
     content: (
       <>
+        <LegalP>{PAYMENT_AT_CHECKOUT_SENTENCE}</LegalP>
+        <LegalP>{REFUND_CUTOFF_SENTENCE}</LegalP>
         <LegalP>
           Unfortunately we cannot accept returns of prescription products for
-          reuse or resale, and all sales are final. However, if you feel we have
-          made an error in the filling of your prescription, please contact us
-          at{" "}
+          reuse or resale. However, if you feel we have made an error in the
+          filling of your prescription, please contact us at{" "}
           <a
             href={SUPPORT_EMAIL_HREF}
             className="text-foreground underline-offset-2 hover:underline"
@@ -128,7 +133,7 @@ function RefundPage() {
       <Section>
         <LegalDocument
           title="Refund and Cancellation Policy"
-          lastUpdated="November 20, 2026"
+          lastUpdated="December 14, 2026"
           description="How Beema Health handles returns and refunds for prescription products."
           sections={SECTIONS}
           showToc={false}
