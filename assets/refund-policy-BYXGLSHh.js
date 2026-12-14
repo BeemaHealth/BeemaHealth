@@ -1,0 +1,1 @@
+const e="You can cancel for a full refund any time before your order reaches the pharmacy. Once it has reached the pharmacy, it cannot be refunded, except where required by law.",r="You pay at checkout, before a licensed provider reviews your information. If you are not prescribed, you receive a full refund.";export{r as P,e as R};
