@@ -256,7 +256,15 @@ export function initAdPixels(): void {
  * Logical route key stays in `screen_name` (home, glp-1-houston, …).
  * UTM fields are sent explicitly for DebugView / campaign_landing.
  */
-export function trackGaPageView(page: string, ctaId?: string): void {
+export function trackGaPageView(
+  page: string,
+  ctaId?: string,
+  diagnostics?: {
+    inferred_by: string;
+    in_app_browser: string;
+    referrer_host: string;
+  } | null,
+): void {
   const config = readAdPixelConfig();
   if (!isGaConfigured(config) || typeof window === "undefined") return;
   ensureGoogleTag(config);
@@ -274,6 +282,7 @@ export function trackGaPageView(page: string, ctaId?: string): void {
     screen_name: page,
     ...campaign,
     ...(ctaId ? { cta_id: ctaId } : {}),
+    ...(diagnostics ?? {}),
   });
 
   // Easy to find under Realtime → Event count (all recent users, not DebugView-only).

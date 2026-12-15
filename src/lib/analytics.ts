@@ -1,5 +1,9 @@
 import { trackFunnelEventApi } from "@/lib/api/client";
-import { capturePageUtms, getPendingUtms } from "@/lib/utm";
+import {
+  capturePageUtms,
+  getPendingUtms,
+  getInferredTrafficDiagnostics,
+} from "@/lib/utm";
 import { trackGaPageView } from "@/lib/ad-conversions";
 
 export type FunnelEventPayload = {
@@ -46,7 +50,11 @@ export function trackPageViewed(
     },
   });
   // Frontend-only GA4 (no-op unless VITE_GA_MEASUREMENT_ID is set).
-  trackGaPageView(page, getPendingUtms().cta_id);
+  trackGaPageView(
+    page,
+    getPendingUtms().cta_id,
+    getInferredTrafficDiagnostics(),
+  );
 }
 
 export function trackStepViewed(

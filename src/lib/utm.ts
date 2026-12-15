@@ -5,7 +5,13 @@ import {
   PROMO_SOURCE_PARAM,
 } from "@/lib/promo";
 
+import {
+  inferTrafficSource,
+  type TrafficDiagnostics,
+} from "@/lib/traffic-source";
+
 const SESSION_KEY = "beemahealth_pending_utms";
+const DIAG_KEY = "beemahealth_traffic_diag";
 
 /**
  * Query keys Bask copies into `signUpSearchParams` for ad attribution
@@ -235,6 +241,80 @@ export function getPendingUtms(): Partial<UtmParams> {
   }
 }
 
+/** First-landing traffic diagnostics for GA4 (no PHI). See traffic-source.ts. */
+export function getTrafficDiagnostics(): TrafficDiagnostics | null {
+  try {
+    const raw = sessionStorage.getItem(DIAG_KEY);
+    return raw ? (JSON.parse(raw) as TrafficDiagnostics) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Diagnostics for GA4, only when the script actually inferred a source
+ * (click id or in-app browser). Real UTMs, organic search, referrals and true
+ * direct visits return null, so GA4 events for them are left exactly as they
+ * were before inference existed.
+ */
+export function getInferredTrafficDiagnostics(): TrafficDiagnostics | null {
+  const diag = getTrafficDiagnostics();
+  if (!diag) return null;
+  return diag.inferred_by === "click_id" || diag.inferred_by === "in_app"
+    ? diag
+    : null;
+}
+
+/**
+ * On the first landing of a session with no utm_source, infer source/medium
+ * from click ids or the in-app browser and write them into the address bar
+ * (replaceState, no reload) so GA4, the Meta pixel and the Bask handoff all
+ * read the same values. Always records diagnostics for GA4.
+ */
+function applyTrafficInference(): void {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return;
+  // Diagnostics are written before the URL rewrite below. The router wraps
+  // history.replaceState and can re-enter capturePageUtms() synchronously,
+  // before landing_path is stored; this guard stops that nested call from
+  // re-inferring (and overwriting the diagnostics) off the rewritten URL.
+  if (getTrafficDiagnostics()) return;
+  const { utms, diagnostics } = inferTrafficSource({
+    search: window.location.search,
+    referrer: typeof document !== "undefined" ? document.referrer : "",
+    userAgent: navigator.userAgent ?? "",
+    ownHost: window.location.hostname?.replace(/^www\./, ""),
+  });
+  try {
+    sessionStorage.setItem(DIAG_KEY, JSON.stringify(diagnostics));
+  } catch {
+    // sessionStorage unavailable - ignore
+  }
+  if (!utms || typeof window.history?.replaceState !== "function") return;
+  const params = new URLSearchParams(window.location.search);
+  params.set("utm_source", utms.utm_source);
+  params.set("utm_medium", utms.utm_medium);
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${window.location.pathname}?${params.toString()}${window.location.hash}`,
+  );
+}
+
+/** Test helper. Not called by the app: diagnostics last the whole session. */
+export function clearTrafficDiagnostics(): void {
+  try {
+    sessionStorage.removeItem(DIAG_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Clears pending UTMs only. Traffic diagnostics are deliberately kept: the
+ * homepage clears pending UTMs after creating its funnel session and then
+ * re-runs capturePageUtms(); losing the diagnostics there would re-infer from
+ * the already-rewritten URL and report "utm" instead of the real source.
+ */
 export function clearPendingUtms(): void {
   try {
     sessionStorage.removeItem(SESSION_KEY);
@@ -253,6 +333,10 @@ export function capturePageUtms(): void {
 
   // Fix Gmail/double-encoded UTMs before Formspree + GA read the query.
   repairMangledUtmLocation();
+
+  // First landing of the session only: SPA navigations land here with the
+  // query already gone, and must not be re-labelled.
+  if (!getPendingUtms().landing_path) applyTrafficInference();
 
   const fromUrl = readUtmsFromUrl();
   const existing = getPendingUtms();

@@ -197,6 +197,40 @@ describe("ad-conversions", () => {
     expect(JSON.stringify(gtag.mock.calls)).not.toMatch(/@/);
   });
 
+  it("adds traffic diagnostics to the GA4 page_view and omits them when absent", () => {
+    vi.stubEnv("VITE_GA_MEASUREMENT_ID", "G-TEST123");
+
+    const gtag = vi.fn();
+    installDomStubs({
+      gtag,
+      location: {
+        href: "https://beemahealth.com/?utm_source=instagram&utm_medium=paid_social",
+        pathname: "/",
+        search: "?utm_source=instagram&utm_medium=paid_social",
+      },
+    });
+
+    trackGaPageView("home", undefined, {
+      inferred_by: "click_id",
+      in_app_browser: "instagram",
+      referrer_host: "none",
+    });
+    expect(gtag).toHaveBeenCalledWith(
+      "event",
+      "page_view",
+      expect.objectContaining({
+        inferred_by: "click_id",
+        in_app_browser: "instagram",
+        referrer_host: "none",
+      }),
+    );
+
+    gtag.mockClear();
+    trackGaPageView("home");
+    const params = gtag.mock.calls.find((c) => c[1] === "page_view")?.[2];
+    expect(params).not.toHaveProperty("inferred_by");
+  });
+
   it("does not inject GTM from initAdPixels (shell owns GTM)", () => {
     vi.stubEnv("VITE_GTM_CONTAINER_ID", "GTM-MHHJ44GF");
     const { scripts } = installDomStubs({ dataLayer: undefined });
