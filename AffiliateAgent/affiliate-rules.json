@@ -1,0 +1,281 @@
+{
+  "_note": "Read-only mirror of Matt's stated terms (2026-12-15). Authoritative copy belongs in the sheet tab 'Affiliate Compensation Rules' (not yet created). Nothing here may be quoted to creators until legal review of the response wording.",
+  "_status": "AMOUNTS APPROVED BY MATT 2026-12-15 (see approved_affiliate_amounts). Still needs compliance activation and a signed agreement before any figures go to a creator.",
+  "disclosure_rule": "No promo code or dollar terms given to a creator until they sign the Beema affiliate contract (Matt sends it). Pre-contract DMs: no figures. Legal review of creator-facing wording required first; state-by-state wording system to be built over time (all 50 states served).",
+  "attribution": "Bask records attributable amounts via a per-creator custom link. The link credits any purchase from that visitor, including other products, with the kickback set per product.",
+  "customer_codes_in_code": {
+    "source": "src/landing-variants/template/BlackFriday.tsx (holiday event runs through January 15). One-time, once per patient, no stacking.",
+    "semaglutide_3_month": {
+      "code": "BeemaHealth300offSema3M",
+      "off_usd": 300
+    },
+    "tirzepatide_3_month": {
+      "code": "BeemaHealth200offTirz3M",
+      "off_usd": 200
+    },
+    "ed_mints": {
+      "code": "BeemaHealth50offEdMints",
+      "off_usd": 50,
+      "note": "Matt said $30 for all ED; code says $50 for ED Mints"
+    },
+    "sildenafil": {
+      "code": "BeemaHealth30offSildenafil",
+      "off_usd": 30
+    },
+    "tadalafil": {
+      "code": "BeemaHealth30offTadalafil",
+      "off_usd": 30
+    },
+    "evergreen_codes": {
+      "semaglutide": "sema-off100",
+      "tirzepatide": "Tirz100",
+      "rule": "$100 off 3/6/12-month plans only"
+    }
+  },
+  "creator_treatment_discount_stated": {
+    "1_month": {
+      "semaglutide_off_usd": 50,
+      "tirzepatide_off_usd": 100
+    },
+    "3_6_12_month": {
+      "semaglutide_off_usd": 300,
+      "tirzepatide_off_usd": 200,
+      "note": "better deals on longer plans, to confirm"
+    },
+    "alt_first_stated": "$100 off 1 month, $200 off 3 months",
+    "negotiation_goal": "land on the usual discounts above; plans are near cost at 3 months, do not volunteer margins",
+    "status": "3-MONTH AMOUNTS MATCH HOLIDAY CODES; 1-MONTH $50/$100 NOT IN CODE; HOLIDAY CODES EXPIRE JAN 15"
+  },
+  "video_requirements": {
+    "1_month_plan": "1 video per month (negotiable, alert Matt in Slack with suggested reply before conceding)",
+    "3_6_12_month_plan": "2 videos per 3 months, optional",
+    "qualifying": "passes health-advertising rules and Beema video guidelines; any script optional",
+    "types": [
+      "personal experience",
+      "checkout walkthrough",
+      "switching providers (only if genuinely switched)",
+      "unboxing",
+      "educational"
+    ]
+  },
+  "kickbacks_usd": {
+    "weight_management": 50,
+    "ed": 30,
+    "other": "no structure, escalate",
+    "per_product_differs": true
+  },
+  "ed_program": {
+    "products": [
+      "ED Mints",
+      "tadalafil",
+      "sildenafil"
+    ],
+    "same_terms_all_products": true,
+    "talent": "women as promotional talent, not patients; fictional scenes not presented as real experiences"
+  },
+  "paid_ugc": {
+    "per_video_usd": 200,
+    "approval": "per creator by Matt in Slack"
+  },
+  "creator_codes": "Custom per-creator codes and Bask tracking links. Matt creates them himself after the creator agrees to be an affiliate and signs the contract. The agent never issues, invents, or promises a specific code. The holiday codes in customer_codes_in_code are reference only.",
+  "product_terms_stated_2026_12_15": {
+    "_note": "Stated by Matt. Format: monthly/quarterly unless noted. Pending compliance activation per agreement Exhibit A.",
+    "nad_plus": {
+      "kickback": [
+        20,
+        50
+      ],
+      "customer_discount": [
+        50,
+        50
+      ],
+      "creator_own_discount": [
+        50,
+        100
+      ]
+    },
+    "sermorelin": {
+      "kickback": [
+        50,
+        100
+      ],
+      "customer_discount": [
+        50,
+        100
+      ],
+      "creator_own_discount": [
+        100,
+        150
+      ]
+    },
+    "oral_minoxidil": {
+      "kickback": 20,
+      "customer_discount": 20,
+      "creator_own_discount": 20,
+      "source": "Amira agreement Exhibit A"
+    },
+    "womens_hair_spray": {
+      "kickback": 40,
+      "customer_discount": 30,
+      "creator_own_discount": 40,
+      "source": "Amira agreement Exhibit A"
+    },
+    "weight_loss": {
+      "kickback": 50,
+      "customer_discount_1mo": {
+        "sema": 50,
+        "tirz": 100
+      },
+      "customer_discount_3mo": {
+        "sema": 300,
+        "tirz": 200
+      },
+      "creator_own_discount": "customer discount + 10"
+    },
+    "ed": {
+      "kickback": 30,
+      "customer_discount": 30,
+      "note": "ED Mints live code is $50; creators are women talent so no personal discount"
+    },
+    "payout": "Net 30 monthly after 30 day reconciliation window; first qualifying transaction only; no recurring"
+  },
+  "approved_affiliate_amounts": {
+    "_note": "Format [customer discount, creator kickback, creator own discount], monthly then quarterly where split. Matt approved the 'suggested' column of the affiliate-terms-table artifact. Source: https://claude.ai/artifact/Eqz981fDenKCp3GYWhqLwT",
+    "semaglutide": {
+      "1mo": [
+        50,
+        20,
+        60
+      ],
+      "3mo": [
+        300,
+        40,
+        310
+      ],
+      "6mo": [
+        300,
+        50,
+        310
+      ],
+      "12mo": [
+        300,
+        50,
+        310
+      ]
+    },
+    "tirzepatide": {
+      "1mo": [
+        75,
+        25,
+        85
+      ],
+      "3mo": [
+        200,
+        50,
+        210
+      ],
+      "6mo": [
+        200,
+        50,
+        210
+      ],
+      "12mo": [
+        200,
+        50,
+        210
+      ]
+    },
+    "nad_plus": {
+      "1mo": [
+        50,
+        15,
+        50
+      ],
+      "3mo": [
+        50,
+        50,
+        100
+      ]
+    },
+    "sermorelin": {
+      "1mo": [
+        50,
+        50,
+        100
+      ],
+      "3mo": [
+        100,
+        100,
+        150
+      ]
+    },
+    "mots_c_bpc157_ghk_cu_bpc_tb500_ghk": {
+      "1mo": [
+        50,
+        50,
+        100
+      ],
+      "3mo": [
+        100,
+        100,
+        150
+      ]
+    },
+    "womens_and_mens_hair_spray": {
+      "1mo": [
+        25,
+        20,
+        40
+      ],
+      "3mo": [
+        30,
+        40,
+        40
+      ]
+    },
+    "oral_minoxidil_finasteride": {
+      "3mo": [
+        15,
+        10,
+        20
+      ]
+    },
+    "ed_pills": {
+      "1mo": [
+        20,
+        15,
+        null
+      ],
+      "3mo": [
+        30,
+        30,
+        null
+      ]
+    },
+    "ed_mints_and_combos": {
+      "1mo": [
+        30,
+        25,
+        null
+      ],
+      "3mo": [
+        50,
+        30,
+        null
+      ]
+    },
+    "trazodone": {
+      "1mo": [
+        10,
+        15,
+        20
+      ],
+      "3mo": [
+        10,
+        20,
+        20
+      ]
+    }
+  },
+  "codes_policy": "Codes are one-time-use. Reuse existing holiday codes where the amount and plan match; they continue past Jan 15 (Jan 15 only ends the current promotion). Create new codes where they do not. Matt creates codes and Bask links himself after contract; the agent never issues or promises a code."
+}
