@@ -1,3 +1,7 @@
+import {
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   HAIRLOSS_ORAL_MINOXIDIL_PRICING,
@@ -32,7 +36,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does oral minoxidil cost through Beema Health?",
-    a: `${simplePricingSentence("Oral minoxidil through Beema Health", HAIRLOSS_ORAL_MINOXIDIL_PRICING)} Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Oral minoxidil through Beema Health", HAIRLOSS_ORAL_MINOXIDIL_PRICING)}${faqPromoSentence(BLACK_FRIDAY_PRODUCT_OFFERS.minoxidil)} Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

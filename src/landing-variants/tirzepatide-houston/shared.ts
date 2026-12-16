@@ -1,3 +1,4 @@
+import { faqGlpPricing } from "@/lib/promo-offers";
 import {
   COMPOUNDED_TIRZEPATIDE_PRICING,
   compoundedMonthlyPricingSentence,
@@ -47,7 +48,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does tirzepatide cost through Beema Health?",
-    a: `${compoundedMonthlyPricingSentence("Compounded tirzepatide through Beema Health", COMPOUNDED_TIRZEPATIDE_PRICING)} Pricing is the same nationwide, including for Houston patients - that listed rate is all-inclusive cash-pay pricing with no separate platform membership fee: it covers doctor visits, prescription medication, ongoing doctor follow-up care, supplies like syringes and alcohol pads, and expedited shipping. Because compounded tirzepatide is a prescription medication, a licensed provider must review your medical intake and independently decide it's appropriate before treatment begins; completing intake never guarantees a prescription. Questions about promo codes or plan length? ${patientQuestionsGuidance()}`,
+    a: `${faqGlpPricing(compoundedMonthlyPricingSentence("Compounded tirzepatide through Beema Health", COMPOUNDED_TIRZEPATIDE_PRICING))} Pricing is the same nationwide, including for Houston patients - that listed rate is all-inclusive cash-pay pricing with no separate platform membership fee: it covers doctor visits, prescription medication, ongoing doctor follow-up care, supplies like syringes and alcohol pads, and expedited shipping. Because compounded tirzepatide is a prescription medication, a licensed provider must review your medical intake and independently decide it's appropriate before treatment begins; completing intake never guarantees a prescription. Questions about promo codes or plan length? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Is compounded tirzepatide FDA-approved?",

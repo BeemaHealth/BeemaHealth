@@ -10,6 +10,12 @@
  * here that don't already appear on /learn/initial-research, get those
  * reviewed first.
  */
+import {
+  COMPOUNDED_SEMAGLUTIDE_PRICING,
+  COMPOUNDED_TIRZEPATIDE_PRICING,
+  formatUsd,
+} from "@/lib/medication-pricing";
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 
 export const SEMA_VS_TIRZ_PATH = "/learn/semaglutide-vs-tirzepatide/" as const;
 export const SEMA_VS_TIRZ_DATE_MODIFIED = "2026-08-17" as const;
@@ -50,7 +56,7 @@ export const SEMA_VS_TIRZ_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "Which is cheaper, semaglutide or tirzepatide?",
-    a: "Brand list prices are broadly similar (Wegovy roughly $1,349/28-day package; Zepbound roughly $1,086/month), though both offer manufacturer cash-pay programs at lower prices for eligible self-pay patients. Compounded versions, when clinically appropriate and legally available, are typically the lowest-cost cash-pay option - see the cost section below for current Beema Health pricing on both.",
+    a: `Brand list prices are broadly similar (Wegovy roughly $1,349/28-day package; Zepbound roughly $1,086/month), though both offer manufacturer cash-pay programs at lower prices for eligible self-pay patients. Compounded versions, when clinically appropriate and legally available, are typically the lowest-cost cash-pay option - see the cost section below for current Beema Health pricing on both. At the regular 1-month rate, compounded semaglutide is ${formatUsd(COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd)} and compounded tirzepatide is ${formatUsd(COMPOUNDED_TIRZEPATIDE_PRICING.monthlyUsd)}.${faqPromoSentence(BLACK_FRIDAY_OFFERS.semaglutide, { name: "semaglutide" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.tirzepatide, { name: "tirzepatide maintenance" })}`,
   },
   {
     q: "Can I switch from semaglutide to tirzepatide, or the other way around?",

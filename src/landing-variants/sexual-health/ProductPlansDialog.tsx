@@ -107,7 +107,7 @@ export function ProductPlansDialog({
                                 {formatUsd(
                                   (line.usd - blackFriday.discountUsd) / 3,
                                 )}
-                                /mo for 3 months
+                                /mo for 3 months, charged only if prescribed
                               </span>
                             ) : null}
                           </>

@@ -2,6 +2,7 @@
  * SEO copy for /sexual-health, the ED category hub (tadalafil, sildenafil,
  * ED mints). /ed stays the tadalafil-vs-sildenafil comparison page.
  */
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import type { TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import { bootImagePreloadLinks } from "@/lib/boot-assets";
 import {
@@ -24,6 +25,7 @@ import {
 import {
   ED_MINTS_RDT_PRICING,
   ED_SILDENAFIL_PRICING,
+  ED_TADALAFIL_DOSE_PLANS,
   ED_TADALAFIL_PRICING,
   formatSimpleStartingAt,
   simplePerDaySentence,
@@ -85,7 +87,7 @@ export const SEXUAL_HEALTH_FAQ: TreatmentFaqItem[] = [
   },
   {
     q: "How much does online ED treatment cost?",
-    a: `${simplePricingSentence("Tadalafil", ED_TADALAFIL_PRICING)} ${simplePricingSentence("Sildenafil", ED_SILDENAFIL_PRICING)} ${simplePricingSentence("ED Mints", ED_MINTS_RDT_PRICING)} Both ED mints formulations are the same price. ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Tadalafil", ED_TADALAFIL_PRICING)} ${simplePricingSentence("Sildenafil", ED_SILDENAFIL_PRICING)} ${simplePricingSentence("ED Mints", ED_MINTS_RDT_PRICING)} Both ED mints formulations are the same price.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: ED_TADALAFIL_DOSE_PLANS[0]!.dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`,
   },
   {
     q: "How does online ED care work?",

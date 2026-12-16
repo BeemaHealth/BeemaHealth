@@ -1,3 +1,4 @@
+import { faqGlpPricing } from "@/lib/promo-offers";
 import type { TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import { bootImagePreloadLinks } from "@/lib/boot-assets";
 import {
@@ -68,7 +69,7 @@ const SHARED_FAQ = {
   },
   pricing: {
     q: "How much does cash-pay GLP-1 treatment cost?",
-    a: `${dualCompoundedFaqPricingParagraph()} ${patientQuestionsGuidance()}`,
+    a: `${faqGlpPricing(dualCompoundedFaqPricingParagraph())} ${patientQuestionsGuidance()}`,
   },
   howItWorks: {
     q: "How does online GLP-1 care work?",

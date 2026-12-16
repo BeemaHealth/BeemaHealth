@@ -1,3 +1,7 @@
+import {
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   BPC_TB500_GHK_CU_PRICING,
@@ -29,7 +33,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does the BPC-157 / TB-500 / GHK-Cu blend cost through Beema Health?",
-    a: `${simplePricingSentence("The compounded BPC-157 / TB-500 / GHK-Cu blend through Beema Health", BPC_TB500_GHK_CU_PRICING)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("The compounded BPC-157 / TB-500 / GHK-Cu blend through Beema Health", BPC_TB500_GHK_CU_PRICING)}${faqPromoSentence(BLACK_FRIDAY_PRODUCT_OFFERS.bpcTb500GhkCu)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

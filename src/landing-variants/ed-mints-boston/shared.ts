@@ -1,3 +1,4 @@
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   ED_MINTS_RDT_PRICING,
@@ -42,7 +43,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much do ED Mints cost through Beema Health?",
-    a: `${simplePricingSentence("Either ED Mints formulation through Beema Health", ED_MINTS_RDT_PRICING)} Both formulations are the same price. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Either ED Mints formulation through Beema Health", ED_MINTS_RDT_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints)} Both formulations are the same price. Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve Boston and Massachusetts?",

@@ -1,3 +1,4 @@
+import { BLACK_FRIDAY_OFFERS } from "@/lib/promo-offers";
 import { describe, expect, it } from "vitest";
 import {
   learnDualMedTeaserSentence,
@@ -9,8 +10,6 @@ import {
   COMPOUNDED_SEMAGLUTIDE_PRICING,
   COMPOUNDED_TIRZEPATIDE_PRICING,
   formatUsd,
-  promoFirstMonthUsd,
-  semaThreeMonthPromoTotalUsd,
 } from "@/lib/medication-pricing";
 
 describe("learn-pricing-copy", () => {
@@ -19,10 +18,10 @@ describe("learn-pricing-copy", () => {
     expect(answer).toContain(
       formatUsd(COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd),
     );
-    expect(answer).toContain(
-      formatUsd(promoFirstMonthUsd(COMPOUNDED_SEMAGLUTIDE_PRICING)),
-    );
-    expect(answer).toContain(formatUsd(semaThreeMonthPromoTotalUsd()));
+    const plan = BLACK_FRIDAY_OFFERS.semaglutide.plans![0]!;
+    expect(answer).toContain(BLACK_FRIDAY_OFFERS.semaglutide.code);
+    expect(answer).toContain(formatUsd(plan.dealUsd));
+    expect(answer).toContain(formatUsd(plan.regularUsd));
     expect(answer).toMatch(/never guaranteed/i);
   });
 

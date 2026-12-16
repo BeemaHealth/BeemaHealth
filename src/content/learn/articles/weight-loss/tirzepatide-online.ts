@@ -1,3 +1,4 @@
+import { faqGlpPricing } from "@/lib/promo-offers";
 import type { LearnArticle } from "../../types";
 import {
   buyGlp1OnlineFaq,
@@ -131,7 +132,7 @@ export const article: LearnArticle = {
       id: "pricing-pointer",
       heading: "Where cash-pay numbers live",
       body: [
-        `${compoundedMonthlyPricingSentence("Compounded tirzepatide", COMPOUNDED_TIRZEPATIDE_PRICING)} Confirm the interactive lockup on the [compounded tirzepatide](/tirzepatide/) page because plan math is maintained there.`,
+        `${faqGlpPricing(compoundedMonthlyPricingSentence("Compounded tirzepatide", COMPOUNDED_TIRZEPATIDE_PRICING))} Confirm the interactive lockup on the [compounded tirzepatide](/tirzepatide/) page because plan math is maintained there.`,
       ],
     },
     {

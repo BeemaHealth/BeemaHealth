@@ -1,7 +1,9 @@
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_PER_PILL_USD,
+  ED_TADALAFIL_DOSE_PLANS,
   ED_TADALAFIL_PRICING,
   formatPerPillStartingAt,
   formatSimpleStartingAt,
@@ -28,7 +30,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does ED treatment cost through Beema Health?",
-    a: `Tadalafil is ${formatSimpleStartingAt(ED_TADALAFIL_PRICING)} and sildenafil is ${formatSimpleStartingAt(ED_SILDENAFIL_PRICING)}, each with a lower-cost quarterly option. Both cover your provider consultation, medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `Tadalafil is ${formatSimpleStartingAt(ED_TADALAFIL_PRICING)} and sildenafil is ${formatSimpleStartingAt(ED_SILDENAFIL_PRICING)}, each with a lower-cost quarterly option.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: ED_TADALAFIL_DOSE_PLANS[0]!.dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })} Both cover your provider consultation, medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

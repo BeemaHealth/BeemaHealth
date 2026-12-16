@@ -1,3 +1,7 @@
+import {
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   HAIRLOSS_TOPICAL_MEN_PRICING,
@@ -45,7 +49,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does the hair loss spray cost through Beema Health?",
-    a: `${simplePricingSentence("Beema Health's hair loss spray for men", HAIRLOSS_TOPICAL_MEN_PRICING)} Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Beema Health's hair loss spray for men", HAIRLOSS_TOPICAL_MEN_PRICING)}${faqPromoSentence(BLACK_FRIDAY_PRODUCT_OFFERS.hairSprayMen)} Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

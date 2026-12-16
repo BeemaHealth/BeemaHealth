@@ -8,6 +8,12 @@ import {
   COMPOUNDED_TIRZEPATIDE_PRICING,
   PROMO_CODE_DISCOUNT_USD,
 } from "@/lib/medication-pricing";
+import {
+  BLACK_FRIDAY_OFFERS,
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  listKnownPromoUsdAmounts,
+  PROMO_EVENTS,
+} from "@/lib/promo-offers";
 import { listKnownSimpleTreatmentPricingUsdAmounts } from "@/lib/simple-treatment-pricing";
 
 /**
@@ -42,6 +48,19 @@ describe("llms.txt", () => {
     expect(llms.toLowerCase()).toContain("never to a 1-month purchase");
   });
 
+  it("quotes each running holiday code with its price beside the regular one", () => {
+    const offers = [
+      ...Object.values(BLACK_FRIDAY_OFFERS),
+      ...Object.values(BLACK_FRIDAY_PRODUCT_OFFERS)
+        .flat()
+        .filter((o) => o.code !== BLACK_FRIDAY_PRODUCT_OFFERS.ghkCu.code),
+    ];
+    for (const offer of offers) {
+      expect(llms, `llms.txt omits ${offer.code}`).toContain(offer.code);
+    }
+    expect(llms).toContain(PROMO_EVENTS.holiday.endsLabel);
+  });
+
   it("carries no price the pricing module does not know about", () => {
     const known = new Set<string>();
     for (const p of [
@@ -60,6 +79,9 @@ describe("llms.txt", () => {
       }
     }
     known.add(String(PROMO_CODE_DISCOUNT_USD));
+    for (const n of listKnownPromoUsdAmounts()) {
+      known.add(String(n));
+    }
     for (const n of listKnownSimpleTreatmentPricingUsdAmounts()) {
       known.add(String(n));
     }

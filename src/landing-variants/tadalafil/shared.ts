@@ -1,5 +1,7 @@
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
+  ED_TADALAFIL_DOSE_PLANS,
   ED_TADALAFIL_PER_PILL_USD,
   ED_TADALAFIL_PRICING,
   formatPerPillStartingAt,
@@ -33,7 +35,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does tadalafil cost through Beema Health?",
-    a: `${simplePricingSentence("Tadalafil through Beema Health", ED_TADALAFIL_PRICING)} Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Tadalafil through Beema Health", ED_TADALAFIL_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { dose: ED_TADALAFIL_DOSE_PLANS[0]!.dose })} Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

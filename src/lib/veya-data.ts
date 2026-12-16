@@ -1,6 +1,12 @@
 // Mock data for Beema Health marketing + qualify funnel (no backend yet).
 
 import {
+  BLACK_FRIDAY_OFFERS,
+  FAQ_PROMO_EVENT,
+  faqGlpPricing,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
+import {
   COMPOUNDED_SEMAGLUTIDE_PRICING,
   COMPOUNDED_TIRZEPATIDE_PRICING,
   compoundedMonthlyPricingSentence,
@@ -120,6 +126,14 @@ export const PHARMACY_PARTNERS: PharmacyPartner[] = [
 export type FaqItem = { q: string; a: string };
 export type FaqGroup = { category: string; items: FaqItem[] };
 
+/** Codes mentioned in the membership answer: the active promo, else standing. */
+function membershipPromoSentence(): string {
+  if (!FAQ_PROMO_EVENT) {
+    return `Promo codes (${COMPOUNDED_SEMAGLUTIDE_PRICING.promoCode} for semaglutide, ${COMPOUNDED_TIRZEPATIDE_PRICING.promoCode} for tirzepatide maintenance) can reduce your first month's cost on a three-month plan; for tirzepatide, the starter pack and the promo code can't be used together. Promo codes never apply to a one-month purchase.`;
+  }
+  return `${faqPromoSentence(BLACK_FRIDAY_OFFERS.semaglutide, { name: "semaglutide" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.tirzepatide, { name: "tirzepatide maintenance" })}`.trim();
+}
+
 export const FAQ_GROUPS: FaqGroup[] = [
   {
     category: "Clinical providers",
@@ -139,19 +153,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "How much does Beema Health cost?",
-        a: `${dualCompoundedFaqPricingParagraph()} We also send a reminder before every recurring charge and email a receipt for every payment, so you always know exactly what you're being billed and when.`,
+        a: `${faqGlpPricing(dualCompoundedFaqPricingParagraph())} We also send a reminder before every recurring charge and email a receipt for every payment, so you always know exactly what you're being billed and when.`,
       },
       {
         q: "What is the price for compounded semaglutide?",
-        a: `${compoundedMonthlyPricingSentence("Compounded semaglutide", COMPOUNDED_SEMAGLUTIDE_PRICING)} That price applies only if a clinician determines compounded semaglutide is appropriate for you and you choose to continue treatment. It is all-inclusive cash-pay pricing: provider care, prescription medication, supplies, and expedited shipping are included, and Beema Health does not charge a separate monthly platform or membership fee on top of it. Dose adjustments within compounded semaglutide do not change the monthly price. Because completing intake does not guarantee a prescription, this price reflects what you'd pay for compounded semaglutide specifically, if your clinician prescribes it after reviewing your medical history.`,
+        a: `${faqGlpPricing(compoundedMonthlyPricingSentence("Compounded semaglutide", COMPOUNDED_SEMAGLUTIDE_PRICING))} That price applies only if a clinician determines compounded semaglutide is appropriate for you and you choose to continue treatment. It is all-inclusive cash-pay pricing: provider care, prescription medication, supplies, and expedited shipping are included, and Beema Health does not charge a separate monthly platform or membership fee on top of it. Dose adjustments within compounded semaglutide do not change the monthly price. Because completing intake does not guarantee a prescription, this price reflects what you'd pay for compounded semaglutide specifically, if your clinician prescribes it after reviewing your medical history.`,
       },
       {
         q: "What is the price for compounded tirzepatide?",
-        a: `${compoundedMonthlyPricingSentence("Compounded tirzepatide", COMPOUNDED_TIRZEPATIDE_PRICING)} That price applies only if a clinician determines compounded tirzepatide is appropriate for you and you choose to continue treatment. It is all-inclusive cash-pay pricing: provider care, prescription medication, supplies, and expedited shipping are included, and Beema Health does not charge a separate monthly platform or membership fee on top of it. Dose adjustments within compounded tirzepatide do not change the monthly price. Because completing intake does not guarantee a prescription, this price reflects what you'd pay for compounded tirzepatide specifically, if your clinician prescribes it after reviewing your medical history.`,
+        a: `${faqGlpPricing(compoundedMonthlyPricingSentence("Compounded tirzepatide", COMPOUNDED_TIRZEPATIDE_PRICING))} That price applies only if a clinician determines compounded tirzepatide is appropriate for you and you choose to continue treatment. It is all-inclusive cash-pay pricing: provider care, prescription medication, supplies, and expedited shipping are included, and Beema Health does not charge a separate monthly platform or membership fee on top of it. Dose adjustments within compounded tirzepatide do not change the monthly price. Because completing intake does not guarantee a prescription, this price reflects what you'd pay for compounded tirzepatide specifically, if your clinician prescribes it after reviewing your medical history.`,
       },
       {
         q: "Is there a monthly membership fee?",
-        a: `No. Beema Health uses all-inclusive cash-pay pricing rather than a subscription or care-coordination membership model. If treatment is appropriate for you, your monthly cost is the listed plan rate - for example, compounded semaglutide is $${COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd}/month and compounded tirzepatide is available as a $${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.totalUsd} ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.months}-month starter pack for ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.dosePathLabel}, or standard/maintenance at $${COMPOUNDED_TIRZEPATIDE_PRICING.monthlyUsd}/month. Those rates already cover provider care, medication, supplies, and expedited shipping. We do not layer a separate platform fee, membership fee, or coordination fee on top. Because there's no membership locking you in, you can stop requesting refills at any time without needing to cancel a subscription - you only pay when medication is prescribed and you choose to fill it. Promo codes (${COMPOUNDED_SEMAGLUTIDE_PRICING.promoCode} for semaglutide, ${COMPOUNDED_TIRZEPATIDE_PRICING.promoCode} for tirzepatide maintenance) can reduce your first month's cost on a three-month plan; for tirzepatide, the starter pack and the promo code can't be used together. Promo codes never apply to a one-month purchase.`,
+        a: `No. Beema Health uses all-inclusive cash-pay pricing rather than a subscription or care-coordination membership model. If treatment is appropriate for you, your monthly cost is the listed plan rate - for example, compounded semaglutide is $${COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd}/month and compounded tirzepatide is available as a $${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.totalUsd} ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.months}-month starter pack for ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.dosePathLabel}, or standard/maintenance at $${COMPOUNDED_TIRZEPATIDE_PRICING.monthlyUsd}/month. Those rates already cover provider care, medication, supplies, and expedited shipping. We do not layer a separate platform fee, membership fee, or coordination fee on top. Because there's no membership locking you in, you can stop requesting refills at any time without needing to cancel a subscription - you only pay when medication is prescribed and you choose to fill it. ${membershipPromoSentence()}`,
       },
       {
         q: "Are there hidden fees?",

@@ -1,3 +1,4 @@
+import { listKnownPromoUsdAmounts } from "@/lib/promo-offers";
 import { describe, expect, it } from "vitest";
 import { listAllArticles, peekArticle } from "@/content/learn/registry";
 import { resolveMoneyPageHrefs } from "@/content/learn/money-pages";
@@ -318,7 +319,9 @@ describe("learn internal linking", () => {
 describe("learn pricing and hub status", () => {
   it("only quotes dollar amounts the pricing module can explain", () => {
     const known = new Set(
-      listKnownPricingUsdAmounts().map((n) => n.toFixed(2)),
+      [...listKnownPricingUsdAmounts(), ...listKnownPromoUsdAmounts()].map(
+        (n) => n.toFixed(2),
+      ),
     );
     const unknown: string[] = [];
     for (const article of articles) {

@@ -3,6 +3,7 @@
  * (Glp1LandingPage). This page targets "medical weight loss" / "online
  * weight loss"; /glp-1 stays the GLP-1 head term. Keep the two distinct.
  */
+import { faqGlpPricing } from "@/lib/promo-offers";
 import type { TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import { bootImagePreloadLinks } from "@/lib/boot-assets";
 import { COMPOUNDED_DISCLOSURE } from "@/lib/compounded-disclosure";
@@ -62,7 +63,7 @@ export const WEIGHT_LOSS_FAQ: TreatmentFaqItem[] = [
   },
   {
     q: "How much does online medical weight loss cost?",
-    a: `${dualCompoundedFaqPricingParagraph()} ${patientQuestionsGuidance()}`,
+    a: `${faqGlpPricing(dualCompoundedFaqPricingParagraph())} ${patientQuestionsGuidance()}`,
   },
   {
     q: "How does the online weight-loss program work?",

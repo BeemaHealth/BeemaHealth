@@ -1,3 +1,7 @@
+import {
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   NAD_PRICING,
@@ -28,7 +32,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does NAD+ cost through Beema Health?",
-    a: `${simplePricingSentence("Compounded NAD+ through Beema Health", NAD_PRICING)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Compounded NAD+ through Beema Health", NAD_PRICING)}${faqPromoSentence(BLACK_FRIDAY_PRODUCT_OFFERS.nad)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

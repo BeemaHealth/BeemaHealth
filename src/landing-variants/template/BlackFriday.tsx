@@ -7,99 +7,50 @@ import { useReviewsFirst } from "./reviews-first";
 import { PROMO_APPLIED_LINE } from "@/lib/promo";
 import { usePromoApplied } from "@/lib/use-promo-applied";
 import {
-  BPC_157_CAPSULES_PRICING,
-  BPC_157_PRICING,
-  BPC_TB500_GHK_CU_PRICING,
-  ED_MINTS_RDT_PRICING,
   ED_SILDENAFIL_DOSE_PLANS,
-  ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_DOSE_PLANS,
-  ED_TADALAFIL_PRICING,
-  GHK_CU_PRICING,
-  HAIRLOSS_FINASTERIDE_PRICING,
-  HAIRLOSS_ORAL_MINOXIDIL_PRICING,
-  HAIRLOSS_TOPICAL_MEN_PRICING,
-  HAIRLOSS_TOPICAL_WOMEN_PRICING,
-  MOTS_C_PRICING,
-  NAD_PRICING,
-  SERMORELIN_PRICING,
-  type SimpleCompoundedPricing,
 } from "@/lib/simple-treatment-pricing";
+import { formatUsd } from "@/lib/medication-pricing";
 import {
-  COMPOUNDED_SEMAGLUTIDE_PRICING,
-  COMPOUNDED_TIRZEPATIDE_PRICING,
-  formatUsd,
-  getPlan,
-} from "@/lib/medication-pricing";
+  asOffers,
+  BLACK_FRIDAY_ENDS_LABEL,
+  BLACK_FRIDAY_OFFERS,
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  planMonths,
+  PROMO_EVENTS,
+  roundUsd,
+  withPromoGlpPricing,
+  type BlackFridayOffer,
+  type BlackFridayOffers,
+  type BlackFridayPlan,
+  type PromoEvent,
+  type PromoEventId,
+} from "@/lib/promo-offers";
 import { cn } from "@/lib/utils";
 import type { LandingVariant } from "../types";
 
+export {
+  asOffers,
+  BLACK_FRIDAY_ENDS_LABEL,
+  BLACK_FRIDAY_OFFERS,
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  PROMO_EVENTS,
+};
+export type {
+  BlackFridayOffer,
+  BlackFridayOffers,
+  BlackFridayPlan,
+  PromoEvent,
+  PromoEventId,
+};
+
 /**
- * Black Friday 2026 offer blocks for the Houston and Boston ad landers.
- *
- * Coupon amounts and codes come from Matt's Black Friday coupon table
- * (2026-11-19). Regular plan totals are read from the pricing module; only
- * the promotional discount lives here. Patients type the code at Bask
- * checkout (nothing is auto-applied, nothing is stored).
+ * Black Friday 2026 offer blocks for the Houston and Boston ad landers. Codes,
+ * amounts and events live in `@/lib/promo-offers`.
  *
  * Coupon rules (recommended to Bask): one redemption per patient, no stacking,
  * eligible products/plans only. GLP-1 codes apply to the 3-month plan.
  */
-
-/** Static end label. No countdown timer: the no-pressure copy rules apply. */
-export const BLACK_FRIDAY_ENDS_LABEL = "December 1";
-
-/**
- * A promotional event (Black Friday, Cyber Monday, Christmas) that reuses the
- * same offers, codes and layout. The event only changes the name shown in
- * headlines and copy, the end date, and the gradient on the name. Event
- * variants wrap a Black Friday variant with `withPromoEvent`.
- */
-export type PromoEventId =
-  | "black-friday"
-  | "cyber-monday"
-  | "christmas"
-  | "holiday";
-
-export type PromoEvent = {
-  id: PromoEventId;
-  name: string;
-  /** Shown as "through {endsLabel}". */
-  endsLabel: string;
-  /** Tailwind gradient classes for the event name. */
-  gradient: string;
-};
-
-const BF_GOLD_GRADIENT =
-  "bg-gradient-to-r from-[color-mix(in_oklab,var(--primary)_40%,var(--foreground))] to-primary";
-
-export const PROMO_EVENTS: Record<PromoEventId, PromoEvent> = {
-  "black-friday": {
-    id: "black-friday",
-    name: "Black Friday",
-    endsLabel: BLACK_FRIDAY_ENDS_LABEL,
-    gradient: BF_GOLD_GRADIENT,
-  },
-  "cyber-monday": {
-    id: "cyber-monday",
-    name: "Cyber Monday",
-    endsLabel: "December 1",
-    gradient: BF_GOLD_GRADIENT,
-  },
-  christmas: {
-    id: "christmas",
-    name: "Christmas",
-    // Matt gave no Christmas end date (2026-11-20); confirm before launch.
-    endsLabel: "December 25",
-    gradient: BF_GOLD_GRADIENT,
-  },
-  holiday: {
-    id: "holiday",
-    name: "Holiday",
-    endsLabel: "January 15",
-    gradient: BF_GOLD_GRADIENT,
-  },
-};
 
 const PromoEventContext = createContext<PromoEvent>(
   PROMO_EVENTS["black-friday"],
@@ -142,113 +93,6 @@ export function withPromoEvent(
   };
 }
 
-export type BlackFridayPlan = {
-  label: string;
-  regularUsd: number;
-  dealUsd: number;
-};
-
-export type BlackFridayOffer = {
-  /** Short product name, e.g. "semaglutide". */
-  product: string;
-  discountUsd: number;
-  code: string;
-  /** What the discount applies to, e.g. "the 3-month plan". */
-  appliesTo: string;
-  /** Plans the code discounts: regular and discounted prepaid total each. */
-  plans?: readonly BlackFridayPlan[];
-  /**
-   * Lead with the monthly cost after the coupon (the first plan's deal price
-   * divided by its months), with the prepaid total as supporting detail.
-   */
-  monthlyFocus?: boolean;
-};
-
-function threeMonth(
-  pricing:
-    | typeof COMPOUNDED_SEMAGLUTIDE_PRICING
-    | typeof COMPOUNDED_TIRZEPATIDE_PRICING,
-) {
-  return getPlan(pricing, 3).totalUsd;
-}
-
-function glpOffer(
-  product: string,
-  discountUsd: number,
-  code: string,
-  regularUsd: number,
-): BlackFridayOffer {
-  return {
-    product,
-    discountUsd,
-    code,
-    appliesTo: "the 3-month plan",
-    monthlyFocus: true,
-    plans: [
-      {
-        label: "3-month plan",
-        regularUsd,
-        dealUsd: regularUsd - discountUsd,
-      },
-    ],
-  };
-}
-
-function edMintsPlans(discountUsd: number): readonly BlackFridayPlan[] {
-  const q = ED_MINTS_RDT_PRICING.quarterly;
-  const plans: BlackFridayPlan[] = [];
-  if (q)
-    plans.push({
-      label: "3-month plan",
-      regularUsd: q.totalUsd,
-      dealUsd: q.totalUsd - discountUsd,
-    });
-  plans.push({
-    label: "1-month plan",
-    regularUsd: ED_MINTS_RDT_PRICING.monthlyUsd,
-    dealUsd: ED_MINTS_RDT_PRICING.monthlyUsd - discountUsd,
-  });
-  return plans;
-}
-
-export const BLACK_FRIDAY_OFFERS = {
-  semaglutide: glpOffer(
-    "semaglutide",
-    300,
-    "BeemaHealth300offSema3M",
-    // Regular 3-month price for the Black Friday offer is 3 x the monthly
-    // rate ($597, per Matt 2026-11-19), not the multi-month plan total.
-    COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd * 3,
-  ),
-  tirzepatide: glpOffer(
-    "tirzepatide",
-    200,
-    "BeemaHealth200offTirz3M",
-    threeMonth(COMPOUNDED_TIRZEPATIDE_PRICING),
-  ),
-  edMints: {
-    product: "ED Mints",
-    discountUsd: 50,
-    code: "BeemaHealth50offEdMints",
-    appliesTo: "eligible ED Mints orders",
-    monthlyFocus: true,
-    plans: edMintsPlans(50),
-  },
-  // Lowest-dose plans; "All doses and plans" shows every dose with the coupon.
-  sildenafil: simpleOffer(
-    "sildenafil",
-    30,
-    "BeemaHealth30offSildenafil",
-    ED_SILDENAFIL_PRICING,
-  ),
-  tadalafil: simpleOffer(
-    "tadalafil",
-    30,
-    "BeemaHealth30offTadalafil",
-    ED_TADALAFIL_PRICING,
-  ),
-} as const satisfies Record<string, BlackFridayOffer>;
-
 /**
  * Per-pill price on the lowest-dose 3-month plan, before and after the
  * sildenafil/tadalafil code. A per-pill deal under $1 reads "Less than $1 a
@@ -275,159 +119,6 @@ export function edBfPerPill(product: "sildenafil" | "tadalafil"): {
     dealUnderDollar: under,
   };
 }
-
-function roundUsd(n: number) {
-  return Math.round(n * 100) / 100;
-}
-
-/**
- * Offer for a simple (monthly plus optional 3-month) product. `only` limits
- * the coupon to one plan (the BPC codes are plan specific); otherwise the
- * discount is shown on every plan the product sells.
- */
-function simpleOffer(
-  product: string,
-  discountUsd: number,
-  code: string,
-  pricing: SimpleCompoundedPricing,
-  only?: "1-month" | "3-month",
-): BlackFridayOffer {
-  const plans: BlackFridayPlan[] = [];
-  const q = pricing.quarterly;
-  if (q && only !== "1-month")
-    plans.push({
-      label: "3-month plan",
-      regularUsd: q.totalUsd,
-      dealUsd: roundUsd(q.totalUsd - discountUsd),
-    });
-  if (only !== "3-month")
-    plans.push({
-      label: "1-month plan",
-      regularUsd: pricing.monthlyUsd,
-      dealUsd: roundUsd(pricing.monthlyUsd - discountUsd),
-    });
-  return {
-    product,
-    discountUsd,
-    code,
-    appliesTo: `eligible ${product} orders`,
-    monthlyFocus: true,
-    plans,
-  };
-}
-
-/**
- * Oral finasteride and minoxidil are sold only as a 3-month plan (3 x the
- * listed monthly rate, $89 per Matt 2026-11-19), so the offer has that plan
- * only: $89 less the code.
- */
-function threeMonthOnlyOffer(
-  product: string,
-  discountUsd: number,
-  code: string,
-  pricing: SimpleCompoundedPricing,
-): BlackFridayOffer {
-  const regularUsd = Math.round(pricing.monthlyUsd * 3);
-  return {
-    product,
-    discountUsd,
-    code,
-    appliesTo: `the 3-month ${product} plan`,
-    monthlyFocus: true,
-    plans: [
-      {
-        label: "3-month plan",
-        regularUsd,
-        dealUsd: regularUsd - discountUsd,
-      },
-    ],
-  };
-}
-
-/**
- * Black Friday offers for the nationwide product pages (codes from Matt,
- * 2026-11-19). MOTS-C, BPC-157 and GHK-Cu amounts are taken from their code
- * names ($100, $50 monthly / $100 quarterly, $100).
- */
-export const BLACK_FRIDAY_PRODUCT_OFFERS = {
-  finasteride: threeMonthOnlyOffer(
-    "finasteride",
-    20,
-    "BeemaHealth20offHairPills",
-    HAIRLOSS_FINASTERIDE_PRICING,
-  ),
-  minoxidil: threeMonthOnlyOffer(
-    "oral minoxidil",
-    20,
-    "BeemaHealth20offHairPills",
-    HAIRLOSS_ORAL_MINOXIDIL_PRICING,
-  ),
-  hairSprayMen: simpleOffer(
-    "hair loss spray",
-    40,
-    "BeemaHealth40offHairSpray",
-    HAIRLOSS_TOPICAL_MEN_PRICING,
-  ),
-  hairSprayWomen: simpleOffer(
-    "hair loss spray",
-    40,
-    "BeemaHealth40offHairSpray",
-    HAIRLOSS_TOPICAL_WOMEN_PRICING,
-  ),
-  nad: simpleOffer("NAD+", 50, "BeemaHealth50offNAD", NAD_PRICING),
-  sermorelin: simpleOffer(
-    "sermorelin",
-    100,
-    "BeemaHealth100offSermorelin",
-    SERMORELIN_PRICING,
-    "3-month",
-  ),
-  motsC: simpleOffer("MOTS-C", 100, "BeemaMOTS100off", MOTS_C_PRICING),
-  ghkCu: simpleOffer("GHK-Cu", 100, "BeemaHealthghk100off", GHK_CU_PRICING),
-  /** Quarterly code first: it is the headline offer. */
-  bpc157: [
-    simpleOffer(
-      "BPC-157",
-      100,
-      "BH100offBPCQuarterly",
-      BPC_157_PRICING,
-      "3-month",
-    ),
-    simpleOffer("BPC-157", 50, "BH50offBPCMonthly", BPC_157_PRICING, "1-month"),
-  ],
-  bpc157Capsules: [
-    simpleOffer(
-      "BPC-157 capsules",
-      100,
-      "BH100offBPCQuarterly",
-      BPC_157_CAPSULES_PRICING,
-      "3-month",
-    ),
-    simpleOffer(
-      "BPC-157 capsules",
-      50,
-      "BH50offBPCMonthly",
-      BPC_157_CAPSULES_PRICING,
-      "1-month",
-    ),
-  ],
-  bpcTb500GhkCu: [
-    simpleOffer(
-      "BPC-157 / TB-500 / GHK-Cu",
-      100,
-      "BH100offBPCQuarterly",
-      BPC_TB500_GHK_CU_PRICING,
-      "3-month",
-    ),
-    simpleOffer(
-      "BPC-157 / TB-500 / GHK-Cu",
-      50,
-      "BH50offBPCMonthly",
-      BPC_TB500_GHK_CU_PRICING,
-      "1-month",
-    ),
-  ],
-} as const;
 
 const BASE_TERMS =
   "This is a one-time code: it applies to this purchase only, and later payments return to the regular price. One redemption per patient. Can't be combined with other offers.";
@@ -639,9 +330,6 @@ export function BlackFridayDealCard({
   );
 }
 
-const planMonths = (plan: BlackFridayPlan) =>
-  Number.parseInt(plan.label, 10) || 1;
-
 /** Hero tile fields for an offer (merged into the page's PriceTile). */
 export function blackFridayTile(
   offer: BlackFridayOffer,
@@ -665,12 +353,12 @@ export function blackFridayTile(
       detail:
         m > 1 ? (
           <>
-            Save {formatUsd(offer.discountUsd)}.{" "}
             <ChargedOnlyIfPrescribed
               totalUsd={first.dealUsd}
               regularUsd={first.regularUsd}
               months={m}
-            />
+            />{" "}
+            Save {formatUsd(offer.discountUsd)}.
           </>
         ) : (
           `${formatUsd(first.dealUsd)} total (regularly ${formatUsd(first.regularUsd)}) · save ${formatUsd(offer.discountUsd)}`
@@ -764,15 +452,6 @@ export function BlackFridayHubOffers({
       </div>
     </section>
   );
-}
-
-export type BlackFridayOffers = BlackFridayOffer | readonly BlackFridayOffer[];
-
-export function asOffers(
-  offers: BlackFridayOffers | undefined,
-): readonly BlackFridayOffer[] {
-  if (!offers) return [];
-  return "code" in offers ? [offers] : offers;
 }
 
 /** The offer and plan that apply to a plan label such as "3-month plan". */
@@ -902,33 +581,15 @@ export function promoLine(ev: PromoEvent = PROMO_EVENTS["black-friday"]) {
   )}/mo on 3-month plans with codes`;
 }
 
-/**
- * Rewrites the pricing sentences in FAQ answers that still describe the
- * standing promo codes (sema-off100, Tirz100, starter pack), so a Black Friday
- * variant never shows two different prices. Other answers pass through.
- */
+/** {@link withPromoGlpPricing} applied to FAQ items for the active event. */
 export function useBlackFridayFaq<T extends { q: string; a: string }>(
   items: readonly T[],
 ): T[] {
   const ev = usePromoEvent();
-  const sema = BLACK_FRIDAY_OFFERS.semaglutide;
-  const tirz = BLACK_FRIDAY_OFFERS.tirzepatide;
-  const sp = sema.plans![0]!;
-  const tp = tirz.plans![0]!;
-  const s6 = getPlan(COMPOUNDED_SEMAGLUTIDE_PRICING, 6);
-  const s12 = getPlan(COMPOUNDED_SEMAGLUTIDE_PRICING, 12);
-  const semaText = `On a 3-month plan, ${ev.name} code ${sema.code} takes ${formatUsd(sema.discountUsd)} off through ${ev.endsLabel}: ${formatUsd(sp.dealUsd)} for 3 months instead of ${formatUsd(sp.regularUsd)}, an effective ${formatUsd(sp.dealUsd / 3)}/month. Longer plans are ${formatUsd(s6.monthlyUsd)}/mo on 6 months (save ${formatUsd(s6.savingsUsd)}) or ${formatUsd(s12.monthlyUsd)}/mo annually (save ${formatUsd(s12.savingsUsd)}) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers.`;
-  const tirzText = `${ev.name} code ${tirz.code} takes ${formatUsd(tirz.discountUsd)} off the 3-month maintenance plan through ${ev.endsLabel}: ${formatUsd(tp.dealUsd)} for 3 months instead of ${formatUsd(tp.regularUsd)}, an effective ${formatUsd(tp.dealUsd / 3)}/month. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers.`;
-  return items.map((item) => {
-    if (!/sema-off100|Tirz100/.test(item.a)) return item;
-    const a = item.a
-      .replace(
-        /On a 3-month plan, one-time code sema-off100[\s\S]*?once per patient\./,
-        semaText,
-      )
-      .replace(/Promo code Tirz100[\s\S]*?can't be used together\./, tirzText);
-    return { ...item, a };
-  });
+  return items.map((item) => ({
+    ...item,
+    a: withPromoGlpPricing(item.a, ev),
+  }));
 }
 
 const COMPACT_ROWS = [

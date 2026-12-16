@@ -1,3 +1,4 @@
+import { faqPromoSentence } from "@/lib/promo-offers";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
@@ -89,7 +90,7 @@ import { useReviewsFirst } from "../template/reviews-first";
  * generic and compounded disclosures verbatim.
  */
 
-const priceAnswer = `Tadalafil is ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[0].usd)} for a 3-month supply at the lowest dose (${PRODUCT_PRICING.tadalafil.quarterly[0].dose}) and ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[2].usd)} at the highest (${PRODUCT_PRICING.tadalafil.quarterly[2].dose}). Sildenafil is ${formatUsd(PRODUCT_PRICING.sildenafil.quarterly[0].usd)} for a 3-month supply. One-month plans start at ${formatUsd(PRODUCT_PRICING.sildenafil.monthly[0].usd)}. ED Mints are ${formatUsd(ED_MINTS_RDT_PRICING.monthlyUsd)} per month or ${formatUsd(ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0)} for 3 months, and both formulations are the same price. All pricing is all-inclusive cash-pay with no separate platform membership fee. ${patientQuestionsGuidance()}`;
+const priceAnswer = `Tadalafil is ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[0].usd)} for a 3-month supply at the lowest dose (${PRODUCT_PRICING.tadalafil.quarterly[0].dose}) and ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[2].usd)} at the highest (${PRODUCT_PRICING.tadalafil.quarterly[2].dose}). Sildenafil is ${formatUsd(PRODUCT_PRICING.sildenafil.quarterly[0].usd)} for a 3-month supply. One-month plans start at ${formatUsd(PRODUCT_PRICING.sildenafil.monthly[0].usd)}. ED Mints are ${formatUsd(ED_MINTS_RDT_PRICING.monthlyUsd)} per month or ${formatUsd(ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0)} for 3 months, and both formulations are the same price. All pricing is all-inclusive cash-pay with no separate platform membership fee.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: PRODUCT_PRICING.tadalafil.quarterly[0].dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`;
 
 const FAQ_ITEMS = SEXUAL_HEALTH_FAQ.map((item) =>
   item.q.startsWith("How much does online ED treatment cost")

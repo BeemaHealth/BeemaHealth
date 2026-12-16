@@ -1,3 +1,7 @@
+import {
+  BLACK_FRIDAY_PRODUCT_OFFERS,
+  faqPromoSentence,
+} from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   MOTS_C_PRICING,
@@ -28,7 +32,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does MOTS-C cost through Beema Health?",
-    a: `${simplePricingSentence("Compounded MOTS-C through Beema Health", MOTS_C_PRICING)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Compounded MOTS-C through Beema Health", MOTS_C_PRICING)}${faqPromoSentence(BLACK_FRIDAY_PRODUCT_OFFERS.motsC)} That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",

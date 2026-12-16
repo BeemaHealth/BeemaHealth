@@ -1,3 +1,4 @@
+import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   ED_SILDENAFIL_PER_PILL_USD,
@@ -47,7 +48,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does sildenafil cost through Beema Health?",
-    a: `${simplePricingSentence("Sildenafil through Beema Health", ED_SILDENAFIL_PRICING)} Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Sildenafil through Beema Health", ED_SILDENAFIL_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil)} Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve Boston and Massachusetts?",

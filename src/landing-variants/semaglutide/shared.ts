@@ -1,3 +1,4 @@
+import { faqGlpPricing } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
   COMPOUNDED_SEMAGLUTIDE_PRICING,
@@ -30,7 +31,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much does compounded semaglutide cost through Beema Health?",
-    a: `${compoundedMonthlyPricingSentence("Compounded semaglutide through Beema Health", COMPOUNDED_SEMAGLUTIDE_PRICING)} That listed rate is all-inclusive cash-pay pricing with no platform membership fee: our low cost fee covers your provider consul covers your provider consultation and ongoing doctor care, prescription medication, supplies like alcohol pads and syringes, and expedited shipping. Dose adjustments within compounded semaglutide do not change the monthly price. Questions about promo codes or plan length? ${patientQuestionsGuidance()}`,
+    a: `${faqGlpPricing(compoundedMonthlyPricingSentence("Compounded semaglutide through Beema Health", COMPOUNDED_SEMAGLUTIDE_PRICING))} That listed rate is all-inclusive cash-pay pricing with no platform membership fee: it covers your provider consultation and ongoing doctor care, prescription medication, supplies like alcohol pads and syringes, and expedited shipping. Dose adjustments within compounded semaglutide do not change the monthly price. Questions about promo codes or plan length? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",
