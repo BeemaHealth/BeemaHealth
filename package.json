@@ -7,7 +7,7 @@
     "dev": "vite dev --mode dev",
     "dev:frontend": "vite dev --mode dev",
     "dev:backend": "./scripts/dev-backend.sh",
-    "build": "vite build --mode production",
+    "build": "vite build --mode production && node scripts/llm-pages/generate.ts",
     "build:staging": "vite build --mode staging",
     "build:dev": "vite build --mode dev",
     "preview": "vite preview",

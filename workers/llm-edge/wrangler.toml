@@ -1,0 +1,17 @@
+# Deploy from this folder: npx wrangler deploy
+name = "beemahealth-llm-edge"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "beemahealth.com/*", zone_name = "beemahealth.com" }]
+workers_dev = false
+
+# Set both before deploying:
+#   GA4_MEASUREMENT_ID below (a separate property keeps bots out of real traffic)
+#   npx wrangler secret put GA4_API_SECRET
+[vars]
+GA4_MEASUREMENT_ID = ""
+
+# No per-request logs: visitor URLs are not stored.
+[observability.logs]
+enabled = true
+invocation_logs = false
