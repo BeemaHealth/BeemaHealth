@@ -196,6 +196,14 @@ export const PRODUCT_PAGES: PageDef[] = [
     routeFile: "src/routes/oral-minoxidil-women.tsx",
   },
   {
+    id: "hrt",
+    path: "/hrt/",
+    group: "product",
+    variants: true,
+    title: "Hormone Replacement Therapy (HRT)",
+    routeFile: "src/routes/hrt.tsx",
+  },
+  {
     id: "nad-plus",
     path: "/nad-plus/",
     group: "product",

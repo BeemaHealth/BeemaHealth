@@ -94,6 +94,10 @@ const SEXUAL_HEALTH_SECTIONS: NavSection[] = [
       { label: "ED Mints", to: "/ed-mints/" },
     ],
   },
+  {
+    heading: "For Women",
+    items: [{ label: "Hormone Replacement Therapy (HRT)", to: "/hrt/" }],
+  },
 ];
 
 /**
@@ -420,9 +424,6 @@ function DesktopNavDropdown({
 }) {
   const flatItems = items ?? [];
   const hasDescriptions = flatItems.some((item) => item.description);
-  const hasSectionDescriptions = (sections ?? []).some((section) =>
-    section.items.some((item) => item.description),
-  );
   const menuId = `${id}-menu`;
 
   return (
@@ -467,9 +468,8 @@ function DesktopNavDropdown({
               "absolute left-0 top-full z-50 pt-2",
               sections
                 ? sections.length > 1
-                  ? hasSectionDescriptions
-                    ? "min-w-[34rem]"
-                    : "min-w-[24rem]"
+                  ? // Size to the longest label so nothing clips; cap to the viewport.
+                    "w-max max-w-[min(calc(100vw-2rem),40rem)] min-w-[24rem]"
                   : "min-w-[14rem]"
                 : hasDescriptions
                   ? "min-w-[16rem]"
@@ -498,7 +498,7 @@ function DesktopNavDropdown({
                             "rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent",
                             item.icon || item.description
                               ? "flex items-start gap-3"
-                              : "block whitespace-nowrap",
+                              : "block",
                           )}
                           onClick={onToggle}
                         >

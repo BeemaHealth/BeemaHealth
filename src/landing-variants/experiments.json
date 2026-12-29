@@ -964,5 +964,38 @@
         "weight": 100
       }
     }
+  },
+  "hrt": {
+    "experimentId": "hrt-e1",
+    "variants": {
+      "v1-control": {
+        "status": "live",
+        "weight": 100
+      },
+      "v3-new-layout": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v4-black-friday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v5-cyber-monday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v6-christmas": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v7-holiday": {
+        "status": "draft",
+        "weight": 0
+      },
+      "v8-reviews-first": {
+        "status": "draft",
+        "weight": 0
+      }
+    }
   }
 }

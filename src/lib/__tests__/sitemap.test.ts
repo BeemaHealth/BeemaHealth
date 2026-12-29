@@ -27,6 +27,7 @@ const EXPECTED_PATHS = [
   "/oral-finasteride/",
   "/oral-minoxidil-men/",
   "/oral-minoxidil-women/",
+  "/hrt/",
   "/hair-loss-spray-men/",
   "/hair-loss-spray-women/",
   "/tadalafil/",

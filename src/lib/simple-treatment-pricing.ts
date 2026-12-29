@@ -398,6 +398,38 @@ export const TRAZODONE_PRICING: SimpleCompoundedPricing = {
   quarterly: quarterlyPlan(99, 89),
 };
 
+/**
+ * Women's HRT (launched 2026-12-29, prices per Matt's Beema price sheet). The
+ * monthly figure is the 1-month price; the quarterly total is the 3-month
+ * price. Cream products are priced from their lowest strength: estradiol
+ * cream and the progesterone-combined creams are $149/mo at the lowest
+ * strength and $199/mo at higher strengths. No quarterly total is listed for
+ * the cream products yet (the sheet's quarterly rows repeat the monthly
+ * figure), so they carry no quarterly plan.
+ */
+export const HRT_ESTRADIOL_TABLETS_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 129,
+  quarterly: quarterlyPlan(159, 129),
+};
+export const HRT_ESTRADIOL_GEL_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 199,
+  quarterly: quarterlyPlan(399, 199),
+};
+export const HRT_ESTRADIOL_VAGINAL_CREAM_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 169,
+  quarterly: quarterlyPlan(269, 169),
+};
+export const HRT_ESTRADIOL_CREAM_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 149,
+};
+export const HRT_PROGESTERONE_CAPSULES_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 149,
+  quarterly: quarterlyPlan(199, 149),
+};
+export const HRT_COMBINED_CREAM_PRICING: SimpleCompoundedPricing = {
+  monthlyUsd: 149,
+};
+
 /** Short card headline, e.g. "$169/mo". */
 export function formatSimpleStartingAt(
   pricing: SimpleCompoundedPricing,

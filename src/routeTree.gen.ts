@@ -44,6 +44,7 @@ import { Route as LinkedinRouteImport } from './routes/linkedin'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as IntakeRouteImport } from './routes/intake'
 import { Route as InstagramRouteImport } from './routes/instagram'
+import { Route as HrtRouteImport } from './routes/hrt'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as HairLossSprayWomenRouteImport } from './routes/hair-loss-spray-women'
 import { Route as HairLossSprayMenRouteImport } from './routes/hair-loss-spray-men'
@@ -290,6 +291,11 @@ const IntakeRoute = IntakeRouteImport.update({
 const InstagramRoute = InstagramRouteImport.update({
   id: '/instagram',
   path: '/instagram',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrtRoute = HrtRouteImport.update({
+  id: '/hrt',
+  path: '/hrt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/hair-loss-spray-men': typeof HairLossSprayMenRoute
   '/hair-loss-spray-women': typeof HairLossSprayWomenRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/hrt': typeof HrtRoute
   '/instagram': typeof InstagramRoute
   '/intake': typeof IntakeRoute
   '/learn': typeof LearnRouteWithChildren
@@ -792,6 +799,7 @@ export interface FileRoutesByTo {
   '/hair-loss-spray-men': typeof HairLossSprayMenRoute
   '/hair-loss-spray-women': typeof HairLossSprayWomenRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/hrt': typeof HrtRoute
   '/instagram': typeof InstagramRoute
   '/intake': typeof IntakeRoute
   '/linkedin': typeof LinkedinRoute
@@ -895,6 +903,7 @@ export interface FileRoutesById {
   '/hair-loss-spray-men': typeof HairLossSprayMenRoute
   '/hair-loss-spray-women': typeof HairLossSprayWomenRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/hrt': typeof HrtRoute
   '/instagram': typeof InstagramRoute
   '/intake': typeof IntakeRoute
   '/learn': typeof LearnRouteWithChildren
@@ -1006,6 +1015,7 @@ export interface FileRouteTypes {
     | '/hair-loss-spray-men'
     | '/hair-loss-spray-women'
     | '/how-it-works'
+    | '/hrt'
     | '/instagram'
     | '/intake'
     | '/learn'
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/hair-loss-spray-men'
     | '/hair-loss-spray-women'
     | '/how-it-works'
+    | '/hrt'
     | '/instagram'
     | '/intake'
     | '/linkedin'
@@ -1215,6 +1226,7 @@ export interface FileRouteTypes {
     | '/hair-loss-spray-men'
     | '/hair-loss-spray-women'
     | '/how-it-works'
+    | '/hrt'
     | '/instagram'
     | '/intake'
     | '/learn'
@@ -1325,6 +1337,7 @@ export interface RootRouteChildren {
   HairLossSprayMenRoute: typeof HairLossSprayMenRoute
   HairLossSprayWomenRoute: typeof HairLossSprayWomenRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  HrtRoute: typeof HrtRoute
   InstagramRoute: typeof InstagramRoute
   IntakeRoute: typeof IntakeRoute
   LearnRoute: typeof LearnRouteWithChildren
@@ -1621,6 +1634,13 @@ declare module '@tanstack/react-router' {
       path: '/instagram'
       fullPath: '/instagram'
       preLoaderRoute: typeof InstagramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hrt': {
+      id: '/hrt'
+      path: '/hrt'
+      fullPath: '/hrt'
+      preLoaderRoute: typeof HrtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -2307,6 +2327,7 @@ const rootRouteChildren: RootRouteChildren = {
   HairLossSprayMenRoute: HairLossSprayMenRoute,
   HairLossSprayWomenRoute: HairLossSprayWomenRoute,
   HowItWorksRoute: HowItWorksRoute,
+  HrtRoute: HrtRoute,
   InstagramRoute: InstagramRoute,
   IntakeRoute: IntakeRoute,
   LearnRoute: LearnRouteWithChildren,

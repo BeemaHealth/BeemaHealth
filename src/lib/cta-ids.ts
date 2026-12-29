@@ -55,6 +55,8 @@ export const CTA_IDS = {
   oral_finasteride_footer: "oral_finasteride_footer",
   oral_minoxidil_men_hero: "oral_minoxidil_men_hero",
   oral_minoxidil_men_footer: "oral_minoxidil_men_footer",
+  hrt_hero: "hrt_hero",
+  hrt_footer: "hrt_footer",
   oral_minoxidil_women_hero: "oral_minoxidil_women_hero",
   oral_minoxidil_women_footer: "oral_minoxidil_women_footer",
   hairloss_spray_men_hero: "hairloss_spray_men_hero",
@@ -195,6 +197,12 @@ const SILDENAFIL_INTAKE_URL =
   "https://q.beemahealth.com/start-online-visit/sildenafil";
 
 /**
+ * Confirmed production Bask questionnaire URL (2026-12-29) for women's
+ * Hormone Replacement Therapy, given directly by Matt.
+ */
+const HRT_INTAKE_URL = "https://q.beemahealth.com/start-online-visit/hrt";
+
+/**
  * Confirmed production Bask questionnaire URLs (2026-09-09) for Oral
  * Minoxidil and the two sex-specific Hair Loss Sprays. Oral Minoxidil is one
  * product/one price/one Bask questionnaire for both sexes (see
@@ -329,6 +337,14 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
   oral_minoxidil_men_footer: {
     label: "Get Started",
     to: ORAL_MINOXIDIL_INTAKE_URL,
+  },
+  hrt_hero: {
+    label: "Get Started",
+    to: HRT_INTAKE_URL,
+  },
+  hrt_footer: {
+    label: "Get Started",
+    to: HRT_INTAKE_URL,
   },
   oral_minoxidil_women_hero: {
     label: "Get Started",

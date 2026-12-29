@@ -15,6 +15,7 @@ import { variant as hairLossV0 } from "./hair-loss/v6-reviews-first";
 import { variant as hairLossSprayMenV0 } from "./hair-loss-spray-men/v8-reviews-first";
 import { variant as hairLossSprayWomenV0 } from "./hair-loss-spray-women/v8-reviews-first";
 import { variant as homeV0 } from "./home/v6-reviews-first";
+import { variant as hrtV0 } from "./hrt/v1-control";
 import { variant as motsCV0 } from "./mots-c/v6-reviews-first";
 import { variant as nadPlusV0 } from "./nad-plus/v8-reviews-first";
 import { variant as oralFinasterideV0 } from "./oral-finasteride/v8-reviews-first";
@@ -85,6 +86,10 @@ export const EXPERIMENTS = {
   home: {
     experimentId: "home-e1",
     variants: [{ variant: homeV0, weight: 100 }],
+  },
+  hrt: {
+    experimentId: "hrt-e1",
+    variants: [{ variant: hrtV0, weight: 100 }],
   },
   "mots-c": {
     experimentId: "mots-c-e1",

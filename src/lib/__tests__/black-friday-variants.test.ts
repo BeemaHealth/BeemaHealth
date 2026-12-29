@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import type { LandingVariant } from "@/landing-variants/types";
+import { HRT_PROMO_CODE } from "@/landing-variants/hrt/shared";
 import {
   BLACK_FRIDAY_OFFERS,
   BLACK_FRIDAY_PRODUCT_OFFERS as P,
@@ -43,6 +44,7 @@ const EXPECTED: Record<string, readonly string[]> = {
   "ed-mints": [MINTS],
   "hair-loss-spray-men": [P.hairSprayMen.code],
   "hair-loss-spray-women": [P.hairSprayWomen.code],
+  hrt: [HRT_PROMO_CODE],
   "oral-finasteride": [P.finasteride.code],
   "oral-minoxidil-men": [P.minoxidil.code],
   "oral-minoxidil-women": [P.minoxidil.code],
