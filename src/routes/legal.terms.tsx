@@ -1,5 +1,5 @@
 import {
-  PAYMENT_AT_CHECKOUT_SENTENCE,
+  NO_CHARGE_POLICY_SENTENCE,
   REFUND_CUTOFF_SENTENCE,
 } from "@/lib/refund-policy";
 import { useEffect } from "react";
@@ -491,7 +491,7 @@ const SECTIONS: LegalSection[] = [
           <strong className="font-semibold text-foreground">
             Core refund rule:
           </strong>{" "}
-          {PAYMENT_AT_CHECKOUT_SENTENCE} {REFUND_CUTOFF_SENTENCE} See also our{" "}
+          {NO_CHARGE_POLICY_SENTENCE} {REFUND_CUTOFF_SENTENCE} See also our{" "}
           <Link
             to="/legal/refund/"
             className="text-foreground underline-offset-2 hover:underline"
@@ -528,10 +528,9 @@ const SECTIONS: LegalSection[] = [
           <strong className="font-semibold text-foreground">
             12.4 If treatment is not prescribed.
           </strong>{" "}
-          {PAYMENT_AT_CHECKOUT_SENTENCE} This applies whenever a licensed
-          Provider determines that a prescription or requested treatment is not
-          appropriate. The refund covers all amounts collected for that order
-          and is issued to your original payment method.
+          {NO_CHARGE_POLICY_SENTENCE} This applies whenever a licensed Provider
+          determines that a prescription or requested treatment is not
+          appropriate. Any refund is issued to your original payment method.
         </LegalP>
         <LegalP>
           <strong className="font-semibold text-foreground">
@@ -1254,7 +1253,7 @@ function TermsPage() {
       <Section>
         <LegalDocument
           title={`${LEGAL_BUSINESS_NAME} Terms of Service`}
-          lastUpdated="December 14, 2026"
+          lastUpdated="December 28, 2026"
           description="Beema Health coordinates access to independent healthcare Providers and other Care Partners. Beema Health does not practice medicine, nursing, or pharmacy. If you are experiencing a medical emergency, call 911 or seek immediate in-person emergency care."
           callout={
             <>

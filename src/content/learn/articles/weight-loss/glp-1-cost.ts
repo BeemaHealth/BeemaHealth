@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import type { LearnArticle } from "../../types";
 import {
   learnDualMedTeaserSentence,
@@ -87,8 +88,7 @@ export const article: LearnArticle = {
     },
     {
       question: "Do I pay before a clinician says yes?",
-      answer:
-        "Starting intake is free. The plan price, including the full price of a multi-month plan, is charged only if a licensed provider prescribes treatment. If you are not prescribed, you are not charged. Payment is not a peptide pre-order and is not a guaranteed prescription. A licensed clinician still reviews your case and may decline to prescribe. Completing intake never guarantees a prescription. Beema Health serves adults in all 50 US states and only the United States.",
+      answer: `Starting intake is free. ${NO_CHARGE_SENTENCE} That includes the full price of a multi-month plan. Payment is not a peptide pre-order and is not a guaranteed prescription. A licensed clinician still reviews your case and may decline to prescribe. Completing intake never guarantees a prescription. Beema Health serves adults in all 50 US states and only the United States.`,
     },
   ],
   sections: [

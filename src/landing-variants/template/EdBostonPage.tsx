@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { Link } from "@tanstack/react-router";
 import { MedicalTeamSection } from "@/components/site/MedicalTeamSection";
@@ -94,14 +95,12 @@ const ELIGIBILITY_INTRO =
 const BOSTON_LEAD =
   "Skip the waiting room and the pharmacy counter. Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, your medication ships to your Boston address. Prescribing is never guaranteed.";
 
-const BOSTON_FINAL_BODY =
-  "Boston patients can complete intake from home. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.";
+const BOSTON_FINAL_BODY = `Boston patients can complete intake from home. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`;
 
 const NATIONWIDE_LEAD =
   "Skip the waiting room and the pharmacy counter. Answer a private health questionnaire online and a licensed provider reviews it. If treatment is right for you, your medication ships to your door. Prescribing is never guaranteed.";
 
-const NATIONWIDE_FINAL_BODY =
-  "Complete intake from home. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.";
+const NATIONWIDE_FINAL_BODY = `Complete intake from home. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`;
 
 export type EdMarket = "boston" | "nationwide";
 
@@ -410,7 +409,7 @@ export function GenericEdBostonPage({
         heading: bf
           ? `${ev.name}: ${formatUsd(bf.discountUsd)} off starts with a free intake`
           : "Skip the waiting room. Start from your phone.",
-        body: "Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.",
+        body: `Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. ${NO_CHARGE_SENTENCE} If you are prescribed, one cash-pay price covers your care and medication.`,
       }}
       where={{
         title: nationwide
@@ -440,7 +439,7 @@ export function GenericEdBostonPage({
       finalCta={{
         heading: "Ready to see if ED treatment is right for you?",
         body: bf
-          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off through ${ev.endsLabel}. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.`
+          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off through ${ev.endsLabel}. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`
           : nationwide
             ? NATIONWIDE_FINAL_BODY
             : BOSTON_FINAL_BODY,
@@ -731,7 +730,7 @@ export function EdMintsBostonNewPage({
       pricing={{
         id: "formulations",
         title: "Choose your formulation",
-        description: `A licensed provider reviews your intake first and decides which formulation, if any, is right for you. You won't be charged anything if you're not prescribed. Both are ${price}, and each has its own intake.`,
+        description: `A licensed provider reviews your intake first and decides which formulation, if any, is right for you. ${NO_CHARGE_SENTENCE} Both are ${price}, and each has its own intake.`,
         children: (
           <>
             {bf ? <BlackFridayDealCard offer={bf} /> : null}
@@ -758,7 +757,7 @@ export function EdMintsBostonNewPage({
       }}
       midCta={{
         heading: "Skip the waiting room. Start from your phone.",
-        body: "Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.",
+        body: `Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. ${NO_CHARGE_SENTENCE} If you are prescribed, one cash-pay price covers your care and medication.`,
         cta: startCta,
       }}
       where={{
@@ -778,7 +777,7 @@ export function EdMintsBostonNewPage({
       finalCta={{
         heading: "Ready to see if ED treatment is right for you?",
         body: bf
-          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off through ${ev.endsLabel}. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.`
+          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off through ${ev.endsLabel}. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`
           : nationwide
             ? NATIONWIDE_FINAL_BODY
             : BOSTON_FINAL_BODY,

@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { useEffect, useState } from "react";
 import { ImageDisclaimer } from "@/components/site/ImageDisclaimer";
@@ -351,8 +352,7 @@ function Glp1NationalNewLayout() {
                 >
                   cancellation and refund policy
                 </Link>
-                . You won&apos;t be charged anything if you&apos;re not
-                prescribed.
+                . {NO_CHARGE_SENTENCE}
               </p>
             </div>
 
@@ -515,11 +515,10 @@ function Glp1NationalNewLayout() {
             Your plan starts with a free intake
           </h2>
           <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            Starting your intake is free, and you won&apos;t be charged anything
-            if you&apos;re not prescribed. A licensed provider reviews your
-            health history and decides what is right for you. If treatment is
-            appropriate, one monthly price covers your care, medication,
-            supplies, and shipping.
+            Starting your intake is free. {NO_CHARGE_SENTENCE} A licensed
+            provider reviews your health history and decides what is right for
+            you. If treatment is appropriate, one monthly price covers your
+            care, medication, supplies, and shipping.
           </p>
           <Button asChild size="xl" className="mt-8 w-full sm:w-auto">
             <Link

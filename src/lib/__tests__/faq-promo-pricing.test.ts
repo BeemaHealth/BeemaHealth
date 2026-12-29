@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { describe, expect, it } from "vitest";
 import { FAQ_ITEMS as tadalafilFaq } from "@/landing-variants/tadalafil/shared";
 import { FAQ_ITEMS as finasterideFaq } from "@/landing-variants/oral-finasteride/shared";
@@ -33,8 +34,9 @@ describe("FAQ answers quote the regular and the holiday price", () => {
     expect(answers(tadalafilFaq)).toContain("$39.67/mo");
     expect(answers(tadalafilFaq)).toContain("$49.67/mo");
     expect(answers(tadalafilFaq)).toContain(
-      "$119 for 3 months, about $39.67/mo, charged only if prescribed",
+      "$119 for 3 months, about $39.67/mo",
     );
+    expect(answers(tadalafilFaq)).toContain(NO_CHARGE_SENTENCE);
   });
 
   it("never shows a standing GLP-1 code beside the holiday code", () => {

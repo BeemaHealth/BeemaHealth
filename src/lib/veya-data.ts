@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 // Mock data for Beema Health marketing + qualify funnel (no backend yet).
 
 import {
@@ -165,7 +166,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "Is there a monthly membership fee?",
-        a: `No. Beema Health uses all-inclusive cash-pay pricing rather than a subscription or care-coordination membership model. If treatment is appropriate for you, your monthly cost is the listed plan rate - for example, compounded semaglutide is $${COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd}/month and compounded tirzepatide is available as a $${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.totalUsd} ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.months}-month starter pack for ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.dosePathLabel}, or standard/maintenance at $${COMPOUNDED_TIRZEPATIDE_PRICING.monthlyUsd}/month. Those rates already cover provider care, medication, supplies, and expedited shipping. We do not layer a separate platform fee, membership fee, or coordination fee on top. Because there's no membership locking you in, you can stop requesting refills at any time without needing to cancel a subscription - you only pay when medication is prescribed and you choose to fill it. ${membershipPromoSentence()}`,
+        a: `No. Beema Health uses all-inclusive cash-pay pricing rather than a subscription or care-coordination membership model. If treatment is appropriate for you, your monthly cost is the listed plan rate - for example, compounded semaglutide is $${COMPOUNDED_SEMAGLUTIDE_PRICING.monthlyUsd}/month and compounded tirzepatide is available as a $${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.totalUsd} ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.months}-month starter pack for ${COMPOUNDED_TIRZEPATIDE_PRICING.starterPack!.dosePathLabel}, or standard/maintenance at $${COMPOUNDED_TIRZEPATIDE_PRICING.monthlyUsd}/month. Those rates already cover provider care, medication, supplies, and expedited shipping. We do not layer a separate platform fee, membership fee, or coordination fee on top. Because there's no membership locking you in, you can stop requesting refills at any time without needing to cancel a subscription. ${NO_CHARGE_SENTENCE} ${membershipPromoSentence()}`,
       },
       {
         q: "Are there hidden fees?",
@@ -229,7 +230,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "Can I stop treatment anytime?",
-        a: "Yes. You can stop requesting refills at any time, for any reason, without needing to go through a formal cancellation process for a subscription you were never locked into in the first place. Because Beema Health uses all-inclusive cash-pay pricing rather than a monthly membership or platform fee, there's no separate recurring subscription to cancel - you only pay when a clinician has prescribed medication and you choose to fill that specific order. If you decide to stop, simply don't request your next refill; there's no penalty, no cancellation fee, and no obligation to explain your reasoning. If you change your mind later, you can typically resume care by going through intake again so a clinician can confirm treatment is still appropriate given any changes in your health since your last prescription. This flexibility is intentional: we'd rather you stay because the care is working, not because you feel stuck in a contract.",
+        a: `Yes. You can stop requesting refills at any time, for any reason, without needing to go through a formal cancellation process for a subscription you were never locked into in the first place. Because Beema Health uses all-inclusive cash-pay pricing rather than a monthly membership or platform fee, there's no separate recurring subscription to cancel. ${NO_CHARGE_SENTENCE} If you decide to stop, simply don't request your next refill; there's no penalty, no cancellation fee, and no obligation to explain your reasoning. If you change your mind later, you can typically resume care by going through intake again so a clinician can confirm treatment is still appropriate given any changes in your health since your last prescription. This flexibility is intentional: we'd rather you stay because the care is working, not because you feel stuck in a contract.`,
       },
       {
         q: "Can I pause refills?",

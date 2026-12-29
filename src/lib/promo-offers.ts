@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import {
   BPC_157_CAPSULES_PRICING,
   BPC_157_PRICING,
@@ -414,7 +415,7 @@ export function faqPromoSentence(
       const m = planMonths(plan);
       const price =
         m > 1
-          ? `${formatUsd(plan.dealUsd)} for ${m} months${perMonth(plan.dealUsd, m)}, charged only if prescribed`
+          ? `${formatUsd(plan.dealUsd)} for ${m} months${perMonth(plan.dealUsd, m)}`
           : formatUsd(plan.dealUsd);
       return `the ${options.dose ? `${options.dose} ` : ""}${plan.label} is ${price} (regularly ${formatUsd(plan.regularUsd)}${perMonth(plan.regularUsd, m)})`;
     });
@@ -424,7 +425,7 @@ export function faqPromoSentence(
   const doseNote = options.dose
     ? ` The ${formatUsd(asOffers(offers)[0]!.discountUsd)} discount also applies to the other doses.`
     : "";
-  return ` ${ev.name} price${subject} through ${ev.endsLabel}: ${clauses.join("; ")}.${doseNote} A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price.`;
+  return ` ${ev.name} price${subject} through ${ev.endsLabel}: ${clauses.join("; ")}.${doseNote} ${NO_CHARGE_SENTENCE} A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price.`;
 }
 
 /** Every dollar figure the promo wording can produce, for the price guards. */

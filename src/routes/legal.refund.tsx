@@ -1,5 +1,5 @@
 import {
-  PAYMENT_AT_CHECKOUT_SENTENCE,
+  NO_CHARGE_POLICY_SENTENCE,
   REFUND_CUTOFF_SENTENCE,
 } from "@/lib/refund-policy";
 import { useEffect } from "react";
@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
     title: "Refund Policy",
     content: (
       <>
-        <LegalP>{PAYMENT_AT_CHECKOUT_SENTENCE}</LegalP>
+        <LegalP>{NO_CHARGE_POLICY_SENTENCE}</LegalP>
         <LegalP>{REFUND_CUTOFF_SENTENCE}</LegalP>
         <LegalP>
           Unfortunately we cannot accept returns of prescription products for
@@ -133,7 +133,7 @@ function RefundPage() {
       <Section>
         <LegalDocument
           title="Refund and Cancellation Policy"
-          lastUpdated="December 14, 2026"
+          lastUpdated="December 28, 2026"
           description="How Beema Health handles returns and refunds for prescription products."
           sections={SECTIONS}
           showToc={false}

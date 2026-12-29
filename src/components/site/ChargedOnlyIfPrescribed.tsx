@@ -1,9 +1,10 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { formatUsd } from "@/lib/medication-pricing";
 
 /**
  * Multi-month plan total with its comparison price crossed out, followed by
- * the billing-timing statement: "<s>$597</s> $497 for 3 months, charged only
- * if prescribed." Use under any price box that leads with a monthly figure
+ * the payment motto: "<s>$597</s> $497 for 3 months. No prescription, no
+ * charge." Use under any price box that leads with a monthly figure
  * on a multi-month plan, so the full plan price is never a surprise at
  * checkout. The comparison price is skipped when it is not higher than the
  * plan price, so we never cross out a price that is not a real saving.
@@ -31,7 +32,7 @@ export function ChargedOnlyIfPrescribed({
       <strong className="font-semibold text-foreground">
         {formatUsd(totalUsd)}
       </strong>{" "}
-      for {months} months, charged only if prescribed.
+      for {months} months. {NO_CHARGE_SENTENCE}
     </>
   );
 }

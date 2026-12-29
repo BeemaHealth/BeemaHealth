@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -291,7 +292,7 @@ function WeightLossNewLayout() {
       }}
       midCta={{
         heading: `${ev.name} savings start with a free intake`,
-        body: "Starting your intake is free, and you won't be charged anything if you're not prescribed. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.",
+        body: `Starting your intake is free. ${NO_CHARGE_SENTENCE} A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.`,
       }}
       where={{
         title: "Online weight-loss care, available in all 50 states",
@@ -327,7 +328,7 @@ function WeightLossNewLayout() {
       }}
       finalCta={{
         heading: "Get started online",
-        body: `Use your code at checkout through ${ev.endsLabel}. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.`,
+        body: `Use your code at checkout through ${ev.endsLabel}. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
         cta: footerCta,
       }}
       overrides={{ team: null }}

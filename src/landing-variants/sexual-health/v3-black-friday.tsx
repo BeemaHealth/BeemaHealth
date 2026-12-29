@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { faqPromoSentence } from "@/lib/promo-offers";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { useState, type ReactNode } from "react";
@@ -604,8 +605,7 @@ function SexualHealthGetStartedModal() {
               </div>
 
               <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                You won&apos;t be charged anything if you&apos;re not
-                prescribed.
+                {NO_CHARGE_SENTENCE}
                 {reviewsFirst ? " Prescribing is never guaranteed." : null}
               </p>
             </div>
@@ -721,9 +721,9 @@ function SexualHealthGetStartedModal() {
           </h2>
           <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
             Starting your intake is free. A licensed provider reviews your
-            health history and decides whether treatment is right for you, and
-            you won&apos;t be charged anything if you&apos;re not prescribed. If
-            you are, one cash-pay price covers your care and medication.
+            health history and decides whether treatment is right for you.{" "}
+            {NO_CHARGE_SENTENCE} If you are prescribed, one cash-pay price
+            covers your care and medication.
           </p>
           <Button
             type="button"
@@ -790,8 +790,8 @@ function SexualHealthGetStartedModal() {
             Ready to see if ED treatment is right for you?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-            Complete intake from home. You won&apos;t be charged anything if
-            you&apos;re not prescribed, and a prescription is never guaranteed.
+            Complete intake from home. {NO_CHARGE_SENTENCE} A prescription is
+            never guaranteed.
           </p>
           <Button
             type="button"

@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -107,7 +108,7 @@ export function ProductPlansDialog({
                                 {formatUsd(
                                   (line.usd - blackFriday.discountUsd) / 3,
                                 )}
-                                /mo for 3 months, charged only if prescribed
+                                /mo for 3 months. {NO_CHARGE_SENTENCE}
                               </span>
                             ) : null}
                           </>
@@ -157,7 +158,7 @@ export function ProductPlansDialog({
               </Button>
             )}
             <p className="text-center text-xs text-muted-foreground">
-              You won&apos;t be charged anything if you&apos;re not prescribed.
+              {NO_CHARGE_SENTENCE}
               Completing intake does not guarantee a prescription.
             </p>
           </div>

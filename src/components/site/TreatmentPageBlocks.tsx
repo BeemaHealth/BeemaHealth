@@ -665,13 +665,13 @@ export function SimpleTreatmentPricingCard({
             }
             months={3}
           />{" "}
-          (about{" "}
+          About{" "}
           {formatUsd(
             bfThree
               ? bfThree.plan.dealUsd / 3
               : pricing.quarterly.monthlyEquivalentUsd,
           )}
-          /mo) -{" "}
+          /mo -{" "}
           <span className="font-semibold text-foreground">
             Save{" "}
             {formatUsd(

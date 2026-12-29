@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Surmount1Sources } from "@/components/site/Surmount1Sources";
 import { Link } from "@tanstack/react-router";
@@ -485,8 +486,7 @@ export function HeroSection({
               <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 {priceNote}
                 {priceNote ? " " : null}
-                You won&apos;t be charged anything if you&apos;re not
-                prescribed.
+                {NO_CHARGE_SENTENCE}
               </p>
             )}
           </div>

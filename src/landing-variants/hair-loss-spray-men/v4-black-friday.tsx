@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { ShieldCheck } from "lucide-react";
 import { SimpleTreatmentPricingCard } from "@/components/site/TreatmentPageBlocks";
 import {
@@ -53,8 +54,7 @@ function NewLayout() {
           label: "Licensed provider review",
           stars: false,
         },
-        pricingDescription:
-          "A licensed provider reviews your intake first. You won't be charged anything if you're not prescribed.",
+        pricingDescription: `A licensed provider reviews your intake first. ${NO_CHARGE_SENTENCE}`,
         pricingCard: (
           <SimpleTreatmentPricingCard
             cta={resolveCta(CTA_IDS.hairloss_spray_men_hero).withPosition(

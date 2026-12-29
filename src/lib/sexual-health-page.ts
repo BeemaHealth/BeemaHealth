@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 /**
  * SEO copy for /sexual-health, the ED category hub (tadalafil, sildenafil,
  * ED mints). /ed stays the tadalafil-vs-sildenafil comparison page.
@@ -99,7 +100,7 @@ export const SEXUAL_HEALTH_FAQ: TreatmentFaqItem[] = [
   },
   {
     q: "How do I start ED treatment online?",
-    a: "Choose a formulation to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.",
+    a: `Choose a formulation to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
   },
 ];
 

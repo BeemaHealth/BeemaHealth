@@ -1,0 +1,40 @@
+{
+ "updated": "2026-12-20 11:15",
+ "items": [
+  {
+   "who": "Raisa Skalaban",
+   "id": "GRIN-001",
+   "what": "Review her 2 concepts. Both imply a product result (\"confidence coming back\", \"spark and his confidence back\"), and concept 1's hook hints at an ED problem. Contract clause 4 says nothing may suggest anyone got a result. Suggested feedback: keep the flirty date night, drop any before/after or confidence-returns story. Tell me which direction (with tweaks) and I'll pass it on."
+  },
+  {
+   "who": "Raisa Skalaban",
+   "id": "GRIN-001",
+   "what": "Add $400 to the GRIN wallet. GRIN needs it before her offer can be approved. Her husband is in frame, so I asked for a written OK from him (18+) and for her to reply \"I agree\" to the full contract."
+  },
+  {
+   "who": "Alisa Hussey",
+   "id": "GRIN-020",
+   "what": "She wants a gifted product plus a flat fee, which isn't one of our tracks. I marked her not qualified here per your note. Decline her in GRIN yourself if you want her off the approvals list (I never decline)."
+  },
+  {
+   "who": "Alisa Prokopchuk",
+   "id": "AFF-004",
+   "what": "If she says yes to the $200 ED skit, I need your contract approval before sending anything (same flow as Raisa)."
+  },
+  {
+   "who": "Automation",
+   "id": "",
+   "what": "The scheduled run stops after Dec 23. Say if you want it extended. On Dec 19 it could not run because Chrome was not connected, so keep Chrome open with Instagram and GRIN signed in."
+  },
+  {
+   "who": "Slack app",
+   "id": "",
+   "what": "Slack still posts as you because the Chief of Staff app token isn't set up. Optional: copy the app's bot token (xoxb...), then run (umask 077; pbpaste > ~/.config/beema/slack-cos-token) in your own Terminal."
+  },
+  {
+   "who": "Ads",
+   "id": "",
+   "what": "From the daily ads report: confirm the Houston GLP-1 ad set is meant to be paused and Boston is meant to target all of Massachusetts."
+  }
+ ]
+}

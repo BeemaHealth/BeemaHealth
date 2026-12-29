@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
@@ -354,9 +355,8 @@ function WeightLossControl() {
               <LineReveal>Get started online</LineReveal>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
-              Complete medical intake from home. You won&apos;t be charged
-              anything if you&apos;re not prescribed. A prescription is never
-              guaranteed.
+              Complete medical intake from home. {NO_CHARGE_SENTENCE} A
+              prescription is never guaranteed.
             </p>
             <HoverLiftButton className="mt-8">
               <Button

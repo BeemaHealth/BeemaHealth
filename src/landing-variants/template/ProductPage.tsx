@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import type { ReactNode } from "react";
 import { Pill, Stethoscope, Truck, Wallet } from "lucide-react";
 import type { TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
@@ -205,7 +206,7 @@ export function ProductPage({
         heading: bf
           ? `${formatUsd(bf.discountUsd)} off starts with a free intake`
           : "Your care starts with a free intake",
-        body: "Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.",
+        body: `Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. ${NO_CHARGE_SENTENCE} If you are prescribed, one cash-pay price covers your care and medication.`,
       }}
       where={{
         title: `Telehealth ${c.name} care in all 50 states`,
@@ -227,8 +228,8 @@ export function ProductPage({
       finalCta={{
         heading: "Ready to see if this is right for you?",
         body: bf
-          ? `Use code ${bf.code} at checkout through ${ev.endsLabel}. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.`
-          : "Complete intake from home. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.",
+          ? `Use code ${bf.code} at checkout through ${ev.endsLabel}. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`
+          : `Complete intake from home. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
         cta: footerCta,
       }}
       overrides={bf ? { team: null, ...overrides } : overrides}

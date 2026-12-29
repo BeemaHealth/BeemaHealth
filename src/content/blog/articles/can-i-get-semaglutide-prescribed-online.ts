@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { defineArticle, h2, h3, p, table, ul } from "@/content/blog/build";
 
 /**
@@ -290,9 +291,7 @@ export const article = defineArticle(
     p(
       "One concern patients may have when applying for prescription medication online is whether they will lose money if their healthcare provider determines that they are not eligible.",
     ),
-    p(
-      "At Beema Health, if you are not prescribed treatment, you don't pay anything.",
-    ),
+    p(`At Beema Health, the policy is simple. ${NO_CHARGE_SENTENCE}`),
     p(
       "However, it is important to understand the difference between being declined before treatment and requesting a refund after medication has been dispensed and shipped.",
     ),
@@ -726,7 +725,7 @@ export const article = defineArticle(
     ),
     h3("Can an Online Provider Decline My Semaglutide Prescription?"),
     p(
-      "Yes. A legitimate healthcare provider must be able to decline a prescription when medication is not medically appropriate or legally available. At Beema Health, patients who are not prescribed treatment are not charged for their medication or provider review.",
+      `Yes. A legitimate healthcare provider must be able to decline a prescription when medication is not medically appropriate or legally available. ${NO_CHARGE_SENTENCE} That covers both the medication and the provider review at Beema Health.`,
     ),
     h3("Is Compounded Semaglutide FDA-Approved?"),
     p(

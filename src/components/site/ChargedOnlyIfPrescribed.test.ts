@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -14,7 +15,7 @@ describe("ChargedOnlyIfPrescribed", () => {
     const html = render({ totalUsd: 497, regularUsd: 597, months: 3 });
     expect(html).toMatch(/<s>.*\$597<\/s>/);
     expect(html).toContain("$497");
-    expect(html).toContain("for 3 months, charged only if prescribed.");
+    expect(html).toContain(`for 3 months. ${NO_CHARGE_SENTENCE}`);
     expect(html.indexOf("$597")).toBeLessThan(html.indexOf("$497"));
   });
 
@@ -22,7 +23,7 @@ describe("ChargedOnlyIfPrescribed", () => {
     for (const regularUsd of [undefined, 297, 100]) {
       const html = render({ totalUsd: 297, regularUsd, months: 3 });
       expect(html).not.toContain("<s>");
-      expect(html).toContain("charged only if prescribed.");
+      expect(html).toContain(NO_CHARGE_SENTENCE);
     }
   });
 

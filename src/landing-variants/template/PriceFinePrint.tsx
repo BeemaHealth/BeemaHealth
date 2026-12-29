@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { useId, useState, type ReactNode } from "react";
 import { COMPOUNDED_SHORT_NOTE } from "@/lib/compounded-disclosure";
 import { usePromoEvent } from "./BlackFriday";
@@ -29,8 +30,8 @@ export function PriceFinePrint({
   return (
     <div className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
       <p>
-        {hasOffer ? `Offer ends ${ev.endsLabel}. ` : null}No charge unless
-        prescribed; prescribing is never guaranteed.
+        {hasOffer ? `Offer ends ${ev.endsLabel}. ` : null}
+        {NO_CHARGE_SENTENCE} Prescribing is never guaranteed.
         {shortNote ? ` ${shortNote}` : null}
         {compounded ? ` ${COMPOUNDED_SHORT_NOTE}` : null}{" "}
         <button
@@ -44,8 +45,8 @@ export function PriceFinePrint({
         </button>
       </p>
       <p id={detailsId} hidden={!open} className="mt-1">
-        {details} You won&apos;t be charged anything if you&apos;re not
-        prescribed.{compoundedNote ? ` ${compoundedNote}` : null}
+        {details}
+        {compoundedNote ? ` ${compoundedNote}` : null}
       </p>
     </div>
   );

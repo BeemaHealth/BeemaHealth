@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 // @vitest-environment happy-dom
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -109,7 +110,7 @@ describe("new-layout (shared template) variants", () => {
     expect(html).toContain("<h1");
     // LegitScript seal, cash-pay and no-charge language.
     expect(html).toContain("static.legitscript.com/seals/");
-    expect(html).toMatch(/You won(&#x27;|')t be charged anything/);
+    expect(html).toContain(NO_CHARGE_SENTENCE);
     // Cancellation policy link and illustrative-image note.
     expect(html).toContain("/legal/refund");
     expect(html).toContain("Product images are illustrative");

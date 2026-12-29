@@ -1,3 +1,4 @@
+import { NO_CHARGE_MOTTO } from "@/lib/refund-policy";
 import { ChargedOnlyIfPrescribed } from "@/components/site/ChargedOnlyIfPrescribed";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -294,10 +295,7 @@ function Glp1HoustonVariantB() {
                   </span>
                   {GOOGLE_RATING_VALUE} on Google
                 </span>
-                <span className="text-muted-foreground">
-                  You won&apos;t be charged anything if you&apos;re not
-                  prescribed
-                </span>
+                <span className="text-muted-foreground">{NO_CHARGE_MOTTO}</span>
               </div>
               <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 Cash-pay when prescribed. New-patient pricing shown; details

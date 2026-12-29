@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
@@ -196,7 +197,7 @@ function HairLossSprayMenControl() {
         <SectionHeading
           align="left"
           title="Transparent pricing"
-          description="A licensed provider reviews your intake first. You won't be charged anything if you're not prescribed."
+          description={`A licensed provider reviews your intake first. ${NO_CHARGE_SENTENCE}`}
           className="mx-0 max-w-2xl"
         />
         <div className="mx-auto mt-8 max-w-xl">

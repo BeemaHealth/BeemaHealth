@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import {
   COMPOUNDED_SEMA_REQUIRED,
   COMPOUNDED_TIRZ_REQUIRED,
@@ -389,7 +390,7 @@ export function GlpTreatmentPage({
         heading: bf
           ? `${ev.name}: ${formatUsd(bf.discountUsd)} off starts with a free intake`
           : "Your plan starts with a free intake",
-        body: "Starting your intake is free, and you won't be charged anything if you're not prescribed. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.",
+        body: `Starting your intake is free. ${NO_CHARGE_SENTENCE} A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.`,
       }}
       where={{
         title: houston
@@ -451,10 +452,10 @@ export function GlpTreatmentPage({
       finalCta={{
         heading: "Ready to see if GLP-1 care is right for you?",
         body: bf
-          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off the 3-month plan through ${ev.endsLabel}. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.`
+          ? `Use code ${bf.code} at checkout for ${formatUsd(bf.discountUsd)} off the 3-month plan through ${ev.endsLabel}. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`
           : houston
-            ? "Houston patients can complete medical intake from home. You won't be charged anything if you're not prescribed. A prescription is never guaranteed."
-            : "Complete medical intake from home. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.",
+            ? `Houston patients can complete medical intake from home. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`
+            : `Complete medical intake from home. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
         cta: footerCta,
       }}
       overrides={bf ? { team: null, ...overrides } : overrides}

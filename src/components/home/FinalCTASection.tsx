@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { HexMotif, HoverLiftButton } from "@/components/site/primitives";
@@ -40,9 +41,8 @@ export function FinalCTASection({ promoLine }: { promoLine?: string } = {}) {
 
             <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/80 md:text-lg">
               Start your online visit in about a minute.{" "}
-              {promoLine ? `Save with ${promoLine}` : promoIncentiveLine()}. You
-              won&apos;t be charged anything if you&apos;re not prescribed, and
-              no prescription is guaranteed.
+              {promoLine ? `Save with ${promoLine}` : promoIncentiveLine()}.{" "}
+              {NO_CHARGE_SENTENCE} A prescription is never guaranteed.
             </p>
 
             <HoverLiftButton className="mt-8">

@@ -1,3 +1,4 @@
+import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import {
@@ -125,8 +126,13 @@ it("trazodone reviews-first keeps off-label visible and claims no offer", async 
   expect(html).toContain(HERO_LINE);
   expect(html).not.toContain("Offer ends");
   expect(html).not.toContain("Copy code");
+  // React separates adjacent text nodes with empty comments.
+  const text = html.replaceAll("<!-- -->", "");
   expect(
-    html.slice(html.indexOf("No charge unless"), html.indexOf("See details")),
+    text.slice(
+      text.indexOf(`${NO_CHARGE_SENTENCE} Prescribing`),
+      text.indexOf("See details"),
+    ),
   ).toContain(OFF_LABEL_SHORT);
   expect(html).toContain(BOXED_WARNING.slice(0, 60));
 });
