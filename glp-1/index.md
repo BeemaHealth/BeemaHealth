@@ -16,13 +16,13 @@ Tirzepatide, 3-month plan
 
 for 3 months with code
 
-~~Regular price $791~~ **$591** for 3 months, charged only if prescribed. Save $200.
+~~Regular price $791~~ **$591** for 3 months. No prescription, no charge. Save $200.
 
 Code BeemaHealth200offTirz3M
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-Holiday codes are one-time codes for the 3-month plan, through January 15. Cash-pay when prescribed. Prescribing is up to your provider and is never guaranteed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed. You won't be charged anything if you're not prescribed. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.
+Holiday codes are one-time codes for the 3-month plan, through January 15. Cash-pay when prescribed. Prescribing is up to your provider and is never guaranteed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . No prescription, no charge. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 Images are illustrative. The product you receive may differ.
 
@@ -51,7 +51,7 @@ Explore our pricing
 
 $197/mo for 3 months$263.67/mo
 
-~~Regular price $791~~ **$591** for 3 months, charged only if prescribed.
+~~Regular price $791~~ **$591** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -112,7 +112,7 @@ Include your full medical history, possible contraindications, side effects, and
 
 ## Holiday savings start with a free intake
 
-Starting your intake is free, and you won't be charged anything if you're not prescribed. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.
+Starting your intake is free. No prescription, no charge. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=glp1_mid)
 
@@ -142,7 +142,7 @@ Straight answers for adults comparing cash-pay GLP-1 options online.
 
 ## Ready to see if GLP-1 care is right for you?
 
-Use your code at checkout through January 15. Complete medical intake from home. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.
+Use your code at checkout through January 15. Complete medical intake from home. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=glp1_footer)
 
@@ -177,7 +177,7 @@ Beema Health uses transparent all-inclusive cash-pay pricing with no platform me
 
 ### How does online GLP-1 care work?
 
-You start with a free online medical intake - you won't be charged anything if you're not prescribed. A licensed provider reviews your answers and decides whether treatment may be appropriate. If approved and a compounded medication is prescribed, your plan includes provider care, medication, supplies, and expedited shipping, with follow-up as your care continues. Prescribing is never guaranteed.
+You start with a free online medical intake. No prescription, no charge. A licensed provider reviews your answers and decides whether treatment may be appropriate. If approved and a compounded medication is prescribed, your plan includes provider care, medication, supplies, and expedited shipping, with follow-up as your care continues. Prescribing is never guaranteed.
 
 ### What is the difference between compounded semaglutide and tirzepatide?
 
@@ -185,7 +185,7 @@ Both are compounded options that a licensed provider may consider for medical we
 
 ### How do I get started online?
 
-Select Get Started to open Beema Health’s secure online medical intake. Share your health history, current medications, and goals. A licensed provider reviews your case and decides next steps. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Select Get Started to open Beema Health’s secure online medical intake. Share your health history, current medications, and goals. A licensed provider reviews your case and decides next steps. No prescription, no charge. A prescription is never guaranteed.
 
 Medical care guided by independent medical professionals, USA 503A and licensed pharmacies, with transparent cash pricing, and support designed for success.
 

@@ -6,7 +6,7 @@ Source: https://beemahealth.com/legal/terms/
 
 # Beema Health LLC Terms of Service
 
-Last updated: December 14, 2026
+Last updated: December 28, 2026
 
 Beema Health coordinates access to independent healthcare Providers and other Care Partners. Beema Health does not practice medicine, nursing, or pharmacy. If you are experiencing a medical emergency, call 911 or seek immediate in-person emergency care.
 
@@ -122,7 +122,7 @@ We may correct pricing or description errors before shipment. If an error materi
 
 ## Cancellation and refund policy
 
-**Core refund rule:** You pay at checkout, before a licensed provider reviews your information. If you are not prescribed, you receive a full refund. You can cancel for a full refund any time before your order reaches the pharmacy. Once it has reached the pharmacy, it cannot be refunded, except where required by law. See also our [Refund Policy](https://beemahealth.com/legal/refund/) .
+**Core refund rule:** No prescription, no charge. If a licensed provider does not prescribe treatment, you owe nothing for that order, and any amount already collected for it is refunded in full. You can cancel for a full refund any time before your order reaches the pharmacy. Once it has reached the pharmacy, it cannot be refunded, except where required by law. See also our [Refund Policy](https://beemahealth.com/legal/refund/) .
 
 **12.1 Definitions.** An order reaches the pharmacy when it is sent to the dispensing pharmacy to be filled. "Shipment" occurs when the dispensing pharmacy transfers the medication or product to the shipping carrier.
 
@@ -130,7 +130,7 @@ We may correct pricing or description errors before shipment. If an error materi
 
 **12.3 After your order reaches the pharmacy.** Once your order reaches the pharmacy, it is final and is not refunded, except where required by law. Prescription medications cannot be restocked or resold, even if the package remains unopened.
 
-**12.4 If treatment is not prescribed.** You pay at checkout, before a licensed provider reviews your information. If you are not prescribed, you receive a full refund. This applies whenever a licensed Provider determines that a prescription or requested treatment is not appropriate. The refund covers all amounts collected for that order and is issued to your original payment method.
+**12.4 If treatment is not prescribed.** No prescription, no charge. If a licensed provider does not prescribe treatment, you owe nothing for that order, and any amount already collected for it is refunded in full. This applies whenever a licensed Provider determines that a prescription or requested treatment is not appropriate. Any refund is issued to your original payment method.
 
 **12.5 Multi-month and recurring plans.** A prepaid multi-month plan is a single purchase. Once its first order reaches the pharmacy, the plan amount is not refunded, including for months that have not yet shipped. You may cancel future renewals.
 

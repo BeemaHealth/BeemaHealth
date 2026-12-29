@@ -16,13 +16,13 @@ Semaglutide, 3-month plan
 
 for 3 months with code
 
-~~Regular price $597~~ **$297** for 3 months, charged only if prescribed. Save $300.
+~~Regular price $597~~ **$297** for 3 months. No prescription, no charge. Save $300.
 
 Code BeemaHealth300offSema3M
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-The Holiday code is a one-time code for the 3-month plan, through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate.
+The Holiday code is a one-time code for the 3-month plan, through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -57,7 +57,7 @@ Explore our pricing
 
 $99/mo for 3 months$199/mo
 
-~~Regular price $597~~ **$297** for 3 months, charged only if prescribed.
+~~Regular price $597~~ **$297** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -219,7 +219,7 @@ Curious about the alternative? [See compounded tirzepatide details for Houston](
 
 ## Holiday: $300 off starts with a free intake
 
-Starting your intake is free, and you won't be charged anything if you're not prescribed. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.
+Starting your intake is free. No prescription, no charge. A licensed provider reviews your health history and decides what is right for you. If treatment is appropriate, one monthly price covers your care, medication, supplies, and shipping.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=semaglutide_houston_hero)
 
@@ -239,7 +239,7 @@ Straight answers for Houston adults comparing cash-pay semaglutide care online.
 
 ## Ready to see if GLP-1 care is right for you?
 
-Use code BeemaHealth300offSema3M at checkout for $300 off the 3-month plan through January 15. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.
+Use code BeemaHealth300offSema3M at checkout for $300 off the 3-month plan through January 15. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=semaglutide_houston_footer)
 

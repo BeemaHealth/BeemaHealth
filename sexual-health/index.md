@@ -8,7 +8,7 @@ Source: https://beemahealth.com/sexual-health/
 
 No in-person visit. Ships free in discreet packaging. Prescribed by US-licensed providers.
 
-You won't be charged anything if you're not prescribed. Prescribing is never guaranteed.
+No prescription, no charge. Prescribing is never guaranteed.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -33,7 +33,7 @@ An oral tablet taken as needed or daily. Known for a longer duration of action t
 ~~Regular price $1.66/pill~~ With code from $1.32/pill
 On the 3-month plan, lowest dose. Higher doses and 1-month plans below.
 ~~Regular price $49.67/mo~~ **Now $39.67/mo** for 3 months with code
-~~Regular price $149~~ **$119** for 3 months, charged only if prescribed.
+~~Regular price $149~~ **$119** for 3 months. No prescription, no charge.
 Holiday deal · ends January 15
 BeemaHealth30offTadalafil
 One-time code, enter at checkout.
@@ -44,7 +44,7 @@ An oral tablet taken as needed.
 ~~Regular price $2.69/pill~~ With code from $2.06/pill
 On the 3-month plan. 1-month plan below.
 ~~Regular price $43/mo~~ **Now $33/mo** for 3 months with code
-~~Regular price $129~~ **$99** for 3 months, charged only if prescribed.
+~~Regular price $129~~ **$99** for 3 months. No prescription, no charge.
 Holiday deal · ends January 15
 BeemaHealth30offSildenafil
 One-time code, enter at checkout.
@@ -55,7 +55,7 @@ A combination tablet that dissolves under the tongue. No water needed. Two formu
 ~~Regular price $6.22/tablet~~ With code from $4.66/tablet
 On the 3-month plan, rapid dissolve. Both formulations cost the same.
 ~~Regular price $66.33/mo~~ **Now $49.67/mo** for 3 months with code
-~~Regular price $199~~ **$149** for 3 months, charged only if prescribed.
+~~Regular price $199~~ **$149** for 3 months. No prescription, no charge.
 Holiday deal · ends January 15
 BeemaHealth50offEdMints
 One-time code, enter at checkout.
@@ -125,7 +125,7 @@ Included when prescribed. Prescribing is up to your provider and is never guaran
 
 ## Skip the waiting room. Start from your phone.
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 Prescribing is never guaranteed.
 
@@ -141,11 +141,11 @@ Licensed providers can evaluate adults in all 50 US states through telehealth. E
 
 Straight answers about how online ED care works with Beema Health.
 
-Tadalafil is $149 for a 3-month supply at the lowest dose (5mg) and $249 at the highest (20mg). Sildenafil is $129 for a 3-month supply. One-month plans start at $89. ED Mints are $149 per month or $199 for 3 months, and both formulations are the same price. All pricing is all-inclusive cash-pay with no separate platform membership fee. Holiday price for tadalafil through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo, charged only if prescribed (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 15: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo, charged only if prescribed (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for ED Mints through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo, charged only if prescribed (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Tadalafil is $149 for a 3-month supply at the lowest dose (5mg) and $249 at the highest (20mg). Sildenafil is $129 for a 3-month supply. One-month plans start at $89. ED Mints are $149 per month or $199 for 3 months, and both formulations are the same price. All pricing is all-inclusive cash-pay with no separate platform membership fee. Holiday price for tadalafil through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 15: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for ED Mints through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ## Ready to see if ED treatment is right for you?
 
-Complete intake from home. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Complete intake from home. No prescription, no charge. A prescription is never guaranteed.
 
 Cash-pay only. Prescribing is never guaranteed.
 
@@ -161,7 +161,7 @@ Tadalafil and sildenafil are FDA-approved generics. They work similarly and diff
 
 ### How much does online ED treatment cost?
 
-Tadalafil is $89/month at 5mg, $99/month at 10mg, and $149/month at 20mg. Quarterly plans are $149 for 5mg, $159 for 10mg, and $249 for 20mg, billed every 3 months (the 5mg plan works out to about $49.67/mo, saving $118 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. On the 10mg and 20mg plans, the 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. Sildenafil is $89/month. A quarterly plan is $129 total, billed every 3 months (about $43/mo, saving $138 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. The 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. ED Mints is $149/month. A quarterly plan is $199 total, billed every 3 months (about $66.33/mo, saving $248 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Both ED mints formulations are the same price. Holiday price for tadalafil through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo, charged only if prescribed (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 15: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo, charged only if prescribed (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for ED Mints through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo, charged only if prescribed (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Tadalafil is $89/month at 5mg, $99/month at 10mg, and $149/month at 20mg. Quarterly plans are $149 for 5mg, $159 for 10mg, and $249 for 20mg, billed every 3 months (the 5mg plan works out to about $49.67/mo, saving $118 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. On the 10mg and 20mg plans, the 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. Sildenafil is $89/month. A quarterly plan is $129 total, billed every 3 months (about $43/mo, saving $138 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. The 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. ED Mints is $149/month. A quarterly plan is $199 total, billed every 3 months (about $66.33/mo, saving $248 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Both ED mints formulations are the same price. Holiday price for tadalafil through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 15: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for ED Mints through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### How does online ED care work?
 
@@ -173,7 +173,7 @@ This page is for adult men, 18 and older. Eligibility considers cardiovascular h
 
 ### How do I start ED treatment online?
 
-Choose a formulation to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Choose a formulation to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. No prescription, no charge. A prescription is never guaranteed.
 
 Medical care guided by independent medical professionals, USA 503A and licensed pharmacies, with transparent cash pricing, and support designed for success.
 

@@ -16,13 +16,13 @@ Compounded NAD+
 
 for 3 months with code
 
-~~Regular price $439~~ **$389** for 3 months, charged only if prescribed. Save $50.
+~~Regular price $439~~ **$389** for 3 months. No prescription, no charge. Save $50.
 
 Code BeemaHealth50offNAD
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed.
+Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) .
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -39,13 +39,13 @@ Daniel K., Google review
 
 ## Transparent pricing
 
-A licensed provider reviews your intake first. You won't be charged anything if you're not prescribed.
+A licensed provider reviews your intake first. No prescription, no charge.
 
 Transparent pricing
 
 ~~Regular price $146.33~~ Now $129.67/mo
 
-~~Regular price $439~~ **$389** for 3 months, charged only if prescribed.
+~~Regular price $439~~ **$389** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -147,7 +147,7 @@ Include your full medical history, possible contraindications, side effects, and
 
 ## $50 off starts with a free intake
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/nad?cta_id=nad_hero)
 
@@ -163,7 +163,7 @@ Straight answers about how online NAD+ care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Use code BeemaHealth50offNAD at checkout through January 15. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Use code BeemaHealth50offNAD at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/nad?cta_id=nad_footer)
 
@@ -185,7 +185,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does NAD+ cost through Beema Health?
 
-Compounded NAD+ through Beema Health is $199/month. A quarterly plan is $439 total, billed every 3 months (about $146.33/mo, saving $158 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth50offNAD, the 3-month plan is $389 for 3 months, about $129.67/mo, charged only if prescribed (regularly $439, about $146.33/mo) and the 1-month plan is $149 (regularly $199). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Compounded NAD+ through Beema Health is $199/month. A quarterly plan is $439 total, billed every 3 months (about $146.33/mo, saving $158 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth50offNAD, the 3-month plan is $389 for 3 months, about $129.67/mo (regularly $439, about $146.33/mo) and the 1-month plan is $149 (regularly $199). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

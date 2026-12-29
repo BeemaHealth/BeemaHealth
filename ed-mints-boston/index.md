@@ -14,13 +14,13 @@ ED Mints
 
 for 3 months with code
 
-~~Regular price $199~~ **$149** for 3 months, charged only if prescribed. Save $50.
+~~Regular price $199~~ **$149** for 3 months. No prescription, no charge. Save $50.
 
 Code BeemaHealth50offEdMints
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-Holiday code valid through January 15. Medication eligibility, formulation, and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+Holiday code valid through January 15. Medication eligibility, formulation, and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -37,7 +37,7 @@ Daniel K., Google review
 
 ## Choose your formulation
 
-A licensed provider reviews your intake first and decides which formulation, if any, is right for you. You won't be charged anything if you're not prescribed. Both are $66.33/mo, and each has its own intake.
+A licensed provider reviews your intake first and decides which formulation, if any, is right for you. No prescription, no charge. Both are $66.33/mo, and each has its own intake.
 
 Both formulations
 
@@ -212,7 +212,7 @@ Include your full medical history, possible contraindications, side effects, and
 
 ## Skip the waiting room. Start from your phone.
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 Prescribing is never guaranteed.
 
@@ -228,7 +228,7 @@ Straight answers about how online ED care works with Beema Health.
 
 ## Ready to see if ED treatment is right for you?
 
-Use code BeemaHealth50offEdMints at checkout for $50 off through January 15. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Use code BeemaHealth50offEdMints at checkout for $50 off through January 15. No prescription, no charge. A prescription is never guaranteed.
 
 Cash-pay only. Prescribing is never guaranteed.
 
@@ -257,7 +257,7 @@ No. ED Mints are compounded, not FDA-approved, and are not the same product as a
 
 ### How much do ED Mints cost through Beema Health?
 
-Either ED Mints formulation through Beema Health is $149/month. A quarterly plan is $199 total, billed every 3 months (about $66.33/mo, saving $248 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo, charged only if prescribed (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Both formulations are the same price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Either ED Mints formulation through Beema Health is $149/month. A quarterly plan is $199 total, billed every 3 months (about $66.33/mo, saving $248 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth50offEdMints, the 3-month plan is $149 for 3 months, about $49.67/mo (regularly $199, about $66.33/mo) and the 1-month plan is $99 (regularly $149). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Both formulations are the same price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve Boston and Massachusetts?
 

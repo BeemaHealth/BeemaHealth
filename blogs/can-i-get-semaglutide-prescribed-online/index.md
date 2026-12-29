@@ -205,7 +205,7 @@ You can also visit Beema Health's [safety and eligibility page](https://beemahea
 
 One concern patients may have when applying for prescription medication online is whether they will lose money if their healthcare provider determines that they are not eligible.
 
-At Beema Health, if you are not prescribed treatment, you don't pay anything.
+At Beema Health, the policy is simple. No prescription, no charge.
 
 However, it is important to understand the difference between being declined before treatment and requesting a refund after medication has been dispensed and shipped.
 
@@ -593,7 +593,7 @@ Yes. Some telehealth providers, including Beema Health, offer cash-pay evaluatio
 
 ### Can an Online Provider Decline My Semaglutide Prescription?
 
-Yes. A legitimate healthcare provider must be able to decline a prescription when medication is not medically appropriate or legally available. At Beema Health, patients who are not prescribed treatment are not charged for their medication or provider review.
+Yes. A legitimate healthcare provider must be able to decline a prescription when medication is not medically appropriate or legally available. No prescription, no charge. That covers both the medication and the provider review at Beema Health.
 
 ### Is Compounded Semaglutide FDA-Approved?
 

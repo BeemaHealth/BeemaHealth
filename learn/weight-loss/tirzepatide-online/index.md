@@ -28,7 +28,7 @@ The percentages below come from clinical trials of FDA-approved branded products
 
 ## Steps for a lawful online start
 
-Complete intake with your location (Texas, Houston, or any other state), history, and current medicines. Disclose prior GLP-1 use and doses. A licensed provider reviews. If they prescribe, pharmacy fulfillment and shipping follow. Follow-up handles titration. You won't be charged anything if you're not prescribed. No one can promise approval.
+Complete intake with your location (Texas, Houston, or any other state), history, and current medicines. Disclose prior GLP-1 use and doses. A licensed provider reviews. If they prescribe, pharmacy fulfillment and shipping follow. Follow-up handles titration. No prescription, no charge. No one can promise approval.
 
 If you work heat-heavy jobs in Texas or commute long Houston hours, say so. Delayed gastric emptying plus skipped meals is a common nausea setup. That detail helps the clinician pace titration. It is not a reason to buy an unregulated dual-agonist peptide labeled for research.
 
@@ -98,7 +98,7 @@ Those figures come from trials of FDA-approved tirzepatide products (Zepbound fo
 
 ### What is Beema Health's starter pack?
 
-New patients beginning compounded tirzepatide may be offered a 3-month starter pack at $597 total ($199 per month) covering doses 1 → 2 → 3 (2.5mg → 5mg → 7.5mg). To be presented this starter price, mark that you are new to GLP-1 when asked during intake. The checkout coupon cannot combine with the starter pack. Maintenance plans have separate rates on /tirzepatide. Holiday price for tirzepatide maintenance through January 15: with code BeemaHealth200offTirz3M, the 3-month plan is $591 for 3 months, about $197/mo, charged only if prescribed (regularly $791, about $263.67/mo). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate. Prescribing is never guaranteed.
+New patients beginning compounded tirzepatide may be offered a 3-month starter pack at $597 total ($199 per month) covering doses 1 → 2 → 3 (2.5mg → 5mg → 7.5mg). To be presented this starter price, mark that you are new to GLP-1 when asked during intake. The checkout coupon cannot combine with the starter pack. Maintenance plans have separate rates on /tirzepatide. Holiday price for tirzepatide maintenance through January 15: with code BeemaHealth200offTirz3M, the 3-month plan is $591 for 3 months, about $197/mo (regularly $791, about $263.67/mo). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate. Prescribing is never guaranteed.
 
 ### Is this page Beema Health's tirzepatide money page?
 

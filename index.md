@@ -88,7 +88,7 @@ Explore our pricing
 
 $197/mo for 3 months$263.67/mo
 
-~~Regular price $791~~ **$591** for 3 months, charged only if prescribed.
+~~Regular price $791~~ **$591** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -195,7 +195,7 @@ Our bee represents natural effectiveness, trust, and consistency. Its infinity-s
 
 ## Ready to start?
 
-Start your online visit in about a minute. Save with Holiday: Semaglutide $99/mo, Tirzepatide $197/mo on 3-month plans with codes. You won't be charged anything if you're not prescribed, and no prescription is guaranteed.
+Start your online visit in about a minute. Save with Holiday: Semaglutide $99/mo, Tirzepatide $197/mo on 3-month plans with codes. No prescription, no charge. A prescription is never guaranteed.
 
 Offer: Holiday: Semaglutide $99/mo, Tirzepatide $197/mo on 3-month plans with codes
 

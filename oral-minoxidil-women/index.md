@@ -16,13 +16,13 @@ Oral minoxidil (women)
 
 for 3 months with code
 
-~~Regular price $89~~ **$69** for 3 months, charged only if prescribed. Save $20.
+~~Regular price $89~~ **$69** for 3 months. No prescription, no charge. Save $20.
 
 Code BeemaHealth20offHairPills
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed.
+Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) .
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -39,7 +39,7 @@ Daniel K., Google review
 
 ## Transparent pricing
 
-A licensed provider reviews your intake first. You won't be charged anything if you're not prescribed.
+A licensed provider reviews your intake first. No prescription, no charge.
 
 ### Oral Minoxidil (Women)
 
@@ -49,7 +49,7 @@ Transparent pricing
 
 ~~Regular price $29.67/mo~~ Now $23/mo for 3 months
 
-~~Regular price $89~~ **$69** for 3 months, charged only if prescribed.
+~~Regular price $89~~ **$69** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -151,7 +151,7 @@ Include your full medical history, possible contraindications, side effects, and
 
 ## $20 off starts with a free intake
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/oralminoxidil?cta_id=oral_minoxidil_women_hero)
 
@@ -167,7 +167,7 @@ Straight answers about how online hair loss care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Use code BeemaHealth20offHairPills at checkout through January 15. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Use code BeemaHealth20offHairPills at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/oralminoxidil?cta_id=oral_minoxidil_women_footer)
 
@@ -193,7 +193,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does oral minoxidil cost through Beema Health?
 
-Oral minoxidil through Beema Health is $29.67/month. That's all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth20offHairPills, the 3-month plan is $69 for 3 months, about $23/mo, charged only if prescribed (regularly $89, about $29.67/mo). A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Oral minoxidil through Beema Health is $29.67/month. That's all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth20offHairPills, the 3-month plan is $69 for 3 months, about $23/mo (regularly $89, about $29.67/mo). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

@@ -48,7 +48,7 @@ Compounded semaglutide is not FDA-approved and is considered only when legally a
 
 ## Where to go next on this site
 
-Read GLP-1 diet and exercise pages for medication-era details. Read berberine and ashwagandha pages if those searches brought you here. If you want a provider to review whether a prescription incretin is appropriate, Beema Health offers nationwide telehealth intake. You won't be charged anything if you're not prescribed. A prescription is never guaranteed.
+Read GLP-1 diet and exercise pages for medication-era details. Read berberine and ashwagandha pages if those searches brought you here. If you want a provider to review whether a prescription incretin is appropriate, Beema Health offers nationwide telehealth intake. No prescription, no charge. A prescription is never guaranteed.
 
 ## Sources
 

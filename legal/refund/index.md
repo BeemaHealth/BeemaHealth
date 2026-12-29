@@ -6,13 +6,13 @@ Source: https://beemahealth.com/legal/refund/
 
 # Refund and Cancellation Policy
 
-Last updated: December 14, 2026
+Last updated: December 28, 2026
 
 How Beema Health handles returns and refunds for prescription products.
 
 ## Refund Policy
 
-You pay at checkout, before a licensed provider reviews your information. If you are not prescribed, you receive a full refund.
+No prescription, no charge. If a licensed provider does not prescribe treatment, you owe nothing for that order, and any amount already collected for it is refunded in full.
 
 You can cancel for a full refund any time before your order reaches the pharmacy. Once it has reached the pharmacy, it cannot be refunded, except where required by law.
 

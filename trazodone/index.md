@@ -18,9 +18,9 @@ On a 3-month plan
 
 $99 for 3 months, vs $267 paying monthly
 
-No charge unless prescribed; prescribing is never guaranteed. Use for sleep is off-label. Compounded, not FDA-approved.
+No prescription, no charge. Prescribing is never guaranteed. Use for sleep is off-label. Compounded, not FDA-approved.
 
-Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed. Trazodone is FDA-approved to treat major depressive disorder. It is not FDA-approved as a sleep medication, so prescribing it for sleep is an off-label use.
+Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Trazodone is FDA-approved to treat major depressive disorder. It is not FDA-approved as a sleep medication, so prescribing it for sleep is an off-label use.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -37,13 +37,13 @@ Daniel K., Google review
 
 ## Transparent pricing
 
-A licensed provider reviews your intake first. You won't be charged anything if you're not prescribed.
+A licensed provider reviews your intake first. No prescription, no charge.
 
 Transparent pricing
 
 $33/mo
 
-~~Regular price $267~~ **$99** for 3 months, charged only if prescribed. Save $168 vs. paying monthly
+~~Regular price $267~~ **$99** for 3 months. No prescription, no charge. Save $168 vs. paying monthly
 
 All-inclusive cash-pay pricing for trazodone: provider care, medication, supplies, and shipping are included. No separate platform membership fee. Dose does not change the monthly rate. Treatment availability may vary based on clinical appropriateness, prescription, and pharmacy fulfillment.
 
@@ -122,7 +122,7 @@ Include your full medical and mental health history, and every medication and su
 
 ## Your care starts with a free intake
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/trazodone?cta_id=trazodone_hero)
 
@@ -158,7 +158,7 @@ Straight answers about how online sleep care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Complete intake from home. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Complete intake from home. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/trazodone?cta_id=trazodone_footer)
 

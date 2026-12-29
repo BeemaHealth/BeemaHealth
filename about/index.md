@@ -155,7 +155,7 @@ The Pharmacy Hub is Beema Health's participating pharmacy partner, located at 15
 
 ## Ready to start your journey?
 
-Complete your medical intake online. You won't be charged anything if you're not prescribed, and no prescription is guaranteed.
+Complete your medical intake online. No prescription, no charge. A prescription is never guaranteed.
 
 Medical care guided by independent medical professionals, USA 503A and licensed pharmacies, with transparent cash pricing, and support designed for success.
 

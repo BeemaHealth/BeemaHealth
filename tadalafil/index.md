@@ -16,13 +16,13 @@ Tadalafil
 
 for 3 months with code
 
-~~Regular price $149~~ **$119** for 3 months, charged only if prescribed. Save $30.
+~~Regular price $149~~ **$119** for 3 months. No prescription, no charge. Save $30.
 
 Code BeemaHealth30offTadalafil
 
-Offer ends January 15. No charge unless prescribed; prescribing is never guaranteed.
+Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . You won't be charged anything if you're not prescribed.
+Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) .
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -53,7 +53,7 @@ On the 3-month plan, lowest dose. Higher doses and 1-month plans below.
 
 ~~Regular price $49.67/mo~~ **Now $39.67/mo** for 3 months with code
 
-~~Regular price $149~~ **$119** for 3 months, charged only if prescribed.
+~~Regular price $149~~ **$119** for 3 months. No prescription, no charge.
 
 Holiday deal · ends January 15
 
@@ -153,7 +153,7 @@ Include your full medical history, possible contraindications, side effects, and
 
 ## Holiday: $30 off starts with a free intake
 
-Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you, and you won't be charged anything if you're not prescribed. If you are, one cash-pay price covers your care and medication.
+Starting your intake is free. A licensed provider reviews your health history and decides whether treatment is right for you. No prescription, no charge. If you are prescribed, one cash-pay price covers your care and medication.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/tadalafil?cta_id=tadalafil_hero)
 
@@ -169,7 +169,7 @@ Straight answers about how online ED care works with Beema Health.
 
 ## Ready to see if ED treatment is right for you?
 
-Use code BeemaHealth30offTadalafil at checkout for $30 off through January 15. You won't be charged anything if you're not prescribed, and a prescription is never guaranteed.
+Use code BeemaHealth30offTadalafil at checkout for $30 off through January 15. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/tadalafil?cta_id=tadalafil_footer)
 
@@ -204,7 +204,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does tadalafil cost through Beema Health?
 
-Tadalafil through Beema Health is $89/month at 5mg, $99/month at 10mg, and $149/month at 20mg. Quarterly plans are $149 for 5mg, $159 for 10mg, and $249 for 20mg, billed every 3 months (the 5mg plan works out to about $49.67/mo, saving $118 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. On the 10mg and 20mg plans, the 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. Holiday price through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo, charged only if prescribed (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Tadalafil through Beema Health is $89/month at 5mg, $99/month at 10mg, and $149/month at 20mg. Quarterly plans are $149 for 5mg, $159 for 10mg, and $249 for 20mg, billed every 3 months (the 5mg plan works out to about $49.67/mo, saving $118 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. On the 10mg and 20mg plans, the 1-month plan includes 16 pills and the 3-month plan includes 48. They are not meant to be taken every day. Taken about every other day, or as directed by your provider, each plan lasts its full 1 or 3 months. Holiday price through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 
