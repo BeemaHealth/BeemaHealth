@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogDescription,
@@ -9,10 +7,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { FullScreenMobileDialogContent } from "@/components/site/FullScreenMobileDialog";
-import { EdMintsPickerModal } from "@/components/site/EdMintsPicker";
 import { CTA_IDS, resolveCta } from "@/lib/cta-ids";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PER_PILL_USD,
   ED_TADALAFIL_PER_PILL_USD,
   formatPerPillStartingAt,
@@ -42,7 +39,7 @@ const OPTIONS = {
   },
   edMints: {
     name: "ED Mints",
-    price: formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING),
+    price: formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING),
     photo: edMintsPhoto,
     width: 1024,
     height: 1024,
@@ -78,40 +75,9 @@ function OptionBody({
 }
 
 /**
- * ED Mints formulation picker with every option credited to /sexual-health/.
- * Opened from the product picker below, or directly from a product card.
- */
-export function SexualHealthEdMintsPicker({
-  open,
-  onOpenChange,
-  onBack,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onBack?: () => void;
-}) {
-  return (
-    <>
-      <EdMintsPickerModal
-        open={open}
-        onOpenChange={onOpenChange}
-        initialSelected="odt"
-        onBack={onBack}
-        ctaIds={{
-          rdt: CTA_IDS.sexual_health_ed_mints_rdt,
-          odt: CTA_IDS.sexual_health_ed_mints_odt,
-        }}
-      />
-    </>
-  );
-}
-
-/**
- * Sexual Health "Get Started" product picker (CRO variant). Tadalafil and
- * Sildenafil go straight to their own questionnaires; ED Mints opens the same
- * formulation picker the ED Mints page uses. Every option carries a
- * sexual_health_ CTA id so the handoff, signup and purchase are credited to
- * /sexual-health/, not to the product page.
+ * Sexual Health "Get Started" product picker. Tadalafil, sildenafil, and
+ * ED Mints each go straight to their own questionnaire. Every option carries
+ * a sexual_health_ CTA id so the handoff is credited to /sexual-health/.
  */
 export function SexualHealthStartModal({
   open,
@@ -120,68 +86,55 @@ export function SexualHealthStartModal({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const [edMintsOpen, setEdMintsOpen] = useState(false);
   const tadalafil = resolveCta(CTA_IDS.sexual_health_tadalafil);
   const sildenafil = resolveCta(CTA_IDS.sexual_health_sildenafil);
+  const edMints = resolveCta(CTA_IDS.sexual_health_ed_mints_odt);
 
   return (
-    <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <FullScreenMobileDialogContent>
-          <DialogHeader>
-            <DialogTitle className="text-center text-2xl sm:text-3xl">
-              Choose your treatment
-            </DialogTitle>
-            <DialogDescription className="text-center">
-              Select a treatment to continue to your questionnaire.
-            </DialogDescription>
-          </DialogHeader>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <FullScreenMobileDialogContent>
+        <DialogHeader>
+          <DialogTitle className="text-center text-2xl sm:text-3xl">
+            Choose your treatment
+          </DialogTitle>
+          <DialogDescription className="text-center">
+            Select a treatment to continue to your questionnaire.
+          </DialogDescription>
+        </DialogHeader>
 
-          <div className="grid flex-1 auto-rows-fr gap-3 sm:flex-none sm:grid-cols-3 sm:gap-4">
-            <Link
-              to={tadalafil.to}
-              search={tadalafil.search}
-              onClick={tadalafil.onClick}
-              className={cardClassName}
-            >
-              <OptionBody option={OPTIONS.tadalafil} />
-            </Link>
-            <Link
-              to={sildenafil.to}
-              search={sildenafil.search}
-              onClick={sildenafil.onClick}
-              className={cardClassName}
-            >
-              <OptionBody option={OPTIONS.sildenafil} />
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                onOpenChange(false);
-                setEdMintsOpen(true);
-              }}
-              className={cardClassName}
-            >
-              <OptionBody option={OPTIONS.edMints} />
-            </button>
-          </div>
+        <div className="grid flex-1 auto-rows-fr gap-3 sm:flex-none sm:grid-cols-3 sm:gap-4">
+          <Link
+            to={tadalafil.to}
+            search={tadalafil.search}
+            onClick={tadalafil.onClick}
+            className={cardClassName}
+          >
+            <OptionBody option={OPTIONS.tadalafil} />
+          </Link>
+          <Link
+            to={sildenafil.to}
+            search={sildenafil.search}
+            onClick={sildenafil.onClick}
+            className={cardClassName}
+          >
+            <OptionBody option={OPTIONS.sildenafil} />
+          </Link>
+          <Link
+            to={edMints.to}
+            search={edMints.search}
+            onClick={edMints.onClick}
+            className={cardClassName}
+          >
+            <OptionBody option={OPTIONS.edMints} />
+          </Link>
+        </div>
 
-          <DialogFooter className="sm:justify-center">
-            <p className="text-center text-xs text-muted-foreground">
-              Completing intake does not guarantee a prescription.
-            </p>
-          </DialogFooter>
-        </FullScreenMobileDialogContent>
-      </Dialog>
-
-      <SexualHealthEdMintsPicker
-        open={edMintsOpen}
-        onOpenChange={setEdMintsOpen}
-        onBack={() => {
-          setEdMintsOpen(false);
-          onOpenChange(true);
-        }}
-      />
-    </>
+        <DialogFooter className="sm:justify-center">
+          <p className="text-center text-xs text-muted-foreground">
+            Completing intake does not guarantee a prescription.
+          </p>
+        </DialogFooter>
+      </FullScreenMobileDialogContent>
+    </Dialog>
   );
 }

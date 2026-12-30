@@ -45,7 +45,7 @@ import {
   GENERIC_TADALAFIL_REQUIRED,
 } from "@/lib/compounded-disclosure";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PER_PILL_USD,
   ED_TADALAFIL_PER_PILL_USD,
   formatPerPillStartingAt,
@@ -60,10 +60,7 @@ import { LEARN_FIFTY_STATE_SENTENCE } from "@/lib/learn-trust-copy";
 import tadalafilPhoto from "@/assets/treatments/tadalafil-oral-tablets-bottle.webp";
 import sildenafilPhoto from "@/assets/treatments/sildenafil-oral-tablets-bottle.webp";
 import edMintsPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
-import {
-  SexualHealthEdMintsPicker,
-  SexualHealthStartModal,
-} from "./SexualHealthStartModal";
+import { SexualHealthStartModal } from "./SexualHealthStartModal";
 import { PRODUCT_PRICING, type ProductPricing } from "./pricing";
 import { ProductPlansDialog } from "./ProductPlansDialog";
 import {
@@ -91,7 +88,7 @@ import { useReviewsFirst } from "../template/reviews-first";
  * generic and compounded disclosures verbatim.
  */
 
-const priceAnswer = `Tadalafil is ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[0].usd)} for a 3-month supply at the lowest dose (${PRODUCT_PRICING.tadalafil.quarterly[0].dose}) and ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[2].usd)} at the highest (${PRODUCT_PRICING.tadalafil.quarterly[2].dose}). Sildenafil is ${formatUsd(PRODUCT_PRICING.sildenafil.quarterly[0].usd)} for a 3-month supply. One-month plans start at ${formatUsd(PRODUCT_PRICING.sildenafil.monthly[0].usd)}. ED Mints are ${formatUsd(ED_MINTS_RDT_PRICING.monthlyUsd)} per month or ${formatUsd(ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0)} for 3 months, and both formulations are the same price. All pricing is all-inclusive cash-pay with no separate platform membership fee.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: PRODUCT_PRICING.tadalafil.quarterly[0].dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`;
+const priceAnswer = `Tadalafil is ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[0].usd)} for a 3-month supply at the lowest dose (${PRODUCT_PRICING.tadalafil.quarterly[0].dose}) and ${formatUsd(PRODUCT_PRICING.tadalafil.quarterly[2].usd)} at the highest (${PRODUCT_PRICING.tadalafil.quarterly[2].dose}). Sildenafil is ${formatUsd(PRODUCT_PRICING.sildenafil.quarterly[0].usd)} for a 3-month supply. One-month plans start at ${formatUsd(PRODUCT_PRICING.sildenafil.monthly[0].usd)}. ED Mints are ${formatUsd(ED_MINTS_ODT_PRICING.monthlyUsd)} per month or ${formatUsd(ED_MINTS_ODT_PRICING.quarterly?.totalUsd ?? 0)} for 3 months. All pricing is all-inclusive cash-pay with no separate platform membership fee.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: PRODUCT_PRICING.tadalafil.quarterly[0].dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`;
 
 const FAQ_ITEMS = SEXUAL_HEALTH_FAQ.map((item) =>
   item.q.startsWith("How much does online ED treatment cost")
@@ -175,7 +172,7 @@ const PRODUCTS: readonly Product[] = [
     name: "ED Mints",
     kind: "Compounded dissolving tablet",
     blurb:
-      "A combination tablet that dissolves under the tongue. No water needed. Two formulations, same price.",
+      "A combination tablet that dissolves under the tongue. No water needed.",
     image: {
       src: edMintsPhoto,
       alt: "Beema Health ED Mints - blue four-part scored dissolvable erectile dysfunction tablet",
@@ -184,16 +181,16 @@ const PRODUCTS: readonly Product[] = [
     },
     pricing: PRODUCT_PRICING["ed-mints"],
     headline: {
-      price: formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING),
+      price: formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING),
       unit: "",
       sub: (
         <>
           <ChargedOnlyIfPrescribed
-            totalUsd={ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0}
-            regularUsd={ED_MINTS_RDT_PRICING.monthlyUsd * 3}
+            totalUsd={ED_MINTS_ODT_PRICING.quarterly?.totalUsd ?? 0}
+            regularUsd={ED_MINTS_ODT_PRICING.monthlyUsd * 3}
             months={3}
           />{" "}
-          Or {formatUsd(ED_MINTS_RDT_PRICING.monthlyUsd)} for 1 month.
+          Or {formatUsd(ED_MINTS_ODT_PRICING.monthlyUsd)} for 1 month.
         </>
       ),
     },
@@ -261,12 +258,11 @@ function IncludedCallout({
 }
 
 /**
- * Per-tablet price on the rapid dissolve 3-month plan (the lower of the two
- * formulations), before and after the code, so the ED Mints card reads like the
- * tadalafil and sildenafil cards.
+ * Per-tablet price on the ED Mints 3-month plan, before and after the code,
+ * so the ED Mints card reads like the tadalafil and sildenafil cards.
  */
 function edMintsPerTablet() {
-  const plan = MINT_PLAN_COMPARISONS.find((p) => p.id === "rdt")!.quarterly;
+  const plan = MINT_PLAN_COMPARISONS.find((p) => p.id === "odt")!.quarterly;
   const off = BLACK_FRIDAY_OFFERS.edMints.discountUsd;
   const perTablet = (usd: number) =>
     `${formatUsd(Math.round((usd / plan.tablets) * 100) / 100)}/tablet`;
@@ -279,10 +275,10 @@ function edMintsPerTablet() {
 function SexualHealthGetStartedModal() {
   const reviewsFirst = useReviewsFirst();
   const [startOpen, setStartOpen] = useState(false);
-  const [edMintsOpen, setEdMintsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const tadalafilCta = resolveCta(CTA_IDS.sexual_health_tadalafil, "pricing");
   const sildenafilCta = resolveCta(CTA_IDS.sexual_health_sildenafil, "pricing");
+  const edMintsCta = resolveCta(CTA_IDS.sexual_health_ed_mints_odt, "pricing");
 
   const reveal = {
     initial: reduceMotion ? false : { opacity: 0, y: 24 },
@@ -293,25 +289,18 @@ function SexualHealthGetStartedModal() {
 
   const openStart = () => setStartOpen(true);
 
-  /** Tadalafil and sildenafil go straight to intake; ED Mints opens its picker. */
+  /** Each product goes straight to its own questionnaire. */
   const productAction = (
     product: Product,
     className: string,
     children: ReactNode,
   ) => {
-    if (product.id === "ed-mints") {
-      return (
-        <Button
-          type="button"
-          size="lg"
-          className={className}
-          onClick={() => setEdMintsOpen(true)}
-        >
-          {children}
-        </Button>
-      );
-    }
-    const cta = product.id === "tadalafil" ? tadalafilCta : sildenafilCta;
+    const cta =
+      product.id === "tadalafil"
+        ? tadalafilCta
+        : product.id === "sildenafil"
+          ? sildenafilCta
+          : edMintsCta;
     return (
       <Button asChild size="lg" className={className}>
         <Link to={cta.to} search={cta.search} onClick={cta.onClick}>
@@ -484,7 +473,7 @@ function SexualHealthGetStartedModal() {
                   </p>
                   <p className="mt-1 text-sm leading-snug text-muted-foreground">
                     {reviewsFirst && product.id === "ed-mints"
-                      ? "On the 3-month plan, rapid dissolve. Both formulations cost the same."
+                      ? "On the 3-month plan, orally dissolving tablet."
                       : product.headline.sub}
                   </p>
                 </div>
@@ -500,9 +489,9 @@ function SexualHealthGetStartedModal() {
                     name={product.name}
                     pricing={product.pricing}
                     blackFriday={BF_BY_PRODUCT[product.id]}
-                    onStart={() => setEdMintsOpen(true)}
+                    cta={edMintsCta}
                   />
-                ) : product.id !== "ed-mints" ? (
+                ) : (
                   <ProductPlansDialog
                     name={product.name}
                     pricing={product.pricing}
@@ -511,10 +500,6 @@ function SexualHealthGetStartedModal() {
                       product.id === "tadalafil" ? tadalafilCta : sildenafilCta
                     }
                   />
-                ) : (
-                  <p className="mt-4 flex h-11 items-center rounded-full border border-border px-4 text-sm font-semibold text-foreground">
-                    Same price for both formulations
-                  </p>
                 )}
                 {productAction(
                   product,
@@ -809,10 +794,6 @@ function SexualHealthGetStartedModal() {
       <MoneyPageGuides path="/sexual-health/" />
 
       <SexualHealthStartModal open={startOpen} onOpenChange={setStartOpen} />
-      <SexualHealthEdMintsPicker
-        open={edMintsOpen}
-        onOpenChange={setEdMintsOpen}
-      />
     </MarketingLayout>
   );
 }

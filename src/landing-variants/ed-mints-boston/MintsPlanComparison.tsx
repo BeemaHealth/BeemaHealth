@@ -20,7 +20,7 @@ export function MintsPlanTable({
   blackFriday,
   children,
 }: {
-  id: "rdt" | "odt";
+  id: "odt";
   /** Description and bullets shown at the top of the dropdown. */
   children?: ReactNode;
   /** Opt-in: show each plan crossed out and priced with the coupon applied. */

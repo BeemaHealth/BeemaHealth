@@ -114,6 +114,7 @@ import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as StaffQuestionnairesIndexRouteImport } from './routes/staff.questionnaires.index'
 import { Route as LearnVerticalIndexRouteImport } from './routes/learn/$vertical.index'
 import { Route as StaffQuestionnairesSlugRouteImport } from './routes/staff.questionnaires.$slug'
+import { Route as LearnEdTadalafilSildenafilComboRouteImport } from './routes/learn.ed.tadalafil-sildenafil-combo'
 import { Route as LearnVerticalSlugRouteImport } from './routes/learn/$vertical.$slug'
 import { Route as StaffQuestionnairesSlugIndexRouteImport } from './routes/staff.questionnaires.$slug.index'
 import { Route as StaffQuestionnairesSlugVersionsVersionIdRouteImport } from './routes/staff.questionnaires.$slug.versions.$versionId'
@@ -648,6 +649,12 @@ const StaffQuestionnairesSlugRoute = StaffQuestionnairesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => StaffQuestionnairesRoute,
 } as any)
+const LearnEdTadalafilSildenafilComboRoute =
+  LearnEdTadalafilSildenafilComboRouteImport.update({
+    id: '/ed/tadalafil-sildenafil-combo',
+    path: '/ed/tadalafil-sildenafil-combo',
+    getParentRoute: () => LearnRoute,
+  } as any)
 const LearnVerticalSlugRoute = LearnVerticalSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -770,6 +777,7 @@ export interface FileRoutesByFullPath {
   '/tools/': typeof ToolsIndexRoute
   '/verify-email/': typeof VerifyEmailIndexRoute
   '/learn/$vertical/$slug': typeof LearnVerticalSlugRoute
+  '/learn/ed/tadalafil-sildenafil-combo': typeof LearnEdTadalafilSildenafilComboRoute
   '/staff/questionnaires/$slug': typeof StaffQuestionnairesSlugRouteWithChildren
   '/learn/$vertical/': typeof LearnVerticalIndexRoute
   '/staff/questionnaires/': typeof StaffQuestionnairesIndexRoute
@@ -872,6 +880,7 @@ export interface FileRoutesByTo {
   '/tools': typeof ToolsIndexRoute
   '/verify-email': typeof VerifyEmailIndexRoute
   '/learn/$vertical/$slug': typeof LearnVerticalSlugRoute
+  '/learn/ed/tadalafil-sildenafil-combo': typeof LearnEdTadalafilSildenafilComboRoute
   '/learn/$vertical': typeof LearnVerticalIndexRoute
   '/staff/questionnaires': typeof StaffQuestionnairesIndexRoute
   '/staff/questionnaires/$slug': typeof StaffQuestionnairesSlugIndexRoute
@@ -982,6 +991,7 @@ export interface FileRoutesById {
   '/tools/': typeof ToolsIndexRoute
   '/verify-email/': typeof VerifyEmailIndexRoute
   '/learn/$vertical/$slug': typeof LearnVerticalSlugRoute
+  '/learn/ed/tadalafil-sildenafil-combo': typeof LearnEdTadalafilSildenafilComboRoute
   '/staff/questionnaires/$slug': typeof StaffQuestionnairesSlugRouteWithChildren
   '/learn/$vertical/': typeof LearnVerticalIndexRoute
   '/staff/questionnaires/': typeof StaffQuestionnairesIndexRoute
@@ -1094,6 +1104,7 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/verify-email/'
     | '/learn/$vertical/$slug'
+    | '/learn/ed/tadalafil-sildenafil-combo'
     | '/staff/questionnaires/$slug'
     | '/learn/$vertical/'
     | '/staff/questionnaires/'
@@ -1196,6 +1207,7 @@ export interface FileRouteTypes {
     | '/tools'
     | '/verify-email'
     | '/learn/$vertical/$slug'
+    | '/learn/ed/tadalafil-sildenafil-combo'
     | '/learn/$vertical'
     | '/staff/questionnaires'
     | '/staff/questionnaires/$slug'
@@ -1305,6 +1317,7 @@ export interface FileRouteTypes {
     | '/tools/'
     | '/verify-email/'
     | '/learn/$vertical/$slug'
+    | '/learn/ed/tadalafil-sildenafil-combo'
     | '/staff/questionnaires/$slug'
     | '/learn/$vertical/'
     | '/staff/questionnaires/'
@@ -2126,6 +2139,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffQuestionnairesSlugRouteImport
       parentRoute: typeof StaffQuestionnairesRoute
     }
+    '/learn/ed/tadalafil-sildenafil-combo': {
+      id: '/learn/ed/tadalafil-sildenafil-combo'
+      path: '/ed/tadalafil-sildenafil-combo'
+      fullPath: '/learn/ed/tadalafil-sildenafil-combo'
+      preLoaderRoute: typeof LearnEdTadalafilSildenafilComboRouteImport
+      parentRoute: typeof LearnRoute
+    }
     '/learn/$vertical/$slug': {
       id: '/learn/$vertical/$slug'
       path: '/$slug'
@@ -2205,6 +2225,7 @@ interface LearnRouteChildren {
   LearnRestIntervalsRoute: typeof LearnRestIntervalsRoute
   LearnSemaglutideVsTirzepatideRoute: typeof LearnSemaglutideVsTirzepatideRoute
   LearnIndexRoute: typeof LearnIndexRoute
+  LearnEdTadalafilSildenafilComboRoute: typeof LearnEdTadalafilSildenafilComboRoute
 }
 
 const LearnRouteChildren: LearnRouteChildren = {
@@ -2214,6 +2235,7 @@ const LearnRouteChildren: LearnRouteChildren = {
   LearnRestIntervalsRoute: LearnRestIntervalsRoute,
   LearnSemaglutideVsTirzepatideRoute: LearnSemaglutideVsTirzepatideRoute,
   LearnIndexRoute: LearnIndexRoute,
+  LearnEdTadalafilSildenafilComboRoute: LearnEdTadalafilSildenafilComboRoute,
 }
 
 const LearnRouteWithChildren = LearnRoute._addFileChildren(LearnRouteChildren)
@@ -2381,13 +2403,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

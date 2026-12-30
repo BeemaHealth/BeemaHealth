@@ -22,11 +22,7 @@ export const article: LearnArticle = {
     "sildenafil timing",
   ],
   cluster: "dosing",
-  relatedSlugs: [
-    "tadalafil-dosing",
-    "tadalafil-sildenafil-combo",
-    "sildenafil-tadalafil-oxytocin",
-  ],
+  relatedSlugs: ["tadalafil-dosing", "sildenafil-tadalafil-oxytocin"],
   moneyPageHrefs: ["/sildenafil/", "/ed-mints/"],
   datePublished: DATE,
   dateModified: DATE,

@@ -116,8 +116,9 @@ describe("sildenafil vs tadalafil article", () => {
     expect(text).toContain("cash-pay only");
   });
 
-  it("describes both ED Mints formulations without claiming what oxytocin does", () => {
-    expect(text).toContain("12mg/60mg");
+  it("describes the ED Mints ODT without claiming what oxytocin does", () => {
+    expect(text).not.toContain("12mg/60mg");
+    expect(text).not.toMatch(/\bRDT\b/);
     expect(text).toContain("50mg/20mg/125 IU");
     expect(text).toContain("oxytocin");
     expect(text).toContain(

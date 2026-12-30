@@ -15,7 +15,6 @@ function EdMintsBostonNewLayout() {
       faqItems={FAQ_ITEMS}
       heroTileHref="#formulations"
       formulationCtaIds={{
-        rdt: CTA_IDS.ed_mints_boston_rdt_picker,
         odt: CTA_IDS.ed_mints_boston_odt_picker,
       }}
     />

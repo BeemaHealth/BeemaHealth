@@ -1,5 +1,5 @@
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_DOSE_PLANS,
   ED_TADALAFIL_DOSE_PLANS,
   edEveryOtherDayNote,
@@ -53,14 +53,12 @@ export const SILDENAFIL_PRICING = fromDosePlans(ED_SILDENAFIL_DOSE_PLANS);
 export const ED_MINTS_PRICING: ProductPricing = {
   quarterly: [
     {
-      dose: "Either formulation",
-      usd: ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0,
+      dose: "ODT",
+      usd: ED_MINTS_ODT_PRICING.quarterly?.totalUsd ?? 0,
     },
   ],
-  monthly: [
-    { dose: "Either formulation", usd: ED_MINTS_RDT_PRICING.monthlyUsd },
-  ],
-  quarterlyPerMonthUsd: ED_MINTS_RDT_PRICING.quarterly?.monthlyEquivalentUsd,
+  monthly: [{ dose: "ODT", usd: ED_MINTS_ODT_PRICING.monthlyUsd }],
+  quarterlyPerMonthUsd: ED_MINTS_ODT_PRICING.quarterly?.monthlyEquivalentUsd,
 };
 
 export const PRODUCT_PRICING = {

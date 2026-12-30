@@ -7,7 +7,6 @@ describe("sexual health product picker CTA ids", () => {
   it.each([
     ["sexual_health_tadalafil", "tadalafil"],
     ["sexual_health_sildenafil", "sildenafil"],
-    ["sexual_health_ed_mints_rdt", "edmint1"],
     ["sexual_health_ed_mints_odt", "edmint2"],
   ] as const)(
     "%s goes to its own questionnaire and keeps its id",

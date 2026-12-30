@@ -33,7 +33,7 @@ import {
 } from "./BlackFriday";
 import { GOOGLE_RATING_VALUE } from "@/lib/google-business";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PER_PILL_USD,
   ED_TADALAFIL_PER_PILL_USD,
   formatPerPillStartingAt,
@@ -62,7 +62,7 @@ import {
 } from "./blocks";
 import { NO_MEMBERSHIP_FEE_STAT } from "./proof";
 
-export type MintCtaIds = Record<"rdt" | "odt", CtaId>;
+export type MintCtaIds = { odt: CtaId };
 
 type EdProduct = "sildenafil" | "tadalafil" | "ed-mints";
 
@@ -509,20 +509,11 @@ export function GenericEdBostonPage({
 }
 
 // ---------------------------------------------------------------------------
-// ED Mints (compounded, formulation picker)
+// ED Mints (compounded ODT only)
 // ---------------------------------------------------------------------------
 
-function scrollToFormulations() {
-  document
-    .getElementById("formulations")
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 /**
- * Both ED Mints formulations inline (same options, photos and copy as the
- * "Choose your formulation" popup). Each card links straight to its own
- * questionnaire with the ed_mints_* CTA id, so attribution matches the
- * popup it replaces.
+ * The live ED Mints product is the ODT only. One card, one questionnaire.
  */
 function FormulationChooser({
   ctaIds,
@@ -530,28 +521,32 @@ function FormulationChooser({
 }: {
   /** Opt-in: crossed-out regular rate and the rate with the coupon applied. */
   blackFriday?: BlackFridayOffer;
-  /** Opt-in: own cta ids for these cards. Defaults to MINT_OPTIONS ids. */
+  /** Opt-in: own cta id for the ODT card. Defaults to the ODT option id. */
   ctaIds?: MintCtaIds;
 }) {
   const bfQuarter = blackFriday?.plans?.find((p) => p.label === "3-month plan");
+  const opt = MINT_OPTIONS[0]!;
+  const cta = ctaIds
+    ? resolveCta(ctaIds.odt, "formulation_picker")
+    : resolveCta(opt.ctaId, "pricing");
   return (
     <div className="space-y-6">
       <div className="mx-auto max-w-md rounded-2xl border border-primary/40 bg-primary-soft/60 px-4 py-3 text-center shadow-soft">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">
-          Both formulations
+          ED Mints
         </p>
         <p className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {bfQuarter ? (
             <>
               <s className="mr-2 text-lg font-medium text-muted-foreground sm:text-xl">
                 <span className="sr-only">Regular rate </span>
-                {formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}
+                {formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING)}
               </s>
               <span className="sr-only">With code </span>
               from {formatUsd(bfQuarter.dealUsd / 3)}/mo
             </>
           ) : (
-            <>from {formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}</>
+            <>from {formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING)}</>
           )}
         </p>
         {bfQuarter && blackFriday ? (
@@ -561,67 +556,57 @@ function FormulationChooser({
           </p>
         ) : null}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        {MINT_OPTIONS.map((opt) => {
-          const cta = ctaIds
-            ? resolveCta(ctaIds[opt.id], "formulation_picker")
-            : resolveCta(opt.ctaId, "pricing");
-          return (
-            <article
-              key={opt.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {opt.name}
-                  </h3>
-                  <p className="text-xs text-muted-foreground">{opt.dose}</p>
-                </div>
-                <img
-                  src={opt.photo}
-                  alt={opt.photoAlt}
-                  width={1024}
-                  height={1024}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-20 shrink-0 sm:w-24"
-                />
-              </div>
-              <MintsPlanTable id={opt.id} blackFriday={blackFriday}>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {opt.description}
-                </p>
-                <ul className="space-y-1.5">
-                  {opt.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-start gap-2 text-sm text-foreground"
-                    >
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </MintsPlanTable>
-              <Link
-                to={cta.to}
-                search={cta.search}
-                onClick={cta.onClick}
-                className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-base font-semibold text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                Continue <ArrowRight className="size-4" />
-              </Link>
-            </article>
-          );
-        })}
+      <div className="mx-auto grid max-w-xl gap-4">
+        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-semibold text-foreground">
+                {opt.name}
+              </h3>
+              <p className="text-xs text-muted-foreground">{opt.dose}</p>
+            </div>
+            <img
+              src={opt.photo}
+              alt={opt.photoAlt}
+              width={1024}
+              height={1024}
+              loading="lazy"
+              decoding="async"
+              className="w-20 shrink-0 sm:w-24"
+            />
+          </div>
+          <MintsPlanTable id="odt" blackFriday={blackFriday}>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {opt.description}
+            </p>
+            <ul className="space-y-1.5">
+              {opt.bullets.map((b) => (
+                <li
+                  key={b}
+                  className="flex items-start gap-2 text-sm text-foreground"
+                >
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </MintsPlanTable>
+          <Link
+            to={cta.to}
+            search={cta.search}
+            onClick={cta.onClick}
+            className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-base font-semibold text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            Continue <ArrowRight className="size-4" />
+          </Link>
+        </article>
       </div>
       <EligibilityCard
         intro={ELIGIBILITY_INTRO}
         points={[
           "Adult men, 18 and older",
           "Eligibility considers cardiovascular history and current medications",
-          "Final approval and formulation selection rests with a licensed provider",
+          "Final approval rests with a licensed provider",
         ]}
       />
     </div>
@@ -634,13 +619,13 @@ export type EdMintsBostonPageProps = {
   market?: EdMarket;
   /** Opt-in: where the hero price tile links. Defaults to "#pricing". */
   heroTileHref?: string;
-  /** Opt-in: own cta ids for the formulation picker cards. */
+  /** Opt-in: own cta id for the ODT card. */
   formulationCtaIds?: MintCtaIds;
   /** Opt-in Black Friday treatment. Omit for the standard page. */
   blackFriday?: BlackFridayOffer;
 } & Pick<LandingTemplateProps, "overrides" | "insertAfter">;
 
-/** New-layout Boston ED Mints page. Every Get Started opens the picker. */
+/** New-layout Boston ED Mints page. Every Get Started opens the ODT intake. */
 export function EdMintsBostonNewPage({
   faqItems,
   market = "boston",
@@ -653,9 +638,12 @@ export function EdMintsBostonNewPage({
   const ev = usePromoEvent();
   const bf = blackFriday;
   const nationwide = market === "nationwide";
-  // Every Get Started jumps to the formulation cards on this page; each card
-  // links straight to its own questionnaire (ed_mints_*_hero CTA ids).
-  const startCta = { label: "Get Started", onClick: scrollToFormulations };
+  const startCta = resolveCta(
+    nationwide ? CTA_IDS.ed_mints_odt_hero : CTA_IDS.ed_mints_boston_hero,
+  );
+  const footerCta = resolveCta(
+    nationwide ? CTA_IDS.ed_mints_odt_footer : CTA_IDS.ed_mints_boston_footer,
+  );
   const image: HeroImage = {
     src: edMintsPhoto,
     alt: nationwide
@@ -664,7 +652,7 @@ export function EdMintsBostonNewPage({
     width: 1024,
     height: 1024,
   };
-  const price = formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING);
+  const price = formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING);
 
   const heroProps = {
     h1: bf ? (
@@ -693,15 +681,15 @@ export function EdMintsBostonNewPage({
           {
             name: "ED Mints",
             price,
-            unit: "Same price for either formulation",
+            unit: "3-month plan",
             detail: (
               <>
                 <ChargedOnlyIfPrescribed
-                  totalUsd={ED_MINTS_RDT_PRICING.quarterly?.totalUsd ?? 0}
-                  regularUsd={ED_MINTS_RDT_PRICING.monthlyUsd * 3}
+                  totalUsd={ED_MINTS_ODT_PRICING.quarterly?.totalUsd ?? 0}
+                  regularUsd={ED_MINTS_ODT_PRICING.monthlyUsd * 3}
                   months={3}
                 />{" "}
-                Or {formatUsd(ED_MINTS_RDT_PRICING.monthlyUsd)} for 1 month.
+                Or {formatUsd(ED_MINTS_ODT_PRICING.monthlyUsd)} for 1 month.
               </>
             ),
             href: heroTileHref,
@@ -710,9 +698,9 @@ export function EdMintsBostonNewPage({
     priceNote: (
       <>
         {bf ? `${ev.name} code valid through ${ev.endsLabel}. ` : null}
-        Medication eligibility, formulation, and availability are determined by
-        a licensed provider and applicable law. Cash-pay when prescribed.
-        Product images are illustrative. See our <CancellationLink />.
+        Medication eligibility and availability are determined by a licensed
+        provider and applicable law. Cash-pay when prescribed. Product images
+        are illustrative. See our <CancellationLink />.
       </>
     ),
   };
@@ -728,9 +716,9 @@ export function EdMintsBostonNewPage({
       })}
       howItWorksTitle="How Beema Health's ED Mints care works"
       pricing={{
-        id: "formulations",
-        title: "Choose your formulation",
-        description: `A licensed provider reviews your intake first and decides which formulation, if any, is right for you. ${NO_CHARGE_SENTENCE} Both are ${price}, and each has its own intake.`,
+        id: "pricing",
+        title: "ED Mints pricing",
+        description: `A licensed provider reviews your intake first and decides whether ED Mints, if any, are right for you. ${NO_CHARGE_SENTENCE} The plan is ${price}.`,
         children: (
           <>
             {bf ? <BlackFridayDealCard offer={bf} /> : null}
@@ -741,8 +729,9 @@ export function EdMintsBostonNewPage({
           <>
             <p>
               All prices are cash-pay when prescribed, with no membership fee
-              and no insurance billed. Your provider decides the formulation;
-              prescribing is never guaranteed. See our <CancellationLink />.
+              and no insurance billed. Your provider decides whether treatment
+              is appropriate; prescribing is never guaranteed. See our{" "}
+              <CancellationLink />.
             </p>
             <p>{COMPOUNDED_ED_MINTS_REQUIRED}</p>
           </>
@@ -781,7 +770,7 @@ export function EdMintsBostonNewPage({
           : nationwide
             ? NATIONWIDE_FINAL_BODY
             : BOSTON_FINAL_BODY,
-        cta: startCta,
+        cta: footerCta,
       }}
       overrides={bf ? { team: null, ...overrides } : overrides}
       insertAfter={{
@@ -790,36 +779,22 @@ export function EdMintsBostonNewPage({
             {bf ? <MedicalTeamSection className={LAZY_SECTION} /> : null}
             <ProseSection title="What are ED Mints?">
               <p>
-                ED Mints are compounded combination formulations that dissolve
-                under the tongue instead of being swallowed with water. Most
-                patients take one about 30 minutes before sexual activity, and
-                no more than one dose in a 24-hour period. They don&apos;t cause
-                arousal by themselves - you still need to be sexually stimulated
-                for them to work.
+                ED Mints are a compounded combination that dissolves under the
+                tongue instead of being swallowed with water. Most patients take
+                one about 30 minutes before sexual activity, and no more than
+                one dose in a 24-hour period. They don&apos;t cause arousal by
+                themselves - you still need to be sexually stimulated for them
+                to work.
               </p>
               <p>
-                Beema Health offers two ED Mints formulations, each a
-                combination not sold as a single commercial product and prepared
-                at a licensed 503A compounding pharmacy. These formulations are
-                not FDA-approved and are considered only when legally available
-                and clinically appropriate. Which option, if any, may be
-                appropriate for you is a decision your licensed provider makes
-                individually.
+                Beema Health offers one ED Mints formulation: sildenafil 50mg,
+                tadalafil 20mg, and oxytocin 125 IU as an orally dissolving
+                tablet. It is not sold as a single commercial product and is
+                prepared at a licensed 503A compounding pharmacy. It is not
+                FDA-approved and is considered only when legally available and
+                clinically appropriate. Whether it may be appropriate for you is
+                a decision your licensed provider makes individually.
               </p>
-              <ul className="space-y-2 text-sm text-foreground">
-                <li>
-                  <strong>Tadalafil + Sildenafil 12mg/60mg RDT:</strong> a
-                  rapidly dissolving tablet combining tadalafil and sildenafil
-                  into one dose.
-                </li>
-                <li>
-                  <strong>
-                    Sildenafil 50mg/Tadalafil 20mg/Oxytocin 125 IU ODT:
-                  </strong>{" "}
-                  an orally dissolving tablet combining sildenafil, tadalafil,
-                  and oxytocin into one dose.
-                </li>
-              </ul>
             </ProseSection>
           </>
         ),
@@ -829,7 +804,7 @@ export function EdMintsBostonNewPage({
               {
                 icon: HeartPulse,
                 title: "Prescription medical care",
-                body: "These formulations are prescription products and aren't appropriate for everyone, including people on certain nitrate medications or with certain cardiovascular conditions. They are compounded at a licensed 503A compounding pharmacy, not FDA-approved, and considered only when legally available and clinically appropriate.",
+                body: "ED Mints are a prescription product and aren't appropriate for everyone, including people on certain nitrate medications or with certain cardiovascular conditions. They are compounded at a licensed 503A compounding pharmacy, not FDA-approved, and considered only when legally available and clinically appropriate.",
               },
               {
                 icon: HeartPulse,

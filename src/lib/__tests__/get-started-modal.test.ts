@@ -3,7 +3,6 @@ import {
   GET_STARTED_CATEGORIES,
   autoAdvanceCtaId,
 } from "@/components/site/GetStartedModal";
-import { MINT_OPTIONS } from "@/components/site/EdMintsPicker";
 import { CTA_IDS, resolveCta } from "@/lib/cta-ids";
 import { clearPendingUtms, storePendingUtms } from "@/lib/utm";
 
@@ -105,19 +104,17 @@ describe("GetStartedModal category/product config", () => {
     expect(autoAdvanceCtaId(sexualHealth)).toBeNull();
   });
 
-  it("routes Sexual Health's ED Mints entry through the shared picker, not a direct CtaId", () => {
+  it("routes Sexual Health's ED Mints entry straight to the ODT questionnaire", () => {
     const sexualHealth = GET_STARTED_CATEGORIES.find(
       (c) => c.id === "sexual-health",
     )!;
-    const edMints = sexualHealth.products.find((p) => p.kind === "ed-mints");
-    expect(edMints).toBeDefined();
-    // Both MINT_OPTIONS entries (rdt/odt) resolve to their own real Bask URL -
-    // guards that the reused EdMintsPickerModal still has somewhere to send
-    // this branch once selected.
-    for (const option of MINT_OPTIONS) {
-      const cta = resolveCta(option.ctaId);
-      expect(cta.to).toMatch(/^https:\/\/q\.beemahealth\.com\//);
-    }
+    const edMints = sexualHealth.products.find((p) => p.label === "ED Mints");
+    expect(edMints?.kind).toBe("cta");
+    expect(edMints?.kind === "cta" && edMints.ctaId).toBe(
+      CTA_IDS.ed_mints_odt_hero,
+    );
+    const cta = resolveCta(CTA_IDS.ed_mints_odt_hero);
+    expect(cta.to).toContain("/start-online-visit/edmint2");
   });
 
   it("shows step 2 for Wellness now that NAD+ and Sermorelin are both live (2026-09-17)", () => {

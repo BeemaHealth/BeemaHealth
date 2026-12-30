@@ -1,7 +1,7 @@
 import { BLACK_FRIDAY_OFFERS, faqPromoSentence } from "@/lib/promo-offers";
 import { type TreatmentFaqItem } from "@/components/site/TreatmentPageBlocks";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   formatSimpleQuarterlyStartingAt,
   simplePricingSentence,
 } from "@/lib/simple-treatment-pricing";
@@ -11,14 +11,14 @@ import { patientQuestionsGuidance } from "@/lib/marketing-copy";
 // JSON-LD, and ad-policy-reviewed copy do not change when the page body is swapped.
 export const TITLE =
   "ED Mints - Compounded Dissolving ED Treatment | Beema Health";
-export const DESCRIPTION = `Compounded ED formulations that dissolve under the tongue, reviewed by licensed providers. Nationwide telehealth care from ${formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}. Prescribing is never guaranteed.`;
+export const DESCRIPTION = `A compounded ED tablet that dissolves under the tongue, reviewed by licensed providers. Nationwide telehealth care from ${formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING)}. Prescribing is never guaranteed.`;
 export const SERVICE_DESCRIPTION =
   "Nationwide telehealth service connecting eligible adult men with independent licensed providers for compounded, dissolve-under-the-tongue ED formulation evaluation and ongoing care. Completing intake does not guarantee a prescription.";
 
 export const FAQ_ITEMS: TreatmentFaqItem[] = [
   {
-    q: "What's the difference between the two ED Mints formulations?",
-    a: "Both are compounded combination formulations that dissolve under the tongue rather than being swallowed. One combines tadalafil and sildenafil at 12mg/60mg as a rapidly dissolving tablet (RDT); the other combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). Both are prepared at a licensed 503A compounding pharmacy and are not sold as single commercial products. Your licensed provider reviews your intake and recommends which option, if any, may be appropriate for your case; prescribing either is never guaranteed.",
+    q: "What is the ED Mints formulation?",
+    a: "ED Mints are a compounded combination that dissolves under the tongue rather than being swallowed. The tablet combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). It is prepared at a licensed 503A compounding pharmacy and is not sold as a single commercial product. Your licensed provider reviews your intake and decides whether this option, if any, may be appropriate for your case; prescribing is never guaranteed.",
   },
   {
     q: "How do ED Mints work, and when should I take one?",
@@ -30,7 +30,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "How much do ED Mints cost through Beema Health?",
-    a: `${simplePricingSentence("Either ED Mints formulation through Beema Health", ED_MINTS_RDT_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints)} Both formulations are the same price. Questions about your plan? ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("ED Mints through Beema Health", ED_MINTS_ODT_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints)} Questions about your plan? ${patientQuestionsGuidance()}`,
   },
   {
     q: "Does Beema Health serve patients nationwide?",
@@ -50,5 +50,5 @@ export const WHATS_INCLUDED = [
 export const ELIGIBILITY_POINTS = [
   "Adult men, 18 and older",
   "Eligibility considers cardiovascular history and current medications",
-  "Final approval and formulation selection rests with a licensed provider",
+  "Final approval rests with a licensed provider",
 ];

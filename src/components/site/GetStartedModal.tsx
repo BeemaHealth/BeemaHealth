@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -17,7 +17,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { FullScreenMobileDialogContent } from "@/components/site/FullScreenMobileDialog";
-import { EdMintsPickerModal } from "@/components/site/EdMintsPicker";
 import {
   CTA_IDS,
   resolveCta,
@@ -56,20 +55,11 @@ import { cn } from "@/lib/utils";
  * separate landing pages) rather than one untagged entry shown to both, so
  * this list never implies one sex's product to the other (Matt, 2026-09-09).
  *
- * Sexual Health's "ED Mints" entry isn't a single Bask URL - it's 2
- * formulations picked on /ed-mints today via `EdMintsPickerModal`. Rather
- * than re-implement that choice, selecting "ED Mints" here closes this
- * modal's step-2 view and opens the exact same `EdMintsPickerModal`
- * component (imported from EdMintsPicker.tsx, not duplicated), with its own
- * "Back" wired to return here to Sexual Health's product step rather than
- * just closing (see `EdMintsPickerModal`'s `onBack` prop and
- * `backFromEdMints` below).
+ * Sexual Health's "ED Mints" entry goes straight to the ODT questionnaire.
+ * The old formulation picker is retired with the RDT.
  */
 
-export type GetStartedProduct = (
-  | { kind: "cta"; label: string; ctaId: CtaId }
-  | { kind: "ed-mints"; label: string }
-) & {
+export type GetStartedProduct = { kind: "cta"; label: string; ctaId: CtaId } & {
   /**
    * Only meaningful on a `sexGate` category - filters which products show
    * after Male/Female is selected. Omit only for a product genuinely
@@ -143,7 +133,7 @@ export const GET_STARTED_CATEGORIES: GetStartedCategory[] = [
     products: [
       { kind: "cta", label: "Tadalafil", ctaId: CTA_IDS.tadalafil_hero },
       { kind: "cta", label: "Sildenafil", ctaId: CTA_IDS.sildenafil_hero },
-      { kind: "ed-mints", label: "ED Mints" },
+      { kind: "cta", label: "ED Mints", ctaId: CTA_IDS.ed_mints_odt_hero },
     ],
   },
   {
@@ -254,18 +244,8 @@ export function GetStartedModal({
   const [step, setStep] = useState<Step>("category");
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [sex, setSex] = useState<Sex | null>(null);
-  const [edMintsOpen, setEdMintsOpen] = useState(false);
-  // Set right before re-opening this modal from EdMintsPickerModal's Back
-  // button, so the reset-on-open effect below leaves step/categoryId alone
-  // instead of snapping back to step 1 - see backFromEdMints.
-  const skipResetOnOpenRef = useRef(false);
-
   useEffect(() => {
     if (!open) return;
-    if (skipResetOnOpenRef.current) {
-      skipResetOnOpenRef.current = false;
-      return;
-    }
     setStep("category");
     setCategoryId(null);
     setSex(null);
@@ -307,17 +287,6 @@ export function GetStartedModal({
       return;
     }
     backToCategory();
-  }
-
-  function selectEdMints() {
-    onOpenChange(false);
-    setEdMintsOpen(true);
-  }
-
-  function backFromEdMints() {
-    setEdMintsOpen(false);
-    skipResetOnOpenRef.current = true;
-    onOpenChange(true); // step/categoryId are still "product"/"sexual-health"
   }
 
   return (
@@ -427,19 +396,6 @@ export function GetStartedModal({
                 )}
               >
                 {visibleProducts.map((product) => {
-                  if (product.kind === "ed-mints") {
-                    return (
-                      <button
-                        key="ed-mints"
-                        type="button"
-                        onClick={selectEdMints}
-                        className={cardClassName}
-                      >
-                        {product.label}
-                      </button>
-                    );
-                  }
-
                   const cta = resolveCta(product.ctaId, position);
                   return (
                     <Link
@@ -468,14 +424,6 @@ export function GetStartedModal({
           </p>
         </FullScreenMobileDialogContent>
       </Dialog>
-
-      <EdMintsPickerModal
-        open={edMintsOpen}
-        onOpenChange={setEdMintsOpen}
-        initialSelected="odt"
-        onBack={backFromEdMints}
-        position={position}
-      />
     </>
   );
 }

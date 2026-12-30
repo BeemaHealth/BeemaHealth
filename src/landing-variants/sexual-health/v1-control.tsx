@@ -38,7 +38,7 @@ import {
 } from "@/lib/compounded-disclosure";
 import { MoneyPageGuides } from "@/components/learn/MoneyPageGuides";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_PRICING,
 } from "@/lib/simple-treatment-pricing";
@@ -55,15 +55,15 @@ import edMintsHeroPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.we
 
 /**
  * TRT is paused. This hub is ED-only until it returns. ED Mints links to
- * /ed-mints (both formulations, same price), so ED_MINTS_RDT_PRICING is the
- * card price. Photos match each money page.
+ * /ed-mints, so ED_MINTS_ODT_PRICING is the card price. Photos match each
+ * money page.
  */
 const LINEUP: CategoryLineupItem[] = [
   {
     id: "ed-mints",
     name: "ED Mints",
     form: "Dissolves under the tongue, no water needed",
-    pricing: ED_MINTS_RDT_PRICING,
+    pricing: ED_MINTS_ODT_PRICING,
     icon: Pill,
     image: {
       src: edMintsHeroPhoto,

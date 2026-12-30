@@ -16,7 +16,6 @@ function NewLayout() {
       faqItems={FAQ_ITEMS}
       heroTileHref="#formulations"
       formulationCtaIds={{
-        rdt: CTA_IDS.ed_mints_rdt_picker,
         odt: CTA_IDS.ed_mints_odt_picker,
       }}
     />

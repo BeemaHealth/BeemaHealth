@@ -18,11 +18,7 @@ export const article: LearnArticle = {
     "orally dissolving ed tablet",
   ],
   cluster: "combinations",
-  relatedSlugs: [
-    "tadalafil-sildenafil-combo",
-    "tadalafil-dosing",
-    "sildenafil-dosing",
-  ],
+  relatedSlugs: ["tadalafil-dosing", "sildenafil-dosing"],
   moneyPageHrefs: ["/ed-mints/", "/tadalafil/", "/sildenafil/"],
   datePublished: DATE,
   dateModified: DATE,
@@ -60,10 +56,9 @@ export const article: LearnArticle = {
         "ODT stands for orally dissolving tablet - a tablet designed to dissolve in the mouth rather than being swallowed with water. Beema Health's sildenafil 50 mg/tadalafil 20 mg/oxytocin 125 IU formulation is prepared as an ODT.",
     },
     {
-      question:
-        "Why does this formulation use a higher tadalafil dose than the other ED Mints option?",
+      question: "What tadalafil dose does this formulation use?",
       answer:
-        "Beema Health's two ED Mints formulations use different tadalafil amounts by design: the tadalafil + sildenafil RDT uses 12 mg, while this ODT uses 20 mg, which is within the FDA-labeled as-needed range for single-ingredient tadalafil (5-20 mg). A higher milligram count is not automatically a better outcome for a given person - a licensed provider decides which formulation and dose, if any, may be appropriate based on an individual's health history.",
+        "This ODT uses 20 mg of tadalafil, which is within the FDA-labeled as-needed range for single-ingredient tadalafil (5-20 mg). A milligram count is not automatically a better outcome for a given person - a licensed provider decides which formulation and dose, if any, may be appropriate based on an individual's health history.",
     },
     {
       question:
@@ -77,7 +72,7 @@ export const article: LearnArticle = {
       heading: "What this combination formulation is",
       body: [
         "This is a compounded formulation combining sildenafil, tadalafil, and oxytocin, prepared at a licensed 503A compounding pharmacy, as an orally dissolving tablet (ODT) that dissolves in the mouth rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.",
-        "Beema Health markets this specific formulation, sildenafil 50 mg combined with tadalafil 20 mg and oxytocin 125 IU, as one of its two ED Mints options - the other being a lower-dose tadalafil + sildenafil RDT without oxytocin.",
+        "Beema Health markets this specific formulation, sildenafil 50 mg combined with tadalafil 20 mg and oxytocin 125 IU, as its ED Mints option.",
       ],
     },
     {
@@ -107,7 +102,7 @@ export const article: LearnArticle = {
       id: "what-beema-offers",
       heading: "What Beema Health actually offers",
       body: [
-        `Beema Health's live ED Mints line has two formulations: this sildenafil + tadalafil + oxytocin 50 mg/20 mg/125 IU ODT, and a separate tadalafil + sildenafil 12 mg/60 mg RDT without oxytocin - see that formulation's own article. ${COMPOUNDED_ED_MINTS_REQUIRED} A licensed provider reviews each patient's intake and independently decides which formulation, if any, may be appropriate; completing intake does not guarantee a prescription. See the ED Mints page for eligibility and to start an intake.`,
+        `Beema Health's live ED Mints product is this sildenafil + tadalafil + oxytocin 50 mg/20 mg/125 IU ODT. ${COMPOUNDED_ED_MINTS_REQUIRED} A licensed provider reviews each patient's intake and independently decides whether this formulation, if any, may be appropriate; completing intake does not guarantee a prescription. See the ED Mints page for eligibility and to start an intake.`,
       ],
     },
     {
