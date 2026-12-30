@@ -27,7 +27,8 @@ copied into the cloud job.
 - `STAGING_DEPLOY_KEY` is an Actions **environment secret** on the source repo's
   `staging` environment. Its public key is a **write-enabled deploy key only on
   `BeemaHealth/beemahealth-staging`**. The private key is unavailable to PR
-  jobs and cannot write to the source repository.
+  jobs and cannot write to the source repository. The environment's deployment
+  branch policy allows only `main`, which is the trusted ref for this workflow.
 - One workflow concurrency group serializes all staging deployments. Before
   publishing, the job confirms the PR is still open at the exact tested SHA.
   The staging repository receives a normal fast-forward push, so a concurrent
