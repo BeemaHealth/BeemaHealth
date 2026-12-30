@@ -15,6 +15,8 @@ alwaysApply: true
 
 **After code changes:** run `npm test` (frontend Vitest). Fix failures; explain them in chat. Add tests when behavior is new or uncovered.
 
+**PR and staging gate:** For requested code changes, work on a focused branch or isolated worktree, preserve unrelated work, commit and push scoped changes, and create a PR against `main`. Wait for the `PR staging` GitHub Action to build, test, deploy, and verify the source SHA at `https://staging.beemahealth.com/staging-deployment.json`. Visually inspect the changed staging pages. Do not merge or deploy to production automatically. Never report completion merely because a PR exists; provide the PR link, staging link, test results, and outstanding issues. See `docs/features/pr-staging-deployment.md`.
+
 **Lint:** ESLint on **changed** `.ts`/`.tsx` files only (`npx eslint <paths>` or git-diff pipe). Do **not** run `npm run lint` on the whole repo.
 
 **TypeScript:** run `npx tsc --noEmit` whenever you change TS/TSX - **required**, not optional. ESLint does not catch missing imports in route files; Vitest does not typecheck `src/routes/`.

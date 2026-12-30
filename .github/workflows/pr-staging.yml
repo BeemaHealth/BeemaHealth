@@ -1,0 +1,202 @@
+name: PR staging
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Existing PR number to build and deploy
+        required: true
+        type: number
+
+# One staging site has one current revision. New runs queue; the publisher also
+# checks the PR head immediately before pushing and uses a fast-forward push.
+concurrency:
+  group: beema-frontend-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Only branches in this repository may publish to the shared staging site.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      pr_number: ${{ steps.pr.outputs.number }}
+      sha: ${{ steps.pr.outputs.sha }}
+      test_result: ${{ steps.tests.outcome }}
+      test_summary: ${{ steps.summary.outputs.line }}
+    steps:
+      - name: Resolve current PR head
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          pr="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER")"
+          jq -e --arg repo "$REPOSITORY" \
+            '.state == "open" and .base.ref == "main" and .head.repo.full_name == $repo' \
+            <<<"$pr" >/dev/null
+          sha="$(jq -er '.head.sha | select(test("^[0-9a-f]{40}$"))' <<<"$pr")"
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      # No staging key, write token, environment, or cache exists in this job.
+      # The checkout may run arbitrary PR build scripts, so credentials are not
+      # persisted by checkout and the token is only read-scoped.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Reject committed environment files
+        run: |
+          if find . -maxdepth 1 -name '.env*' -print -quit | grep -q .; then
+            echo 'PR contains an environment file; refusing staging build' >&2
+            exit 1
+          fi
+      - name: Install dependencies
+        run: npm ci
+      - name: Frontend tests
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          # This existing IndexNow test reads deploy-frontend-prod.sh, which is
+          # intentionally gitignored and absent in every clean checkout.
+          npm test -- --testNamePattern='^(?!.*deploy script key matches a key file in public/)' \
+            | tee "$RUNNER_TEMP/staging-tests.log"
+      - name: Record test summary
+        id: summary
+        if: always()
+        run: |
+          line="$(grep -E '^[[:space:]]*Tests[[:space:]]' "$RUNNER_TEMP/staging-tests.log" 2>/dev/null | tail -1 | sed -E 's/^[[:space:]]+//')"
+          echo "line=${line:-not run}" >> "$GITHUB_OUTPUT"
+      - name: Build staging frontend
+        if: steps.tests.outcome == 'success'
+        env:
+          VITE_META_PIXEL_ID: ''
+          VITE_GTM_CONTAINER_ID: ''
+          VITE_GOOGLE_ADS_ID: ''
+          VITE_GOOGLE_ADS_CONVERSION_LABEL: ''
+          VITE_GA_MEASUREMENT_ID: ''
+        run: npm run build:staging
+      - name: Upload static build
+        if: steps.tests.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-site
+          path: dist/client/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+      - name: Enforce test gate
+        if: steps.tests.outcome != 'success'
+        run: exit 1
+
+  publish:
+    needs: build
+    if: always() && needs.build.outputs.pr_number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download successful build
+        if: needs.build.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: staging-site
+          path: ${{ runner.temp }}/staging-site
+      - name: Publish to staging repository
+        id: deploy
+        if: needs.build.result == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+          STAGING_PR_NUMBER: ${{ needs.build.outputs.pr_number }}
+          STAGING_SOURCE_SHA: ${{ needs.build.outputs.sha }}
+          REPOSITORY: ${{ github.repository }}
+          ARTIFACT: ${{ runner.temp }}/staging-site
+        run: |
+          set -euo pipefail
+          [[ -n "$STAGING_DEPLOY_KEY" ]] || { echo 'Missing STAGING_DEPLOY_KEY' >&2; exit 1; }
+          current="$(gh api "repos/$REPOSITORY/pulls/$STAGING_PR_NUMBER")"
+          jq -e --arg sha "$STAGING_SOURCE_SHA" \
+            '.state == "open" and .head.sha == $sha' <<<"$current" >/dev/null
+          python3 scripts/prepare-staging-artifact.py "$ARTIFACT" \
+            --pr "$STAGING_PR_NUMBER" --sha "$STAGING_SOURCE_SHA" --run-id "$GITHUB_RUN_ID"
+          mkdir -p "$RUNNER_TEMP/staging-ssh"
+          printf '%s\n' "$STAGING_DEPLOY_KEY" > "$RUNNER_TEMP/staging-ssh/key"
+          chmod 600 "$RUNNER_TEMP/staging-ssh/key"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' \
+            > "$RUNNER_TEMP/staging-ssh/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/staging-ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/staging-ssh/known_hosts"
+          export STAGING_REPO_URL='git@github.com:BeemaHealth/beemahealth-staging.git'
+          bash scripts/publish-staging-artifact.sh "$ARTIFACT"
+      - name: Verify published commit on staging website
+        id: verify
+        if: steps.deploy.outcome == 'success'
+        continue-on-error: true
+        env:
+          STAGING_PR_NUMBER: ${{ needs.build.outputs.pr_number }}
+          STAGING_SOURCE_SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..36}; do
+            marker="$(curl -fsS --max-time 15 \
+              "https://staging.beemahealth.com/staging-deployment.json?run=$GITHUB_RUN_ID" || true)"
+            if jq -e --argjson pr "$STAGING_PR_NUMBER" --arg sha "$STAGING_SOURCE_SHA" \
+              --arg run "$GITHUB_RUN_ID" \
+              '.pr_number == $pr and .source_sha == $sha and .workflow_run_id == $run' \
+              <<<"$marker" >/dev/null 2>&1; then
+              echo "Staging serves PR #$STAGING_PR_NUMBER at $STAGING_SOURCE_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Staging did not serve the expected commit within six minutes' >&2
+          exit 1
+      - name: Report on PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.build.outputs.pr_number }}
+          SHA: ${{ needs.build.outputs.sha }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          TEST_RESULT: ${{ needs.build.outputs.test_result }}
+          TEST_SUMMARY: ${{ needs.build.outputs.test_summary }}
+          DEPLOY_RESULT: ${{ steps.deploy.outcome }}
+          VERIFY_RESULT: ${{ steps.verify.outcome }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$BUILD_RESULT" == success && "$DEPLOY_RESULT" == success && "$VERIFY_RESULT" == success ]]; then
+            status='Deployed and verified'
+          elif [[ "$BUILD_RESULT" != success ]]; then
+            status='Build or tests failed; staging unchanged'
+          else
+            status='Deployment or site verification failed'
+          fi
+          body="$(printf '### Staging deployment\n\n- Status: **%s**\n- Staging: https://staging.beemahealth.com/\n- PR: #%s\n- Source commit: `%s`\n- Frontend tests: **%s** (%s)\n- Test exclusion: one pre-existing IndexNow check requires the gitignored production deploy script.\n- Build and deployment log: https://github.com/%s/actions/runs/%s\n\nProduction was not deployed. Review staging before approving production.\n' \
+            "$status" "$PR_NUMBER" "$SHA" "$TEST_RESULT" "$TEST_SUMMARY" "$REPOSITORY" "$GITHUB_RUN_ID")"
+          gh api "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -f body="$body" >/dev/null
+      - name: Fail unsuccessful deployment
+        if: needs.build.result != 'success' || steps.deploy.outcome != 'success' || steps.verify.outcome != 'success'
+        run: exit 1

@@ -42,11 +42,9 @@ Read `AGENTS.md` first - it is the authoritative engineering guide. This file co
 
 ## New feature requests
 
-**NEVER stage code (`git add`, `git stage`, `git commit -a`, or any equivalent) unless the user explicitly tells you to in that message.** Leave changes unstaged in the working tree for the user to review and stage themselves. This applies to every task, even when a pasted prompt or an earlier instruction in the session seems to imply staging.
+For requested code changes, use a focused branch or isolated worktree, test, commit and push your scoped work, then create a PR against `main`. Preserve existing uncommitted work; ask before stashing or discarding it. Never merge the PR or deploy to production automatically. `/discover-feature` remains available for nontrivial discovery.
 
-**Do not stash, check out, create, or switch git branches unless the user explicitly asks.** Stay on the current branch by default.
-
-For non-trivial work, offer `/discover-feature` (blindspot pass → prototype → interview → plan). Offer `/start-feature` (branch setup) only if the user wants a clean feature branch - **ask and wait for approval before any stash/checkout**. Full instructions live in `.claude/commands/`. Never push - the user pushes when ready.
+Wait for the `PR staging` Action to pass and verify the changed pages at [staging](https://staging.beemahealth.com/) and the PR SHA in `/staging-deployment.json`. The site is shared, so another PR can replace it. A PR alone is not completion. Report the PR link, staging link, test results, and outstanding issues. See `docs/features/pr-staging-deployment.md`.
 
 ---
 
@@ -139,7 +137,7 @@ Usage: **`src/lib/design-tokens.ts`** - import from here, never hardcode ad hoc 
 - **DRY / single source of truth (non-negotiable):** Any value used in more than one place (URLs, social profiles, prices, phone/email, legal names, IDs, route paths, copy strings, test expectations) is defined once in a named constant in `src/lib/` and imported everywhere, including JSON-LD, tests, and docs examples. Never paste the same literal into a second file. Before changing such a value, grep the whole repo for it (not just `src/`) and, if it is duplicated, consolidate into one constant as part of the change. Existing examples: `src/lib/social-profiles.ts`, `contact-info.ts`, `google-business.ts`, `legitscript.ts`, `SITE_URL` in `seo.ts`. Tests import the constant rather than re-typing the literal.
 - **No em dashes:** Never use the Unicode em dash (U+2014) in source, comments, UI copy, meta, JSON-LD, or tests. Use a spaced hyphen ` - `, a plain `-`, or rephrase. See `.cursor/rules/no-em-dashes.mdc` and `AGENTS.md`.
 - Frontend routes: file-based in `src/routes/` - see `src/routes/README.md`. Do not create `src/pages/`.
-- Commits: only when the user asks. No `--no-verify`, no force-push to main.
+- Commits: commit scoped requested code changes on a PR branch. No `--no-verify`, no force-push to main.
 - Dev server: user-owned - never start, stop, restart, or kill it.
 - Scope: smallest correct diff. No drive-by refactors.
 - **Launched + Bask intake + LegitScript certified.** CTAs: `resolveCta(CTA_IDS.x)` → Bask **intake**. Seal: `src/lib/legitscript.ts`. See `docs/features/legitscript.md` and `docs/features/treatment-pages.md`.

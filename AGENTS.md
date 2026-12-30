@@ -57,14 +57,13 @@ This is a **live marketing/SEO site**. CTAs link to Bask’s hosted **intake** +
 
 ## New feature requests
 
-**NEVER stage code (`git add`, `git stage`, `git commit -a`, or any equivalent) unless the user explicitly tells you to in that message.** Leave changes unstaged in the working tree for the user to review and stage themselves. This applies to every task, even when a pasted prompt or an earlier instruction in the session seems to imply staging.
+For requested code changes, work on a focused branch or isolated worktree, run the required checks, commit and push only your scoped changes, and create a PR against `main`. Preserve existing uncommitted work; never stash or discard it without permission. Do not merge the PR or deploy to production automatically.
 
-**Do not stash, check out, create, or switch git branches unless the user explicitly asks you to.** Stay on the current branch and work in place by default.
+The `PR staging` GitHub Action builds and tests each same-repository PR, publishes a passing frontend to [staging](https://staging.beemahealth.com/), verifies the source SHA via `staging-deployment.json`, and comments on the PR. It reruns on new commits. For an existing PR, use Actions → PR staging → Run workflow with its PR number. The shared staging site shows one PR at a time, so check the deployment marker before reviewing. See `docs/features/pr-staging-deployment.md`.
 
-Optional workflows (only after the user opts in):
+**A PR is not completion.** Wait for its staging workflow to pass, inspect the changed pages on the staging website, and confirm the marker names your PR and head SHA. In your completion message include the PR link, staging link, test results, and any outstanding issues. If checks or staging fail, keep working or report the concrete blocker; never claim success solely because a PR exists.
 
-1. **`/start-feature`** (`.claude/commands/start-feature.md`) - branch setup from local `main`. **Ask first**; never run stash/checkout without approval.
-2. **`/discover-feature`** (`.claude/commands/discover-feature.md`) - blindspot pass, prototypes, interview, and plan in `.claude/plans/` before production code (skip for trivial fixes).
+Optional workflow: **`/discover-feature`** (`.claude/commands/discover-feature.md`) for nontrivial discovery before production code (skip for trivial fixes).
 
 Full instructions are in those command files - do not duplicate them here.
 
@@ -262,7 +261,7 @@ Defined in `styles.css`, referenced as Tailwind tokens: `primary`, `primary-soft
 - **CTAs:** always `resolveCta(CTA_IDS.x)` - default destination is Bask **intake**. Never hardcode waitlist/qualify paths for new CTAs.
 - **Terminology:** Bask’s questionnaire = **intake** (singular). Do not invent a separate “eligibility” product step for Beema.
 - **Patient portal login:** `HIVE_LOGIN_URL` in `src/lib/cta-ids.ts` (Hive) - not an in-repo `/dashboard`.
-- **Commits:** only when the user asks. No `--no-verify`, no force-push to main.
+- **Commits:** commit scoped requested code changes on a PR branch. No `--no-verify`, no force-push to main.
 - **Dev server:** user-owned - never start, stop, restart, or kill it (see Common commands).
 - **Scope:** smallest correct diff. No drive-by refactors.
 - **Colors:** `src/lib/design-tokens.ts` - see **Design system & color scheme** above.
