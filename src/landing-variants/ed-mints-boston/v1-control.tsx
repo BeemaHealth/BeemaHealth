@@ -192,11 +192,12 @@ function EdMintsBostonControl() {
         />
         <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
-            ED Mints are compounded combination formulations that dissolve under
-            the tongue instead of being swallowed with water. Most patients take
-            one about 30 minutes before sexual activity, and no more than one
-            dose in a 24-hour period. They don't cause arousal by themselves -
-            you still need to be sexually stimulated for them to work.
+            ED Mints are a compounded combination formulation that dissolves
+            under the tongue instead of being swallowed with water. Most
+            patients take one about 30 minutes before sexual activity, and no
+            more than one dose in a 24-hour period. They don't cause arousal by
+            themselves - you still need to be sexually stimulated for them to
+            work.
           </p>
           <p>
             Beema Health offers one ED Mints formulation: sildenafil, tadalafil,
@@ -322,10 +323,10 @@ function EdMintsBostonControl() {
                   Prescription medical care
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  These formulations are prescription products and aren't
+                  This formulation is a prescription product and isn't
                   appropriate for everyone, including people on certain nitrate
-                  medications or with certain cardiovascular conditions. They
-                  are compounded at a licensed 503A compounding pharmacy, not
+                  medications or with certain cardiovascular conditions. It is
+                  compounded at a licensed 503A compounding pharmacy, not
                   FDA-approved, and considered only when legally available and
                   clinically appropriate.
                 </p>

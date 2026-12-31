@@ -499,7 +499,7 @@ export const ED_HUB_SECTIONS = [
     id: "what-beema-offers",
     heading: "What Beema Health actually offers",
     body: [
-      `Beema Health's live ED formulations are tadalafil (generic Cialis), sildenafil (generic Viagra), and ED Mints (two dissolve-under-the-tongue combination formulations). ${GENERIC_TADALAFIL_REQUIRED} ${GENERIC_SILDENAFIL_REQUIRED} ${COMPOUNDED_ED_MINTS_REQUIRED} A licensed provider reviews each patient's intake and independently decides which formulation and dose, if any, may be appropriate; completing intake does not guarantee a prescription.`,
+      `Beema Health's live ED formulations are tadalafil (generic Cialis), sildenafil (generic Viagra), and ED Mints (a dissolve-under-the-tongue combination formulation). ${GENERIC_TADALAFIL_REQUIRED} ${GENERIC_SILDENAFIL_REQUIRED} ${COMPOUNDED_ED_MINTS_REQUIRED} A licensed provider reviews each patient's intake and independently decides which formulation and dose, if any, may be appropriate; completing intake does not guarantee a prescription.`,
     ],
   },
 ] as const;

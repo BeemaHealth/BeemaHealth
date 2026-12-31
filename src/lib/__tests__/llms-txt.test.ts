@@ -58,7 +58,9 @@ describe("llms.txt", () => {
     for (const offer of offers) {
       expect(llms, `llms.txt omits ${offer.code}`).toContain(offer.code);
     }
+    expect(PROMO_EVENTS.holiday.endsLabel).toBe("January 31");
     expect(llms).toContain(PROMO_EVENTS.holiday.endsLabel);
+    expect(llms).not.toContain("January 15");
   });
 
   it("carries no price the pricing module does not know about", () => {

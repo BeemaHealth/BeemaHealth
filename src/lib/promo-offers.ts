@@ -84,7 +84,7 @@ export const PROMO_EVENTS: Record<PromoEventId, PromoEvent> = {
   holiday: {
     id: "holiday",
     name: "Holiday",
-    endsLabel: "January 15",
+    endsLabel: "January 31",
     gradient: BF_GOLD_GRADIENT,
   },
 };

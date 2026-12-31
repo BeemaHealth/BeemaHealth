@@ -39,7 +39,7 @@ export const FAQ_ITEMS: TreatmentFaqItem[] = [
   },
   {
     q: "Are ED Mints the same as generic Viagra or Cialis?",
-    a: "No. ED Mints are compounded, not FDA-approved, and are not the same product as any FDA-approved branded or generic medication, even when they share active ingredients. They're prepared at a licensed 503A compounding pharmacy as combination formulations not available as a single commercial product, and are considered only when legally available and clinically appropriate.",
+    a: "No. ED Mints are compounded, not FDA-approved, and are not the same product as any FDA-approved branded or generic medication, even when they share active ingredients. They're prepared at a licensed 503A compounding pharmacy as a combination formulation not available as a single commercial product, and are considered only when legally available and clinically appropriate.",
   },
   {
     q: "How much do ED Mints cost through Beema Health?",

@@ -20,7 +20,7 @@ export const COMPOUNDED_DISCLOSURE = `${COMPOUNDED_SEMA_REQUIRED} ${COMPOUNDED_T
  * is licensed.
  */
 export const COMPOUNDED_ED_MINTS_REQUIRED =
-  "Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.";
+  "Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.";
 
 /**
  * Beema Health's tadalafil and sildenafil are the FDA-approved generic versions of

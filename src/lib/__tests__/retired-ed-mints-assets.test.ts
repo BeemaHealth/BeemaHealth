@@ -68,13 +68,26 @@ describe("retired ED Mints assets stay off the marketing site", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("keeps user-facing marketing TSX free of the retired RDT product", () => {
+  it("keeps user-facing marketing copy free of the retired RDT product", () => {
     const offenders: string[] = [];
-    for (const file of walk(resolve(ROOT, "src"))) {
-      if (!file.endsWith(".tsx")) continue;
-      const text = readFileSync(file, "utf8");
-      if (/\bRDT\b/.test(text)) {
-        offenders.push(file.replace(`${ROOT}/`, ""));
+    const roots = [resolve(ROOT, "src"), resolve(ROOT, "public")];
+    for (const directory of roots) {
+      for (const file of walk(directory)) {
+        if (file.includes("/__tests__/")) continue;
+        if (
+          file.endsWith("/src/lib/simple-treatment-pricing.ts") ||
+          file.endsWith("/src/lib/cta-ids.ts")
+        ) {
+          continue;
+        }
+        if (!/\.(ts|tsx|txt|xml|html|json)$/.test(file)) continue;
+        const text = readFileSync(file, "utf8");
+        if (
+          /\bRDT\b/.test(text) ||
+          /two dissolve-under-the-tongue/i.test(text)
+        ) {
+          offenders.push(file.replace(`${ROOT}/`, ""));
+        }
       }
     }
     expect(offenders).toEqual([]);

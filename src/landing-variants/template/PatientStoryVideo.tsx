@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { PATIENT_STORY_POSTER } from "./story";
 
@@ -7,21 +7,22 @@ type FrameSize = { width: number; height: number };
 function readFrameSize(frame: HTMLDivElement | null): FrameSize {
   if (!frame) return { width: 0, height: 0 };
   const rect = frame.getBoundingClientRect();
-  return {
-    width: Math.max(0, Math.round(rect.width)),
-    height: Math.max(0, Math.round(rect.height)),
-  };
+  const width = Math.max(0, Math.round(frame.clientWidth || rect.width));
+  const measuredHeight = Math.round(frame.clientHeight || rect.height);
+  const height =
+    measuredHeight > 0 ? measuredHeight : Math.round((width * 9) / 16);
+  return { width, height: Math.max(0, height) };
 }
 
 /**
  * Click-to-load YouTube embed: no YouTube JS or cookies load until the
  * visitor taps play, which keeps the page fast on mobile.
  *
- * iOS Safari can initialize the YouTube player at the default 300x150 box
- * when the iframe only has percentage sizes. Measure the rounded frame and
- * give the iframe matching pixel width and height so the picture fills it.
- * Keep this player out of transformed or content-visibility ancestors for
- * the same reason.
+ * iOS Safari initializes the YouTube player at the default 300x150 box when
+ * the iframe only has percentage sizes. Keep a 16:9 spacer in the frame,
+ * measure that box, and give the iframe matching pixel width and height so
+ * the picture fills the rounded frame. Keep this player out of transformed
+ * or content-visibility ancestors for the same reason.
  */
 export function PatientStoryVideo({
   videoId,
@@ -37,47 +38,62 @@ export function PatientStoryVideo({
     height: 0,
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
 
-    const updateSize = () => setFrameSize(readFrameSize(frame));
+    const updateSize = () => {
+      const next = readFrameSize(frame);
+      if (next.width > 0 && next.height > 0) setFrameSize(next);
+    };
     updateSize();
 
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(updateSize);
-    observer.observe(frame);
-    return () => observer.disconnect();
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(updateSize);
+    observer?.observe(frame);
+    window.addEventListener("resize", updateSize);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateSize);
+    };
   }, []);
 
-  const iframeWidth = frameSize.width > 0 ? String(frameSize.width) : "100%";
-  const iframeHeight = frameSize.height > 0 ? String(frameSize.height) : "100%";
+  const ready = frameSize.width > 0 && frameSize.height > 0;
+  const showPlayer = playing && ready;
 
   return (
     <div
       ref={frameRef}
-      className="relative aspect-video w-full overflow-hidden rounded-3xl bg-foreground shadow-lift ring-1 ring-border/60"
+      className="relative w-full overflow-hidden rounded-3xl bg-foreground shadow-lift ring-1 ring-border/60"
     >
-      {playing ? (
+      <div aria-hidden className="w-full" style={{ paddingBottom: "56.25%" }} />
+      {showPlayer ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`}
           title="Beema Health patient and founder story"
-          width={iframeWidth}
-          height={iframeHeight}
+          width={frameSize.width}
+          height={frameSize.height}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 h-full w-full border-0"
+          className="absolute left-0 top-0 border-0"
           style={{
-            width: iframeWidth === "100%" ? "100%" : `${iframeWidth}px`,
-            height: iframeHeight === "100%" ? "100%" : `${iframeHeight}px`,
+            width: frameSize.width,
+            height: frameSize.height,
+          }}
+          onLoad={() => {
+            const next = readFrameSize(frameRef.current);
+            if (next.width > 0 && next.height > 0) setFrameSize(next);
           }}
         />
       ) : (
         <button
           type="button"
           onClick={() => {
-            setFrameSize(readFrameSize(frameRef.current));
+            const next = readFrameSize(frameRef.current);
+            if (next.width > 0 && next.height > 0) setFrameSize(next);
             setPlaying(true);
           }}
           aria-label="Play the Beema Health patient and founder story"
