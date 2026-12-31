@@ -57,14 +57,13 @@ This is a **live marketing/SEO site**. CTAs link to Bask’s hosted **intake** +
 
 ## New feature requests
 
-**NEVER stage code (`git add`, `git stage`, `git commit -a`, or any equivalent) unless the user explicitly tells you to in that message.** Leave changes unstaged in the working tree for the user to review and stage themselves. This applies to every task, even when a pasted prompt or an earlier instruction in the session seems to imply staging.
+For requested code changes, work on a focused branch or isolated worktree, run the required checks, commit and push only your scoped changes, and create a PR against `main`. Preserve existing uncommitted work; never stash or discard it without permission. Do not merge the PR or deploy to production automatically.
 
-**Do not stash, check out, create, or switch git branches unless the user explicitly asks you to.** Stay on the current branch and work in place by default.
+The `PR staging` GitHub Action builds and tests each same-repository PR, publishes a passing frontend to [staging](https://staging.beemahealth.com/), verifies the source SHA via `staging-deployment.json`, and comments on the PR. It reruns on new commits. For an existing PR, use Actions → PR staging → Run workflow with its PR number. The shared staging site shows one PR at a time, so check the deployment marker before reviewing. See `docs/features/pr-staging-deployment.md`.
 
-Optional workflows (only after the user opts in):
+**A PR is not completion.** Wait for its staging workflow to pass, inspect the changed pages on the staging website, and confirm the marker names your PR and head SHA. In your completion message include the PR link, staging link, test results, and any outstanding issues. If checks or staging fail, keep working or report the concrete blocker; never claim success solely because a PR exists.
 
-1. **`/start-feature`** (`.claude/commands/start-feature.md`) - branch setup from local `main`. **Ask first**; never run stash/checkout without approval.
-2. **`/discover-feature`** (`.claude/commands/discover-feature.md`) - blindspot pass, prototypes, interview, and plan in `.claude/plans/` before production code (skip for trivial fixes).
+Optional workflow: **`/discover-feature`** (`.claude/commands/discover-feature.md`) for nontrivial discovery before production code (skip for trivial fixes).
 
 Full instructions are in those command files - do not duplicate them here.
 
@@ -262,7 +261,7 @@ Defined in `styles.css`, referenced as Tailwind tokens: `primary`, `primary-soft
 - **CTAs:** always `resolveCta(CTA_IDS.x)` - default destination is Bask **intake**. Never hardcode waitlist/qualify paths for new CTAs.
 - **Terminology:** Bask’s questionnaire = **intake** (singular). Do not invent a separate “eligibility” product step for Beema.
 - **Patient portal login:** `HIVE_LOGIN_URL` in `src/lib/cta-ids.ts` (Hive) - not an in-repo `/dashboard`.
-- **Commits:** only when the user asks. No `--no-verify`, no force-push to main.
+- **Commits:** commit scoped requested code changes on a PR branch. No `--no-verify`, no force-push to main.
 - **Dev server:** user-owned - never start, stop, restart, or kill it (see Common commands).
 - **Scope:** smallest correct diff. No drive-by refactors.
 - **Colors:** `src/lib/design-tokens.ts` - see **Design system & color scheme** above.
@@ -325,3 +324,12 @@ Rules are **summaries**. This file, `docs/features/legitscript.md`, and `docs/IN
 - [src/styles.css](src/styles.css) - raw brand oklch palette
 
 **Legacy only (not live product - [docs/BACKEND-DEFERRED.md](docs/BACKEND-DEFERRED.md)):** old Django API docs, in-house funnel feature docs, `backend/` tree.
+
+## Shared staging integration (required)
+- Production source of truth: main. Before starting, fetch main and inspect existing open PRs/registered staging inputs for overlap. Implement each change on its independent source branch.
+- Never build and push directly to BeemaHealth/beemahealth-staging. The trusted Combined staging workflow is the only supported artifact publisher. It integrates current same-repository non-draft PRs targeting main and staging-input/blog/* or staging-input/manual/* refs, runs tests and publishes a manifest of exact included commits and HTML hashes.
+- Grok/Cursor/Claude: open or update a normal non-draft PR targeting main; do not call the local manual snapshot script from a PR checkout. Review the current combined staging site, approve only the intended PR revision, synchronize/retest before merging only that PR. Never merge staging-input refs or the combined integration commit into main.
+- Local development: run ./deploy-frontend-staging.sh to explicitly register the current working tree without modifying its real index or committing to main. Run ./deploy-frontend-staging.sh --clear to withdraw the manual input after merging/rejecting it. Only run it on the intended working tree; ignored files are not included. Do not put credentials, patient records, or unrelated personal work in the repository.
+- Blog automation: register its allowlisted tested source snapshot and verify the combined staging manifest and actual blog page. Approval is bound to the rendered page and source revision. Retire the exact blog input after verified production release.
+- If branches conflict, the combined build stops without modifying the live staging artifact. Inspect the workflow log, resolve the conflict in the appropriate independent source branch, rerun tests, and reconcile. No silent overwrite or force-push to main.
+- One combined preview may contain pending changes that are not approved; never treat approval of a staging page as approval for unrelated PRs. Production deployment must contain only individually approved changes.
