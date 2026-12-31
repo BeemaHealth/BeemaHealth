@@ -40,11 +40,15 @@ Read `AGENTS.md` first - it is the authoritative engineering guide. This file co
 
 ---
 
-## New feature requests
+## Local sessions vs remote work
 
-For requested code changes, use a focused branch or isolated worktree, test, commit and push your scoped work, then create a PR against `main`. Preserve existing uncommitted work; ask before stashing or discarding it. Never merge the PR or deploy to production automatically. `/discover-feature` remains available for nontrivial discovery.
+Matt reviews local work on his computer. Staging is for work he cannot inspect locally.
 
-Wait for the `PR staging` Action to pass and verify the changed pages at [staging](https://staging.beemahealth.com/) and the PR SHA in `/staging-deployment.json`. The site is shared, so another PR can replace it. A PR alone is not completion. Report the PR link, staging link, test results, and outstanding issues. See `docs/features/pr-staging-deployment.md`.
+**Local sessions (default):** Cursor, Claude Code, Grok, and other agents on Matt's computer stay local. Make the change, run tests, and leave it uncommitted unless he asks to commit. Do not push, open a PR, dispatch Combined staging, or run `./deploy-frontend-staging.sh` unless he explicitly asks in that session. Completion does not require a PR or staging link. Stay on the current branch in this existing local repo copy.
+
+**Remote / unattended work:** Slack requests that ask Grok (or another agent) to make site changes, including `@build`, and automations such as the weekly blog pipeline, must publish to staging because Matt will not be at the computer. Use a focused branch or isolated worktree, preserve existing uncommitted work, commit and push scoped changes, open or update a non-draft PR against `main` (blog automation may register a `staging-input/blog/*` snapshot instead), wait for Combined staging, and verify the changed pages plus `/staging-deployment.json`. Never merge the PR or deploy to production automatically unless instructed via Slack or other methods. A PR alone is not completion. Report the PR or staging-input link, staging link, test results, and outstanding issues. See `docs/features/pr-staging-deployment.md` when that file exists.
+
+`/discover-feature` remains available for nontrivial discovery.
 
 ---
 
@@ -137,7 +141,7 @@ Usage: **`src/lib/design-tokens.ts`** - import from here, never hardcode ad hoc 
 - **DRY / single source of truth (non-negotiable):** Any value used in more than one place (URLs, social profiles, prices, phone/email, legal names, IDs, route paths, copy strings, test expectations) is defined once in a named constant in `src/lib/` and imported everywhere, including JSON-LD, tests, and docs examples. Never paste the same literal into a second file. Before changing such a value, grep the whole repo for it (not just `src/`) and, if it is duplicated, consolidate into one constant as part of the change. Existing examples: `src/lib/social-profiles.ts`, `contact-info.ts`, `google-business.ts`, `legitscript.ts`, `SITE_URL` in `seo.ts`. Tests import the constant rather than re-typing the literal.
 - **No em dashes:** Never use the Unicode em dash (U+2014) in source, comments, UI copy, meta, JSON-LD, or tests. Use a spaced hyphen ` - `, a plain `-`, or rephrase. See `.cursor/rules/no-em-dashes.mdc` and `AGENTS.md`.
 - Frontend routes: file-based in `src/routes/` - see `src/routes/README.md`. Do not create `src/pages/`.
-- Commits: commit scoped requested code changes on a PR branch. No `--no-verify`, no force-push to main.
+- Commits: local sessions commit only when Matt asks. Remote Slack and automation runs commit scoped changes as part of the staging path. No `--no-verify`, no force-push to main.
 - Dev server: user-owned - never start, stop, restart, or kill it.
 - Scope: smallest correct diff. No drive-by refactors.
 - **Launched + Bask intake + LegitScript certified.** CTAs: `resolveCta(CTA_IDS.x)` → Bask **intake**. Seal: `src/lib/legitscript.ts`. See `docs/features/legitscript.md` and `docs/features/treatment-pages.md`.
@@ -159,10 +163,11 @@ Usage: **`src/lib/design-tokens.ts`** - import from here, never hardcode ad hoc 
 **Authoritative docs:** `AGENTS.md`, `docs/features/legitscript.md`, `docs/INPUT_VALIDATION_TESTS.md` (frontend), `docs/BACKEND-DEFERRED.md` (legacy only)
 
 ## Shared staging integration (required)
-- Production source of truth: main. Before starting, fetch main and inspect existing open PRs/registered staging inputs for overlap. Implement each change on its independent source branch.
+- Production source of truth: main. Before starting remote work, fetch main and inspect existing open PRs/registered staging inputs for overlap. Implement each remote change on its independent source branch.
 - Never build and push directly to BeemaHealth/beemahealth-staging. The trusted Combined staging workflow is the only supported artifact publisher. It integrates current same-repository non-draft PRs targeting main and staging-input/blog/* or staging-input/manual/* refs, runs tests and publishes a manifest of exact included commits and HTML hashes.
-- Grok/Cursor/Claude: open or update a normal non-draft PR targeting main; do not call the local manual snapshot script from a PR checkout. Review the current combined staging site, approve only the intended PR revision, synchronize/retest before merging only that PR. Never merge staging-input refs or the combined integration commit into main.
-- Local development: run ./deploy-frontend-staging.sh to explicitly register the current working tree without modifying its real index or committing to main. Run ./deploy-frontend-staging.sh --clear to withdraw the manual input after merging/rejecting it. Only run it on the intended working tree; ignored files are not included. Do not put credentials, patient records, or unrelated personal work in the repository.
+- Local Cursor/Claude/Grok sessions: stay local. Do not open a PR, dispatch Combined staging, or run `./deploy-frontend-staging.sh` unless Matt explicitly asks to publish or deploy.
+- Slack `@build` and other Slack-requested site changes: open or update a normal non-draft PR targeting main; do not call the local manual snapshot script from a PR checkout. Review the current combined staging site, approve only the intended PR revision, synchronize/retest before merging only that PR. Never merge staging-input refs or the combined integration commit into main.
+- When Matt explicitly asks a local session to register the current working tree: run ./deploy-frontend-staging.sh without modifying its real index or committing to main. Run ./deploy-frontend-staging.sh --clear to withdraw the manual input after merging/rejecting it. Only run it on the intended working tree; ignored files are not included. Do not put credentials, patient records, or unrelated personal work in the repository.
 - Blog automation: register its allowlisted tested source snapshot and verify the combined staging manifest and actual blog page. Approval is bound to the rendered page and source revision. Retire the exact blog input after verified production release.
 - If branches conflict, the combined build stops without modifying the live staging artifact. Inspect the workflow log, resolve the conflict in the appropriate independent source branch, rerun tests, and reconcile. No silent overwrite or force-push to main.
 - One combined preview may contain pending changes that are not approved; never treat approval of a staging page as approval for unrelated PRs. Production deployment must contain only individually approved changes.

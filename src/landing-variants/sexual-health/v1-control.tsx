@@ -38,7 +38,7 @@ import {
 } from "@/lib/compounded-disclosure";
 import { MoneyPageGuides } from "@/components/learn/MoneyPageGuides";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_PRICING,
 } from "@/lib/simple-treatment-pricing";
@@ -51,23 +51,23 @@ import {
 import type { LandingVariant } from "../types";
 import tadalafilPhoto from "@/assets/treatments/tadalafil-oral-tablets-bottle.webp";
 import sildenafilPhoto from "@/assets/treatments/sildenafil-oral-tablets-bottle.webp";
-import edMintsHeroPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsHeroPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 
 /**
  * TRT is paused. This hub is ED-only until it returns. ED Mints links to
- * /ed-mints (both formulations, same price), so ED_MINTS_RDT_PRICING is the
- * card price. Photos match each money page.
+ * /ed-mints, so ED_MINTS_ODT_PRICING is the card price. Photos match each
+ * money page.
  */
 const LINEUP: CategoryLineupItem[] = [
   {
     id: "ed-mints",
     name: "ED Mints",
     form: "Dissolves under the tongue, no water needed",
-    pricing: ED_MINTS_RDT_PRICING,
+    pricing: ED_MINTS_ODT_PRICING,
     icon: Pill,
     image: {
       src: edMintsHeroPhoto,
-      alt: "Beema Health ED Mints - blue four-part scored dissolvable erectile dysfunction tablet",
+      alt: "Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT)",
       width: 1024,
       height: 1024,
     },
@@ -185,7 +185,7 @@ function SexualHealthControl() {
                 />
                 <img
                   src={edMintsHeroPhoto}
-                  alt="Beema Health ED Mints - blue four-part scored dissolvable erectile dysfunction tablet"
+                  alt="Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT)"
                   width={1024}
                   height={1024}
                   className="absolute right-[6%] top-[5%] h-[42%] w-auto object-contain drop-shadow-xl"

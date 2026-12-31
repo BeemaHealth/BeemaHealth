@@ -14,9 +14,8 @@ function NewLayout() {
     <EdMintsBostonNewPage
       market="nationwide"
       faqItems={FAQ_ITEMS}
-      heroTileHref="#formulations"
+      heroTileHref="#pricing"
       formulationCtaIds={{
-        rdt: CTA_IDS.ed_mints_rdt_picker,
         odt: CTA_IDS.ed_mints_odt_picker,
       }}
     />

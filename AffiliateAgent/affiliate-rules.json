@@ -4,7 +4,7 @@
   "disclosure_rule": "No promo code or dollar terms given to a creator until they sign the Beema affiliate contract (Matt sends it). Pre-contract DMs: no figures. Legal review of creator-facing wording required first; state-by-state wording system to be built over time (all 50 states served).",
   "attribution": "Bask records attributable amounts via a per-creator custom link. The link credits any purchase from that visitor, including other products, with the kickback set per product.",
   "customer_codes_in_code": {
-    "source": "src/landing-variants/template/BlackFriday.tsx (holiday event runs through January 15). One-time, once per patient, no stacking.",
+    "source": "src/landing-variants/template/BlackFriday.tsx (holiday event runs through January 31). One-time, once per patient, no stacking.",
     "semaglutide_3_month": {
       "code": "BeemaHealth300offSema3M",
       "off_usd": 300
@@ -277,5 +277,5 @@
       ]
     }
   },
-  "codes_policy": "Codes are one-time-use. Reuse existing holiday codes where the amount and plan match; they continue past Jan 15 (Jan 15 only ends the current promotion). Create new codes where they do not. Matt creates codes and Bask links himself after contract; the agent never issues or promises a code."
+  "codes_policy": "Codes are one-time-use. Reuse existing holiday codes where the amount and plan match; they continue past Jan 31 (Jan 31 only ends the current promotion). Create new codes where they do not. Matt creates codes and Bask links himself after contract; the agent never issues or promises a code."
 }

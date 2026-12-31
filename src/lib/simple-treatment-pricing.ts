@@ -152,8 +152,8 @@ export const HAIRLOSS_TOPICAL_WOMEN_PRICING: SimpleCompoundedPricing = {
  * the /ed route). Tadalafil and sildenafil shared a landed-cost-derived price
  * at launch; repriced independently 2026-09-03 (per Matt) to $49.67/mo and
  * $43/mo respectively. The other combo SKU in the catalog ("Sildenafil
- * 50mg/Tadalafil 20mg/Oxytocin 125 IU ODT") has no pricing yet and is not
- * sold - only the RDT combo below is live.
+ * 50mg/Tadalafil 20mg/Oxytocin 125 IU ODT") is the live ED Mints product.
+ * The older RDT combo is paused.
  */
 
 /**
@@ -282,15 +282,18 @@ export const ED_COMBO_PRICING: SimpleCompoundedPricing = {
 };
 
 /**
- * ED Mints (2026-09-03): two dissolve-under-the-tongue combo formulations,
- * each sold on /ed-mints with its own dedicated Bask questionnaire flow
- * (see ED_MINTS_RDT_INTAKE_URL / ED_MINTS_ODT_INTAKE_URL in cta-ids.ts) -
- * not the shared /ed intake. Pricing from the "Tadalafil & Sildenafil
- * combo's" cost sheet (2026-09-03): both products land at the same Beema Health
- * price, $149/mo or $199 billed quarterly.
+ * ED Mints: the live product is the ODT only (2026-12-30, per Matt). The
+ * pharmacy hub no longer compounds the RDT, so that SKU is paused the same
+ * way TRT is: the old price stays defined and unused by any live page.
+ * Pricing from the "Tadalafil & Sildenafil combo's" cost sheet (2026-09-03):
+ * $149/mo or $199 billed quarterly.
  */
 
-/** Tadalafil + Sildenafil 12mg/60mg RDT (rapidly dissolving tablet). */
+/**
+ * PAUSED 2026-12-30 - pharmacy hub no longer compounds the RDT. Kept
+ * defined, unused by any live page, so the old numbers aren't lost.
+ * Tadalafil + Sildenafil 12mg/60mg RDT (rapidly dissolving tablet).
+ */
 export const ED_MINTS_RDT_PRICING: SimpleCompoundedPricing = {
   monthlyUsd: 149,
   quarterly: quarterlyPlan(199, 149),

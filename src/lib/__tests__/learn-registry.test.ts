@@ -225,9 +225,9 @@ describe("published learn inventory", () => {
     expect(listArticles("weight-loss")).toHaveLength(81);
     expect(listArticles("trt")).toHaveLength(1);
     expect(listArticles("hrt")).toHaveLength(1);
-    expect(listArticles("ed")).toHaveLength(4);
+    expect(listArticles("ed")).toHaveLength(3);
     expect(listArticles("hairloss")).toHaveLength(1);
-    expect(listAllArticles()).toHaveLength(88);
+    expect(listAllArticles()).toHaveLength(87);
   });
 
   it("keeps slugs unique within and across verticals", () => {
@@ -302,7 +302,7 @@ describe("published learn inventory", () => {
     expect([...paths].some((path) => path.includes("_glob-fixture"))).toBe(
       false,
     );
-    expect(getLearnSitemapEntries()).toHaveLength(98);
+    expect(getLearnSitemapEntries()).toHaveLength(97);
   });
 });
 

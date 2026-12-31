@@ -5,7 +5,7 @@ import {
   TADALAFIL_PRICING,
 } from "@/landing-variants/sexual-health/pricing";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PER_PILL_USD,
   ED_TADALAFIL_PER_PILL_USD,
 } from "@/lib/simple-treatment-pricing";
@@ -40,9 +40,9 @@ describe("sexual health dose-level pricing", () => {
 
   it("takes ED Mints prices from the shared pricing library", () => {
     const mints = PRODUCT_PRICING["ed-mints"];
-    expect(mints.monthly[0].usd).toBe(ED_MINTS_RDT_PRICING.monthlyUsd);
+    expect(mints.monthly[0].usd).toBe(ED_MINTS_ODT_PRICING.monthlyUsd);
     expect(mints.quarterly[0].usd).toBe(
-      ED_MINTS_RDT_PRICING.quarterly?.totalUsd,
+      ED_MINTS_ODT_PRICING.quarterly?.totalUsd,
     );
   });
 });

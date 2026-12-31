@@ -1,5 +1,4 @@
 import { NO_CHARGE_SENTENCE } from "@/lib/refund-policy";
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, HeartPulse } from "lucide-react";
@@ -21,14 +20,14 @@ import { LegitScriptSeal } from "@/components/site/LegitScriptSeal";
 import { GoogleRatingBadge } from "@/components/site/GoogleRatingBadge";
 import { EASE_OUT, LineReveal } from "@/components/home/home-motion";
 import { Button } from "@/components/ui/button";
-import { EdMintsPickerModal } from "@/components/site/EdMintsPicker";
+import { CTA_IDS, resolveCta } from "@/lib/cta-ids";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   formatSimpleQuarterlyStartingAt,
 } from "@/lib/simple-treatment-pricing";
 import { SUPPORT_EMAIL } from "@/lib/contact-info";
 import { MoneyPageGuides } from "@/components/learn/MoneyPageGuides";
-import edMintsHeroPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsHeroPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 import { FAQ_ITEMS } from "./shared";
 import type { LandingVariant } from "../types";
 
@@ -36,13 +35,11 @@ import type { LandingVariant } from "../types";
  * Boston paid-search landing page (2026-09-27) - Google Ads keyword ->
  * landing-page alignment for "ed treatment boston" / "ed medication
  * boston" style queries. Mirrors /ed-mints's copy, components, product
- * data (both formulations), pricing, and Bask intake, with genuinely
+ * data (ODT only), pricing, and Bask intake, with genuinely
  * localized hero/FAQ copy rather than a mechanical "nationwide" -> "Boston"
  * swap. Self-canonicalizes; never canonicalize back to /ed-mints. See
  * docs/features/treatment-pages.md "City ED pages" and /ed-mints.tsx (the
- * nationwide page, unchanged). Reuses `EdMintsPickerModal` as-is - its
- * Continue button still resolves to `ed_mints_rdt_hero`/`ed_mints_odt_hero`
- * for per-formulation attribution, matching the nationwide page's behavior.
+ * nationwide page, unchanged). Get Started goes straight to the ODT questionnaire.
  */
 
 const WHATS_INCLUDED = [
@@ -57,27 +54,15 @@ const WHATS_INCLUDED = [
 const ELIGIBILITY_POINTS = [
   "Adult men, 18 and older",
   "Eligibility considers cardiovascular history and current medications",
-  "Final approval and formulation selection rests with a licensed provider",
+  "Final approval rests with a licensed provider",
 ];
 
 function EdMintsBostonControl() {
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerInitial, setPickerInitial] = useState<"rdt" | "odt">("odt");
   const reduceMotion = useReducedMotion();
-
-  const openPicker = (preselect: "rdt" | "odt" = "odt") => {
-    setPickerInitial(preselect);
-    setPickerOpen(true);
-  };
+  const startCta = resolveCta(CTA_IDS.ed_mints_boston_hero);
 
   return (
     <MarketingLayout>
-      <EdMintsPickerModal
-        open={pickerOpen}
-        onOpenChange={setPickerOpen}
-        initialSelected={pickerInitial}
-      />
-
       <Section className="relative overflow-hidden bg-grad-hero">
         <div
           aria-hidden
@@ -130,8 +115,14 @@ function EdMintsBostonControl() {
                 }}
               >
                 <HoverLiftButton>
-                  <Button size="xl" onClick={() => openPicker()}>
-                    Get Started <ArrowRight />
+                  <Button asChild size="xl">
+                    <Link
+                      to={startCta.to}
+                      search={startCta.search}
+                      onClick={startCta.onClick}
+                    >
+                      Get Started <ArrowRight />
+                    </Link>
                   </Button>
                 </HoverLiftButton>
                 <Button asChild size="xl" variant="outline">
@@ -141,12 +132,12 @@ function EdMintsBostonControl() {
                 </Button>
               </motion.div>
               <p className="mt-6 max-w-md text-2xl font-bold text-foreground">
-                From {formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}
+                From {formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING)}
               </p>
               <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
                 Medication eligibility, formulation, and availability are
-                determined by a licensed provider and applicable law. Same price
-                for either formulation.
+                determined by a licensed provider and applicable law. Cash-pay
+                when prescribed.
               </p>
             </div>
             <div className="mx-auto w-full max-w-sm">
@@ -159,7 +150,7 @@ function EdMintsBostonControl() {
               <div className="relative aspect-square overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
                 <img
                   src={edMintsHeroPhoto}
-                  alt="Beema Health ED Mints - blue four-part scored dissolvable ED tablet for Boston patients"
+                  alt="Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT) for Boston patients"
                   width={1024}
                   height={1024}
                   fetchPriority="high"
@@ -193,19 +184,21 @@ function EdMintsBostonControl() {
         />
         <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
-            ED Mints are compounded combination formulations that dissolve under
-            the tongue instead of being swallowed with water. Most patients take
-            one about 30 minutes before sexual activity, and no more than one
-            dose in a 24-hour period. They don't cause arousal by themselves -
-            you still need to be sexually stimulated for them to work.
+            ED Mints are a compounded combination formulation that dissolves
+            under the tongue instead of being swallowed with water. Most
+            patients take one about 30 minutes before sexual activity, and no
+            more than one dose in a 24-hour period. They don't cause arousal by
+            themselves - you still need to be sexually stimulated for them to
+            work.
           </p>
           <p>
-            Beema Health offers two ED Mints formulations, each a combination
-            not sold as a single commercial product and prepared at a
-            licensed 503A compounding pharmacy. These formulations are not
-            FDA-approved and are considered only when legally available and
-            clinically appropriate. Which option, if any, may be appropriate for
-            you is a decision your licensed provider makes individually.
+            Beema Health offers one ED Mints formulation: sildenafil, tadalafil,
+            and oxytocin as an orally dissolving tablet. It is not sold as a
+            single commercial product and is prepared at a licensed 503A
+            compounding pharmacy. It is not FDA-approved and is considered only
+            when legally available and clinically appropriate. Whether it may be
+            appropriate for you is a decision your licensed provider makes
+            individually.
           </p>
           <Button asChild variant="outline" size="sm">
             <Link to="/ed-mints-boston/" hash="faq">
@@ -214,16 +207,7 @@ function EdMintsBostonControl() {
           </Button>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <SurfaceCard>
-            <h3 className="text-base font-semibold text-foreground">
-              Tadalafil + Sildenafil 12mg/60mg RDT
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              A rapidly dissolving tablet combining tadalafil and sildenafil
-              into one dose.
-            </p>
-          </SurfaceCard>
+        <div className="mt-8 grid gap-6">
           <SurfaceCard>
             <h3 className="text-base font-semibold text-foreground">
               Sildenafil 50mg/Tadalafil 20mg/Oxytocin 125 IU ODT
@@ -274,14 +258,20 @@ function EdMintsBostonControl() {
       <Section id="formulations" className="pt-0">
         <SectionHeading
           align="left"
-          title="Choose your formulation"
-          description={`A licensed provider reviews your intake first and decides which formulation, if any, is right for you. ${NO_CHARGE_SENTENCE} Both are ${formatSimpleQuarterlyStartingAt(ED_MINTS_RDT_PRICING)}, and each has its own intake.`}
+          title="ED Mints pricing"
+          description={`A licensed provider reviews your intake first and decides whether ED Mints are right for you. ${NO_CHARGE_SENTENCE} The plan is ${formatSimpleQuarterlyStartingAt(ED_MINTS_ODT_PRICING)}. `}
           className="mx-0 max-w-2xl"
         />
         <div className="mt-8 flex justify-center">
           <HoverLiftButton>
-            <Button size="xl" onClick={() => openPicker()}>
-              Get Started <ArrowRight />
+            <Button asChild size="xl">
+              <Link
+                to={startCta.to}
+                search={startCta.search}
+                onClick={startCta.onClick}
+              >
+                Get Started <ArrowRight />
+              </Link>
             </Button>
           </HoverLiftButton>
         </div>
@@ -316,7 +306,7 @@ function EdMintsBostonControl() {
           title="Safety and important information"
           className="mx-0 max-w-2xl"
         />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6">
           <SurfaceCard>
             <div className="flex gap-4">
               <HeartPulse className="size-6 shrink-0 text-accent-foreground" />
@@ -325,12 +315,12 @@ function EdMintsBostonControl() {
                   Prescription medical care
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  These formulations are prescription products and aren't
+                  This formulation is a prescription product and isn't
                   appropriate for everyone, including people on certain nitrate
-                  medications or with certain cardiovascular conditions. They
-                  are compounded at a licensed 503A compounding pharmacy,
-                  not FDA-approved, and considered only when legally available
-                  and clinically appropriate.
+                  medications or with certain cardiovascular conditions. It is
+                  compounded at a licensed 503A compounding pharmacy, not
+                  FDA-approved, and considered only when legally available and
+                  clinically appropriate.
                 </p>
               </div>
             </div>
@@ -406,11 +396,17 @@ function EdMintsBostonControl() {
             </p>
             <HoverLiftButton className="mt-8">
               <Button
+                asChild
                 size="xl"
                 className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
-                onClick={() => openPicker()}
               >
-                Get Started <ArrowRight />
+                <Link
+                  to={startCta.to}
+                  search={startCta.search}
+                  onClick={startCta.onClick}
+                >
+                  Get Started <ArrowRight />
+                </Link>
               </Button>
             </HoverLiftButton>
           </div>

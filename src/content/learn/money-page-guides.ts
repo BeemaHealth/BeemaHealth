@@ -184,7 +184,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
     articles: [
       ed("tadalafil-dosing"),
       ed("sildenafil-dosing"),
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
     ],
   },
@@ -195,7 +194,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
     articles: [
       ed("sildenafil-dosing"),
       ed("tadalafil-dosing"),
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
     ],
   },
@@ -208,7 +206,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
       "tadalafil sildenafil combo",
     ],
     articles: [
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
       ed("tadalafil-dosing"),
       ed("sildenafil-dosing"),
@@ -228,7 +225,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
     articles: [
       ed("tadalafil-dosing"),
       ed("sildenafil-dosing"),
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
     ],
   },
@@ -245,7 +241,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
     articles: [
       ed("sildenafil-dosing"),
       ed("tadalafil-dosing"),
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
     ],
   },
@@ -260,7 +255,6 @@ export const MONEY_PAGE_GUIDES: readonly MoneyPageGuideSet[] = [
       "ed pills boston",
     ],
     articles: [
-      ed("tadalafil-sildenafil-combo"),
       ed("sildenafil-tadalafil-oxytocin"),
       ed("tadalafil-dosing"),
       ed("sildenafil-dosing"),

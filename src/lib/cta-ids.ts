@@ -171,14 +171,11 @@ const DEFAULT_CTA_TARGET: CtaTarget = {
 const BASK_INTAKE_BASE = "https://q.beemahealth.com/start-online-visit";
 
 /**
- * ED Mints (2026-09-03) - two distinct combo products on /ed-mints, each
- * with its OWN confirmed Bask questionnaire flow, not /ed's shared intake.
- * RDT = "Tadalafil + Sildenafil" (starts with tadalafil); ODT =
- * "Sildenafil + Tadalafil + Oxytocin" (starts with sildenafil) - matches the
- * ordering in MINT_OPTIONS in ed-mints.tsx.
+ * ED Mints (2026-12-30) - only the ODT is sold. The RDT questionnaire
+ * (`edmint1`) is retired because the pharmacy hub no longer compounds that
+ * tablet. Every ED Mints CTA, including leftover RDT ids kept for analytics
+ * history, now resolves to the ODT intake.
  */
-const ED_MINTS_RDT_INTAKE_URL =
-  "https://q.beemahealth.com/start-online-visit/edmint1";
 const ED_MINTS_ODT_INTAKE_URL =
   "https://q.beemahealth.com/start-online-visit/edmint2";
 
@@ -370,8 +367,8 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
     label: "Get Started",
     to: HAIRLOSS_SPRAY_WOMEN_INTAKE_URL,
   },
-  ed_mints_rdt_hero: { label: "Get Started", to: ED_MINTS_RDT_INTAKE_URL },
-  ed_mints_rdt_footer: { label: "Get Started", to: ED_MINTS_RDT_INTAKE_URL },
+  ed_mints_rdt_hero: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
+  ed_mints_rdt_footer: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_odt_hero: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_odt_footer: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   /**
@@ -381,18 +378,18 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
    * nationwide-page one. See /ed-mints-boston, /tadalafil-boston,
    * /sildenafil-boston and docs/features/treatment-pages.md "City ED pages".
    */
-  ed_mints_boston_hero: { label: "Get Started", to: ED_MINTS_RDT_INTAKE_URL },
+  ed_mints_boston_hero: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_boston_footer: {
     label: "Get Started",
-    to: ED_MINTS_RDT_INTAKE_URL,
+    to: ED_MINTS_ODT_INTAKE_URL,
   },
-  ed_mints_rdt_picker: { label: "Get Started", to: ED_MINTS_RDT_INTAKE_URL },
+  ed_mints_rdt_picker: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_odt_picker: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
-  ed_mints_rdt_plans: { label: "Get Started", to: ED_MINTS_RDT_INTAKE_URL },
+  ed_mints_rdt_plans: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_odt_plans: { label: "Get Started", to: ED_MINTS_ODT_INTAKE_URL },
   ed_mints_boston_rdt_picker: {
     label: "Get Started",
-    to: ED_MINTS_RDT_INTAKE_URL,
+    to: ED_MINTS_ODT_INTAKE_URL,
   },
   ed_mints_boston_odt_picker: {
     label: "Get Started",
@@ -400,7 +397,7 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
   },
   ed_mints_boston_rdt_plans: {
     label: "Get Started",
-    to: ED_MINTS_RDT_INTAKE_URL,
+    to: ED_MINTS_ODT_INTAKE_URL,
   },
   ed_mints_boston_odt_plans: {
     label: "Get Started",
@@ -455,7 +452,7 @@ const CTA_OVERRIDES: Partial<Record<CtaId, CtaTarget>> = {
   sexual_health_sildenafil: { label: "Get Started", to: SILDENAFIL_INTAKE_URL },
   sexual_health_ed_mints_rdt: {
     label: "Get Started",
-    to: ED_MINTS_RDT_INTAKE_URL,
+    to: ED_MINTS_ODT_INTAKE_URL,
   },
   sexual_health_ed_mints_odt: {
     label: "Get Started",

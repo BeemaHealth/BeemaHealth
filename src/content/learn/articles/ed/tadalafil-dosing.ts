@@ -22,11 +22,7 @@ export const article: LearnArticle = {
     "tadalafil daily dose",
   ],
   cluster: "dosing",
-  relatedSlugs: [
-    "sildenafil-dosing",
-    "tadalafil-sildenafil-combo",
-    "sildenafil-tadalafil-oxytocin",
-  ],
+  relatedSlugs: ["sildenafil-dosing", "sildenafil-tadalafil-oxytocin"],
   moneyPageHrefs: ["/tadalafil/", "/ed-mints/"],
   datePublished: DATE,
   dateModified: DATE,

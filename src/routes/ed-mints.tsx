@@ -8,7 +8,7 @@ import {
 } from "@/lib/seo";
 import { trackPageViewed } from "@/lib/analytics";
 import { bootImagePreloadLinks } from "@/lib/boot-assets";
-import { ED_MINTS_RDT_PRICING } from "@/lib/simple-treatment-pricing";
+import { ED_MINTS_ODT_PRICING } from "@/lib/simple-treatment-pricing";
 import { LandingExperiment } from "@/landing-variants/runtime";
 import {
   TITLE,
@@ -59,8 +59,8 @@ export const Route = createFileRoute("/ed-mints")({
             reviewedByClinicalLead: false,
             dateModified: "2026-09-27",
             offer: {
-              introPrice: ED_MINTS_RDT_PRICING.monthlyUsd,
-              recurringPrice: ED_MINTS_RDT_PRICING.monthlyUsd,
+              introPrice: ED_MINTS_ODT_PRICING.monthlyUsd,
+              recurringPrice: ED_MINTS_ODT_PRICING.monthlyUsd,
             },
           }),
         ),

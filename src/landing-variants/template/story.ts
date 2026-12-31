@@ -6,6 +6,21 @@
  */
 export const PATIENT_STORY_YOUTUBE_ID = "16ZYihb0Wfo";
 export const PATIENT_STORY_POSTER = "/videos/patient-story-general-poster.webp";
+export const PATIENT_STORY_YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
+export const PATIENT_STORY_IFRAME_TITLE =
+  "Beema Health patient and founder story";
+
+/** Click-to-load embed URL. enablejsapi lets the parent resize the player. */
+export function patientStoryEmbedSrc(videoId: string, pageOrigin: string) {
+  const params = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    playsinline: "1",
+    enablejsapi: "1",
+    origin: pageOrigin,
+  });
+  return `${PATIENT_STORY_YOUTUBE_ORIGIN}/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+}
 
 /** The tirzepatide story. Use on tirzepatide pages only. */
 export const TIRZEPATIDE_STORY_YOUTUBE_ID = "ZRzKvDBRjYs";

@@ -20,7 +20,7 @@ describe("money page guides", () => {
         resolved.length,
         `${set.path} resolved ${resolved.length} of ${set.articles.length} guides`,
       ).toBe(set.articles.length);
-      expect(resolved.length).toBeGreaterThanOrEqual(4);
+      expect(resolved.length).toBeGreaterThanOrEqual(3);
     }
   });
 

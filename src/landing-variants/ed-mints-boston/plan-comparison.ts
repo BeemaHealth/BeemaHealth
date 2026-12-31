@@ -1,19 +1,17 @@
 import {
   ED_MINTS_ODT_PRICING,
-  ED_MINTS_RDT_PRICING,
   type SimpleCompoundedPricing,
 } from "@/lib/simple-treatment-pricing";
 
 /**
- * Monthly vs 3-month comparison for the two ED Mints formulations.
+ * Monthly vs 3-month comparison for the live ED Mints ODT.
  * Prices come from simple-treatment-pricing.ts; tablet counts come from
  * Matt's "Tadalafil & Sildenafil combo's" cost sheet (2026-11-14):
- *   RDT 12mg/60mg:            10 tablets monthly, 32 quarterly
  *   ODT 50mg/20mg/125 IU:      6 tablets monthly, 18 quarterly
  */
 
 export type MintPlanComparison = {
-  id: "rdt" | "odt";
+  id: "odt";
   /** Matches MINT_OPTIONS ids so the CTA can reuse each intake link. */
   name: string;
   dose: string;
@@ -36,7 +34,7 @@ export type MintPlanComparison = {
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 function build(
-  id: "rdt" | "odt",
+  id: "odt",
   name: string,
   dose: string,
   ingredients: string[],
@@ -67,15 +65,6 @@ function build(
 }
 
 export const MINT_PLAN_COMPARISONS: readonly MintPlanComparison[] = [
-  build(
-    "rdt",
-    "Tadalafil + Sildenafil",
-    "12mg / 60mg RDT",
-    ["Tadalafil 12mg", "Sildenafil 60mg"],
-    ED_MINTS_RDT_PRICING,
-    10,
-    32,
-  ),
   build(
     "odt",
     "Sildenafil + Tadalafil + Oxytocin",

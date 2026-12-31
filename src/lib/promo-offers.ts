@@ -3,7 +3,7 @@ import {
   BPC_157_CAPSULES_PRICING,
   BPC_157_PRICING,
   BPC_TB500_GHK_CU_PRICING,
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_PRICING,
   GHK_CU_PRICING,
@@ -84,7 +84,7 @@ export const PROMO_EVENTS: Record<PromoEventId, PromoEvent> = {
   holiday: {
     id: "holiday",
     name: "Holiday",
-    endsLabel: "January 15",
+    endsLabel: "January 31",
     gradient: BF_GOLD_GRADIENT,
   },
 };
@@ -142,7 +142,7 @@ function glpOffer(
 }
 
 function edMintsPlans(discountUsd: number): readonly BlackFridayPlan[] {
-  const q = ED_MINTS_RDT_PRICING.quarterly;
+  const q = ED_MINTS_ODT_PRICING.quarterly;
   const plans: BlackFridayPlan[] = [];
   if (q)
     plans.push({
@@ -152,8 +152,8 @@ function edMintsPlans(discountUsd: number): readonly BlackFridayPlan[] {
     });
   plans.push({
     label: "1-month plan",
-    regularUsd: ED_MINTS_RDT_PRICING.monthlyUsd,
-    dealUsd: ED_MINTS_RDT_PRICING.monthlyUsd - discountUsd,
+    regularUsd: ED_MINTS_ODT_PRICING.monthlyUsd,
+    dealUsd: ED_MINTS_ODT_PRICING.monthlyUsd - discountUsd,
   });
   return plans;
 }

@@ -24,7 +24,7 @@ import {
   serviceJsonLd,
 } from "@/lib/seo";
 import {
-  ED_MINTS_RDT_PRICING,
+  ED_MINTS_ODT_PRICING,
   ED_SILDENAFIL_PRICING,
   ED_TADALAFIL_DOSE_PLANS,
   ED_TADALAFIL_PRICING,
@@ -41,8 +41,8 @@ const CHEAPEST_ED_MONTHLY_EQUIVALENT = Math.min(
     ED_TADALAFIL_PRICING.monthlyUsd,
   ED_SILDENAFIL_PRICING.quarterly?.monthlyEquivalentUsd ??
     ED_SILDENAFIL_PRICING.monthlyUsd,
-  ED_MINTS_RDT_PRICING.quarterly?.monthlyEquivalentUsd ??
-    ED_MINTS_RDT_PRICING.monthlyUsd,
+  ED_MINTS_ODT_PRICING.quarterly?.monthlyEquivalentUsd ??
+    ED_MINTS_ODT_PRICING.monthlyUsd,
 );
 
 const CHEAPEST_ED_PER_DAY_NOTE = simplePerDaySentence({
@@ -74,7 +74,7 @@ export const SEXUAL_HEALTH_HERO = {
 export const SEXUAL_HEALTH_SERVING_POINTS = [
   "Adult men, 18 and older",
   "Eligibility considers cardiovascular history and current medications",
-  "Formulation choice rests with a licensed provider",
+  "Treatment choice rests with a licensed provider",
 ] as const;
 
 export const SEXUAL_HEALTH_FAQ: TreatmentFaqItem[] = [
@@ -88,7 +88,7 @@ export const SEXUAL_HEALTH_FAQ: TreatmentFaqItem[] = [
   },
   {
     q: "How much does online ED treatment cost?",
-    a: `${simplePricingSentence("Tadalafil", ED_TADALAFIL_PRICING)} ${simplePricingSentence("Sildenafil", ED_SILDENAFIL_PRICING)} ${simplePricingSentence("ED Mints", ED_MINTS_RDT_PRICING)} Both ED mints formulations are the same price.${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: ED_TADALAFIL_DOSE_PLANS[0]!.dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`,
+    a: `${simplePricingSentence("Tadalafil", ED_TADALAFIL_PRICING)} ${simplePricingSentence("Sildenafil", ED_SILDENAFIL_PRICING)} ${simplePricingSentence("ED Mints", ED_MINTS_ODT_PRICING)}${faqPromoSentence(BLACK_FRIDAY_OFFERS.tadalafil, { name: "tadalafil", dose: ED_TADALAFIL_DOSE_PLANS[0]!.dose })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.sildenafil, { name: "sildenafil" })}${faqPromoSentence(BLACK_FRIDAY_OFFERS.edMints, { name: "ED Mints" })} ${patientQuestionsGuidance()}`,
   },
   {
     q: "How does online ED care work?",
@@ -100,7 +100,7 @@ export const SEXUAL_HEALTH_FAQ: TreatmentFaqItem[] = [
   },
   {
     q: "How do I start ED treatment online?",
-    a: `Choose a formulation to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
+    a: `Choose a treatment to open that medication's page, then start its online intake. Tadalafil, sildenafil, and ED mints each have their own visit. ${NO_CHARGE_SENTENCE} A prescription is never guaranteed.`,
   },
 ];
 
