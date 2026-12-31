@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site-urls";
 import { SUPPORT_EMAIL, SUPPORT_PHONE_E164 } from "@/lib/contact-info";
 import { GOOGLE_BUSINESS_LISTING_URL } from "@/lib/google-business";
 import { LEGITSCRIPT_VERIFY_URL } from "@/lib/legitscript";
@@ -12,14 +13,14 @@ import {
  * canonicals, OG tags, and the sitemap.
  *
  * On any domain change, update together in one release:
- * - SITE_URL (here)
+ * - SITE_URL (src/lib/site-urls.ts, re-exported here)
  * - public/CNAME
  * - public/robots.txt (Sitemap: line)
  * - public/sitemap.xml (all URLs)
  * - public/llms.txt (all URLs)
  * See docs/marketing/SEO-AEO-GEO-PLAN.md (G9 cutover checklist).
  */
-export const SITE_URL = "https://beemahealth.com";
+export { SITE_URL, STAGING_URL } from "./site-urls";
 
 /**
  * Homepage <title> and social title. Leads with the two highest-intent

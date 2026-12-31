@@ -26,7 +26,9 @@
     "cro:auth-check": "node tools/cro-lab/scripts/check-ga4-auth.mjs",
     "cro:test": "node --test tools/cro-lab/shared/*.test.ts tools/cro-lab/server/*.test.ts",
     "cro:legacy": "node --watch tools/cro/server.mjs",
-    "cro:legacy:test": "node --test tools/cro/lib.test.mjs"
+    "cro:legacy:test": "node --test tools/cro/lib.test.mjs",
+    "ops": "node tools/ops-status/server.ts",
+    "ops:test": "node --test tools/ops-status/collect.test.ts"
   },
   "dependencies": {
     "@fontsource/figtree": "^5.3.0",
