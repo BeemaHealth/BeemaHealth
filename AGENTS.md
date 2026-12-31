@@ -324,3 +324,12 @@ Rules are **summaries**. This file, `docs/features/legitscript.md`, and `docs/IN
 - [src/styles.css](src/styles.css) - raw brand oklch palette
 
 **Legacy only (not live product - [docs/BACKEND-DEFERRED.md](docs/BACKEND-DEFERRED.md)):** old Django API docs, in-house funnel feature docs, `backend/` tree.
+
+## Shared staging integration (required)
+- Production source of truth: main. Before starting, fetch main and inspect existing open PRs/registered staging inputs for overlap. Implement each change on its independent source branch.
+- Never build and push directly to BeemaHealth/beemahealth-staging. The trusted Combined staging workflow is the only supported artifact publisher. It integrates current same-repository non-draft PRs targeting main and staging-input/blog/* or staging-input/manual/* refs, runs tests and publishes a manifest of exact included commits and HTML hashes.
+- Grok/Cursor/Claude: open or update a normal non-draft PR targeting main; do not call the local manual snapshot script from a PR checkout. Review the current combined staging site, approve only the intended PR revision, synchronize/retest before merging only that PR. Never merge staging-input refs or the combined integration commit into main.
+- Local development: run ./deploy-frontend-staging.sh to explicitly register the current working tree without modifying its real index or committing to main. Run ./deploy-frontend-staging.sh --clear to withdraw the manual input after merging/rejecting it. Only run it on the intended working tree; ignored files are not included. Do not put credentials, patient records, or unrelated personal work in the repository.
+- Blog automation: register its allowlisted tested source snapshot and verify the combined staging manifest and actual blog page. Approval is bound to the rendered page and source revision. Retire the exact blog input after verified production release.
+- If branches conflict, the combined build stops without modifying the live staging artifact. Inspect the workflow log, resolve the conflict in the appropriate independent source branch, rerun tests, and reconcile. No silent overwrite or force-push to main.
+- One combined preview may contain pending changes that are not approved; never treat approval of a staging page as approval for unrelated PRs. Production deployment must contain only individually approved changes.
