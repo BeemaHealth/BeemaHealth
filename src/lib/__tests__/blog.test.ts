@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getArticle, listArticles } from "@/content/blog/articles";
 import { article } from "@/content/blog/articles/how-to-choose-the-right-peptide-for-your-goals";
+import { article as newYearsArticle } from "@/content/blog/articles/new-years-weight-loss-resolutions";
 import { chart, defineArticle, h2, img, p } from "@/content/blog/build";
 import {
   parseInlines,
@@ -62,6 +63,32 @@ function links(
   }
   return found;
 }
+
+describe("blog article listing", () => {
+  it("lists articles newest first, then oldest last", () => {
+    const listed = listArticles();
+    expect(listed.length).toBeGreaterThan(1);
+    for (let i = 1; i < listed.length; i++) {
+      const previous = listed[i - 1]!;
+      const current = listed[i]!;
+      expect(previous.date >= current.date).toBe(true);
+      if (previous.date === current.date) {
+        expect(previous.slug.localeCompare(current.slug)).toBeLessThanOrEqual(
+          0,
+        );
+      }
+    }
+    const newestDate = [...listed.map((item) => item.date)].sort((a, b) =>
+      b.localeCompare(a),
+    )[0];
+    expect(listed[0]?.date).toBe(newestDate);
+    expect(listed.at(-1)?.date).toBe(
+      [...listed.map((item) => item.date)].sort((a, b) =>
+        a.localeCompare(b),
+      )[0],
+    );
+  });
+});
 
 describe("peptide blog article", () => {
   it("opens with the intro and answers the title question early", () => {
@@ -403,5 +430,151 @@ describe("peptide blog article", () => {
     const text = blocksText(article.blocks);
     expect(text).toContain("NAD+, for example, is a coenzyme");
     expect(text).not.toMatch(/NAD\+ (peptide|is a peptide)/i);
+  });
+});
+
+describe("New Year's weight loss resolutions blog article", () => {
+  const source = readFileSync(
+    resolve(
+      __dirname,
+      "../../content/blog/articles/new-years-weight-loss-resolutions.ts",
+    ),
+    "utf8",
+  );
+
+  it("uses the supplied metadata and lists the article", () => {
+    expect(newYearsArticle).toMatchObject({
+      title: "Why New Year's Weight Loss Resolutions Fail in 2027",
+      slug: "new-years-weight-loss-resolutions",
+      date: "2026-12-30",
+      author: "Matt Aertker",
+    });
+    expect(newYearsArticle.title.length).toBeLessThanOrEqual(60);
+    expect(newYearsArticle.metaDescription.length).toBeGreaterThanOrEqual(150);
+    expect(newYearsArticle.metaDescription.length).toBeLessThanOrEqual(160);
+    expect(newYearsArticle.excerpt.match(/[.!?]/g)).toHaveLength(1);
+    expect(formatBlogDate(newYearsArticle.date)).toBe("December 30, 2026");
+    expect(listArticles().map((item) => item.slug)).toContain(
+      newYearsArticle.slug,
+    );
+    expect(getArticle(newYearsArticle.slug)).toEqual(newYearsArticle);
+  });
+
+  it("answers the title question in the first screen and keeps one H1", () => {
+    const early = newYearsArticle.blocks
+      .slice(0, 4)
+      .map((block) =>
+        block.type === "paragraph" ? plainBlogText(block.inlines) : "",
+      )
+      .join(" ");
+    expect(early).toContain(
+      "New Year's weight loss resolutions often fall apart",
+    );
+    const headings = newYearsArticle.blocks.flatMap((block) =>
+      block.type === "heading" ? [block] : [],
+    );
+    expect(headings[0]?.level).toBe(2);
+    expect(
+      headings.every((block) => block.level === 2 || block.level === 3),
+    ).toBe(true);
+  });
+
+  it("has no dashes, no Rx brand names, no review claims, and no bare Beema", () => {
+    const text = blocksText(newYearsArticle.blocks);
+    expect(source).not.toMatch(/[\u2014\u2013]/);
+    expect(text).not.toMatch(/[\u2014\u2013]/);
+    expect(text).not.toMatch(
+      /Wegovy|Ozempic|Mounjaro|Zepbound|Rybelsus|Saxenda/,
+    );
+    expect(text.toLowerCase()).not.toContain("medically reviewed");
+    expect(source).not.toContain("reviewedBy");
+    expect(text).not.toMatch(/Beema(?! Health)/);
+    expect(text).not.toMatch(/\bI('ve| have)? lost\b/);
+    expect(text).not.toMatch(/guarantee(d)? (results|weight|outcome)/i);
+  });
+
+  it("states compounding status and that a prescription is never guaranteed", () => {
+    const text = blocksText(newYearsArticle.blocks);
+    expect(text).toContain(
+      "Compounded semaglutide and compounded tirzepatide are not FDA-approved.",
+    );
+    expect(text).toContain("A prescription is never guaranteed.");
+    const disclaimer = newYearsArticle.blocks.find(
+      (block) => block.type === "paragraph" && block.disclaimer,
+    );
+    expect(disclaimer && disclaimer.type === "paragraph").toBe(true);
+    expect(text).toContain("Compounded medications are not FDA-approved");
+  });
+
+  it("links the homepage, a service page, and another article, all in the sitemap", () => {
+    const sitemap = readFileSync(resolve(root, "public/sitemap.xml"), "utf8");
+    const internal = links(newYearsArticle.blocks)
+      .map((link) => link.href)
+      .filter((href) => href.startsWith("/"));
+    for (const href of [
+      "/",
+      "/glp-1/",
+      "/blogs/compounded-tirzepatide-vs-brand-name/",
+    ]) {
+      expect(internal).toContain(href);
+    }
+    for (const href of Array.from(new Set(internal))) {
+      if (href !== "/") {
+        expect(sitemap, href).toContain(`<loc>${SITE_URL}${href}</loc>`);
+      }
+    }
+    expect(sitemap).toContain(
+      `<loc>${SITE_URL}/blogs/${newYearsArticle.slug}/</loc>`,
+    );
+  });
+
+  it("has no lead image asset yet, so no og:image is invented", () => {
+    expect(blogLeadImage(newYearsArticle.blocks)).toBeUndefined();
+  });
+
+  it("keeps the FAQ accordion and JSON-LD in sync with the visible questions", () => {
+    const questions = [
+      "Why do New Year's weight loss resolutions fail after January?",
+      "What is a realistic weight loss resolution for 2027?",
+      "Is weight loss mostly about willpower?",
+      "Why do I regain weight after dieting?",
+      "Can I lose weight without taking medication?",
+      "Should I consider a GLP-1 medication if I've tried multiple diets?",
+      "Do I still need to exercise and pay attention to nutrition while taking a GLP-1 medication?",
+      "What happens if I stop taking a weight management medication?",
+      "What should I do if I've already broken my resolution?",
+    ];
+    expect(blogFaqItems(newYearsArticle.blocks).map((item) => item.q)).toEqual(
+      questions,
+    );
+    const faq = segmentBlogBlocks(newYearsArticle.blocks).find(
+      (segment) => segment.kind === "faq",
+    );
+    expect(faq?.kind).toBe("faq");
+    if (faq?.kind !== "faq") return;
+    expect(faq.entries.map((entry) => entry.question)).toEqual(questions);
+    expect(faq.entries.every((entry) => entry.answer.length > 0)).toBe(true);
+    const [posting, faqLd] = blogArticleJsonLd(
+      newYearsArticle,
+      "/blogs/new-years-weight-loss-resolutions/",
+    ) as Record<string, unknown>[];
+    expect(posting).toMatchObject({
+      "@type": "BlogPosting",
+      headline: newYearsArticle.title,
+      datePublished: "2026-12-30",
+    });
+    expect(posting?.author).toEqual({
+      "@type": "Person",
+      name: "Matt Aertker",
+    });
+    expect(JSON.stringify(posting)).not.toContain("reviewedBy");
+    expect(faqLd).toMatchObject({ "@type": "FAQPage" });
+  });
+
+  it("stays within a reasonable length for a single article", () => {
+    const words = blocksText(newYearsArticle.blocks)
+      .split(/\s+/)
+      .filter(Boolean).length;
+    expect(words).toBeLessThan(3000);
   });
 });
