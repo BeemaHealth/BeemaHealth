@@ -13,7 +13,7 @@ function EdMintsBostonNewLayout() {
   return (
     <EdMintsBostonNewPage
       faqItems={FAQ_ITEMS}
-      heroTileHref="#formulations"
+      heroTileHref="#pricing"
       formulationCtaIds={{
         odt: CTA_IDS.ed_mints_boston_odt_picker,
       }}

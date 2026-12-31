@@ -16,7 +16,7 @@ function NewLayout() {
       market="nationwide"
       blackFriday={BLACK_FRIDAY_OFFERS.edMints}
       faqItems={FAQ_ITEMS}
-      heroTileHref="#formulations"
+      heroTileHref="#pricing"
       formulationCtaIds={{
         odt: CTA_IDS.ed_mints_odt_picker,
       }}

@@ -15,7 +15,7 @@ function EdMintsBostonBlackFriday() {
     <EdMintsBostonNewPage
       faqItems={FAQ_ITEMS}
       blackFriday={BLACK_FRIDAY_OFFERS.edMints}
-      heroTileHref="#formulations"
+      heroTileHref="#pricing"
       formulationCtaIds={{
         odt: CTA_IDS.ed_mints_boston_odt_picker,
       }}

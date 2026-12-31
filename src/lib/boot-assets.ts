@@ -12,7 +12,7 @@
 
 import beemaMark from "@/assets/beema-mark.png";
 import heroImg from "@/assets/hero.jpg";
-import edMintsHeroPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsHeroPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 import sildenafilPhoto from "@/assets/treatments/sildenafil-oral-tablets-bottle.webp";
 import tadalafilPhoto from "@/assets/treatments/tadalafil-oral-tablets-bottle.webp";
 import finasteridePhoto from "@/assets/treatments/finasteride-oral-tablets-bottle.webp";

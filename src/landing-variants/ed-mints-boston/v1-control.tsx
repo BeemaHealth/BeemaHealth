@@ -27,7 +27,7 @@ import {
 } from "@/lib/simple-treatment-pricing";
 import { SUPPORT_EMAIL } from "@/lib/contact-info";
 import { MoneyPageGuides } from "@/components/learn/MoneyPageGuides";
-import edMintsHeroPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsHeroPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 import { FAQ_ITEMS } from "./shared";
 import type { LandingVariant } from "../types";
 import { cn } from "@/lib/utils";
@@ -158,7 +158,7 @@ function EdMintsBostonControl() {
               <div className="relative aspect-square overflow-hidden rounded-4xl bg-primary-soft shadow-lift">
                 <img
                   src={edMintsHeroPhoto}
-                  alt="Beema Health ED Mints - blue four-part scored dissolvable ED tablet for Boston patients"
+                  alt="Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT) for Boston patients"
                   width={1024}
                   height={1024}
                   fetchPriority="high"
