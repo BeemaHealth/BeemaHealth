@@ -50,7 +50,7 @@ import {
 import { LEARN_FIFTY_STATE_SENTENCE } from "@/lib/learn-trust-copy";
 import tadalafilPhoto from "@/assets/treatments/tadalafil-oral-tablets-bottle.webp";
 import sildenafilPhoto from "@/assets/treatments/sildenafil-oral-tablets-bottle.webp";
-import edMintsPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 import { SexualHealthStartModal } from "./SexualHealthStartModal";
 import { PRODUCT_PRICING, type ProductPricing } from "./pricing";
 import { ProductPlansDialog } from "./ProductPlansDialog";
@@ -153,7 +153,7 @@ const PRODUCTS: readonly Product[] = [
       "A combination tablet that dissolves under the tongue. No water needed.",
     image: {
       src: edMintsPhoto,
-      alt: "Beema Health ED Mints - blue four-part scored dissolvable erectile dysfunction tablet",
+      alt: "Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT)",
       width: 1024,
       height: 1024,
     },
@@ -384,10 +384,7 @@ function SexualHealthGetStartedModal() {
 
       {/* 3. Founder and patient story. */}
       {PATIENT_STORY_YOUTUBE_ID ? (
-        <Section
-          id="our-story"
-          className={cn("scroll-mt-20 bg-muted/40", LAZY_SECTION)}
-        >
+        <Section id="our-story" className="scroll-mt-20 bg-muted/40">
           <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <motion.div {...reveal}>
               <h2 className="text-balance text-3xl font-bold text-foreground md:text-4xl">
@@ -403,7 +400,7 @@ function SexualHealthGetStartedModal() {
                 </Button>
               </div>
             </motion.div>
-            <motion.div {...reveal}>
+            <div>
               <PatientStoryVideo videoId={PATIENT_STORY_YOUTUBE_ID} />
               <Button
                 type="button"
@@ -413,7 +410,7 @@ function SexualHealthGetStartedModal() {
               >
                 Get Started <ArrowRight />
               </Button>
-            </motion.div>
+            </div>
           </div>
         </Section>
       ) : null}

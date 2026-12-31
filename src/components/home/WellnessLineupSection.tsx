@@ -7,7 +7,7 @@ import {
   formatPerPillStartingAt,
   formatSimpleStartingAt,
 } from "@/lib/simple-treatment-pricing";
-import edPillPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 import finasteridePhoto from "@/assets/treatments/finasteride-oral-tablets-bottle.webp";
 import nadPhoto from "@/assets/treatments/nad-injection-vial.webp";
 import sermorelinPhoto from "@/assets/treatments/sermorelin-injection-vial.webp";
@@ -26,8 +26,8 @@ import sermorelinPhoto from "@/assets/treatments/sermorelin-injection-vial.webp"
  * restate NAD+ or sermorelin prices, each product page owns its own.
  *
  * Real product photography (2026-09-04, per Matt) replaces the earlier
- * Lucide icon placeholders - the ED Mints hero tablet used on /ed-mints,
- * the finasteride bottle used on /oral-finasteride, and the NAD+ and
+ * Lucide icon placeholders - the ODT bottle used on /ed-mints, the
+ * finasteride bottle used on /oral-finasteride, and the NAD+ and
  * sermorelin vials used on their own pages. Weight Loss has no card in
  * this section (it gets its own TreatmentShowcase above).
  *
@@ -41,8 +41,9 @@ const SEXUAL_HEALTH = {
   name: "Sexual Health",
   description:
     "ED treatment: generic tadalafil and sildenafil, and compounded ED mints.",
-  image: edPillPhoto,
-  imageAlt: "Beema Health ED Mints dissolvable erectile dysfunction tablet",
+  image: edMintsPhoto,
+  imageAlt:
+    "Beema Health ED Mints - Sildenafil 50mg + Tadalafil 20mg + Oxytocin 125 IU orally dissolving tablet (ODT)",
   priceLine: `From ${formatPerPillStartingAt(ED_TADALAFIL_PER_PILL_USD)}`,
   to: "/sexual-health/",
 } as const;

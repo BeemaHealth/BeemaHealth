@@ -34,8 +34,8 @@ export const STORY_PHOTOS: readonly StoryPhoto[] = [
   },
   {
     id: "ed",
-    slug: "beema-health-ed-mints-dissolvable-tablet",
-    alt: "Beema Health ED Mints dissolvable tablet",
+    slug: "beema-health-ed-mints-sildenafil-tadalafil-oxytocin-odt",
+    alt: "Beema Health ED Mints bottle of sildenafil, tadalafil, and oxytocin orally dissolving tablets",
     width: 1024,
     height: 1024,
     widths: [480, 768, 1024],

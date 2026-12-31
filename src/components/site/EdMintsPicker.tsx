@@ -2,9 +2,9 @@ import { CTA_IDS, type CtaId } from "@/lib/cta-ids";
 import edMintsOdtPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 
 /**
- * The live ED Mints product (2026-12-30). The RDT option and the
+ * The live ED Mints product (2026-12-30). The two-ingredient combo and the
  * formulation-picker modal are retired: the pharmacy hub no longer
- * compounds the RDT, so every ED Mints CTA goes straight to the ODT intake.
+ * compounds that SKU, so every ED Mints CTA goes straight to the ODT intake.
  */
 export type MintOption = {
   id: "odt";

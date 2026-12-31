@@ -17,7 +17,7 @@ import {
 } from "@/lib/simple-treatment-pricing";
 import tadalafilPhoto from "@/assets/treatments/tadalafil-oral-tablets-bottle.webp";
 import sildenafilPhoto from "@/assets/treatments/sildenafil-oral-tablets-bottle.webp";
-import edMintsPhoto from "@/assets/treatments/ed-mints-dissolvable-tablet.webp";
+import edMintsPhoto from "@/assets/treatments/ed-mints-sildenafil-tadalafil-oxytocin-odt.webp";
 
 const cardClassName =
   "flex w-full cursor-pointer items-center gap-4 rounded-2xl border border-border p-4 text-left outline-none transition-colors hover:border-primary/40 hover:bg-accent focus-visible:border-primary/40 focus-visible:bg-accent sm:flex-col sm:gap-3 sm:p-6 sm:text-center";

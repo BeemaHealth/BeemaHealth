@@ -592,10 +592,7 @@ export function StorySection({
   const { reveal } = useReveal();
   if (!videoId) return null;
   return (
-    <Section
-      id="our-story"
-      className={cn("scroll-mt-20 bg-muted/40", LAZY_SECTION)}
-    >
+    <Section id="our-story" className="scroll-mt-20 bg-muted/40">
       <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <motion.div {...reveal}>
           <h2 className="text-balance text-3xl font-bold text-foreground md:text-4xl">
@@ -608,14 +605,15 @@ export function StorySection({
             <StartButton cta={atPosition(cta, "story_video")} size="lg" />
           </div>
         </motion.div>
-        <motion.div {...reveal}>
+        {/* Keep the YouTube iframe out of transform/content-visibility layers. */}
+        <div>
           <PatientStoryVideo videoId={videoId} poster={poster} />
           <StoryDisclaimerNote kind={disclaimer} />
           <StartButton
             cta={atPosition(cta, "story_video")}
             className="mt-6 w-full lg:hidden"
           />
-        </motion.div>
+        </div>
       </div>
     </Section>
   );

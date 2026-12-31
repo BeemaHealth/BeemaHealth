@@ -56,7 +56,7 @@ import { cn } from "@/lib/utils";
  * this list never implies one sex's product to the other (Matt, 2026-09-09).
  *
  * Sexual Health's "ED Mints" entry goes straight to the ODT questionnaire.
- * The old formulation picker is retired with the RDT.
+ * The old formulation picker is retired with the two-ingredient combo.
  */
 
 export type GetStartedProduct = { kind: "cta"; label: string; ctaId: CtaId } & {

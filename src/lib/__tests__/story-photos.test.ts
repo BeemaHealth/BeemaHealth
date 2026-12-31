@@ -16,6 +16,9 @@ describe("share-your-story product photos", () => {
       "sermorelin",
       "hair-loss",
     ]);
+    expect(STORY_PHOTOS.find((photo) => photo.id === "ed")?.slug).toBe(
+      "beema-health-ed-mints-sildenafil-tadalafil-oxytocin-odt",
+    );
   });
 
   it("uses stable Cloudflare-cached public WebP paths with real files", () => {
