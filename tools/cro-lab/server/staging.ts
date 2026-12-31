@@ -4,8 +4,9 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { StagingState } from "../shared/types.ts";
+import { STAGING_URL } from "../../../src/lib/site-urls.ts";
 
-export const STAGING_URL = "https://staging.beemahealth.com";
+export { STAGING_URL };
 const LOG_LINES = 40;
 const TIMEOUT_MS = 15 * 60_000;
 

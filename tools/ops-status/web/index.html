@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Beema ops status</title>
+    <style>
+      :root {
+        --bg: #0f1412;
+        --card: #18201c;
+        --ink: #eef4ef;
+        --mute: #9aada2;
+        --line: #2a3831;
+        --ok: #3dbe7a;
+        --wait: #e0b14a;
+        --bad: #e06a5c;
+        --info: #6cb6e8;
+        --idle: #8b9a92;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.45 "Figtree", system-ui, sans-serif;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+      header { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: end; margin-bottom: 20px; }
+      h1 { margin: 0 0 4px; font-size: 28px; }
+      h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--mute); }
+      .sub, .mute { color: var(--mute); }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      button {
+        font: inherit;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .grid { display: grid; gap: 12px; }
+      .sites { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .jobs { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 2px 9px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .ok { background: #163526; color: var(--ok); }
+      .wait { background: #3a2e12; color: var(--wait); }
+      .bad { background: #3a1c19; color: var(--bad); }
+      .info { background: #163044; color: var(--info); }
+      .idle { background: #24302a; color: var(--idle); }
+      a { color: #9ad7b8; }
+      ul { margin: 8px 0 0; padding-left: 18px; }
+      .attention { border-color: #6a4a1d; }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #101613;
+        border-radius: 8px;
+        padding: 10px;
+        color: #c9d7cf;
+        font-size: 12px;
+      }
+      .kv { display: grid; grid-template-columns: 140px 1fr; gap: 4px 10px; margin-top: 10px; }
+      .kv div:nth-child(odd) { color: var(--mute); }
+      section { margin-top: 22px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Beema ops status</h1>
+          <p class="sub">Local read-only view of automations, production, and staging. Refreshes every 10 seconds.</p>
+        </div>
+        <div class="row">
+          <span class="mute" id="stamp">Loading...</span>
+          <button type="button" id="refresh">Refresh now</button>
+        </div>
+      </header>
+      <div id="app"></div>
+    </div>
+    <script>
+      const app = document.getElementById("app");
+      const stamp = document.getElementById("stamp");
+      const refreshBtn = document.getElementById("refresh");
+
+      const toneLabel = {
+        ok: "Healthy",
+        wait: "Waiting",
+        bad: "Needs attention",
+        info: "In progress",
+        idle: "Idle",
+      };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function pill(tone, text) {
+        return el("span", "pill " + tone, text || toneLabel[tone] || tone);
+      }
+
+      function link(href, text) {
+        const a = el("a", "", text || href);
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        return a;
+      }
+
+      function kv(pairs) {
+        const box = el("div", "kv");
+        for (const [key, value] of pairs) {
+          box.append(el("div", "", key));
+          const cell = el("div");
+          if (value instanceof Node) cell.append(value);
+          else cell.textContent = value ?? "none";
+          box.append(cell);
+        }
+        return box;
+      }
+
+      function fmt(iso) {
+        if (!iso) return "none";
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return iso;
+        return date.toLocaleString("en-US", { timeZone: "America/Denver" }) + " MT";
+      }
+
+      function shortSha(value) {
+        return value ? value.slice(0, 10) : "none";
+      }
+
+      function render(data) {
+        app.replaceChildren();
+
+        if (data.attention?.length) {
+          const box = el("section", "card attention");
+          box.append(el("h2", "", "Needs attention"));
+          const list = el("ul");
+          for (const item of data.attention) list.append(el("li", "", item));
+          box.append(list);
+          app.append(box);
+        }
+
+        const sites = el("section");
+        sites.append(el("h2", "", "Sites"));
+        const siteGrid = el("div", "grid sites");
+        for (const site of data.sites) {
+          const card = el("article", "card");
+          const top = el("div", "row");
+          top.append(el("strong", "", site.name));
+          top.append(pill(site.probe.ok ? "ok" : "bad", site.probe.ok ? "Up" : "Down"));
+          card.append(top);
+          card.append(kv([
+            ["URL", link(site.url, site.url)],
+            ["HTTP", site.probe.status == null ? site.probe.error : String(site.probe.status)],
+            ["Latency", site.probe.ms == null ? "none" : site.probe.ms + " ms"],
+            ["Last modified", site.probe.lastModified || "none"],
+            ["This week's blog", site.blogLive == null ? "n/a" : site.blogLive ? "Live" : "Not live"],
+          ]));
+          if (site.blogUrl) {
+            const p = el("p");
+            p.append(link(site.blogUrl, site.blogUrl));
+            card.append(p);
+          }
+          if (site.id === "staging") {
+            if (site.marker) {
+              const members = Object.entries(site.marker.members || {});
+              card.append(kv([
+                ["Marker base", shortSha(site.marker.base)],
+                ["Source SHA", shortSha(site.marker.sourceSha)],
+                ["Workflow run", site.marker.workflowRunId || "none"],
+                ["Included inputs", members.length ? members.map(([k, v]) => k + " @ " + shortSha(v)).join(", ") : "none"],
+              ]));
+            } else {
+              card.append(el("p", "mute", "Staging marker unavailable: " + (site.markerError || "missing")));
+            }
+          }
+          siteGrid.append(card);
+        }
+        sites.append(siteGrid);
+        app.append(sites);
+
+        const blog = data.blog;
+        const blogSection = el("section");
+        blogSection.append(el("h2", "", "Weekly blog automation"));
+        const blogCard = el("article", "card");
+        const blogTop = el("div", "row");
+        blogTop.append(el("strong", "", blog.topic || "No active article"));
+        blogTop.append(pill(blog.tone, blog.phaseLabel));
+        blogCard.append(blogTop);
+        blogCard.append(kv([
+          ["Week", blog.weekId || "none"],
+          ["Revision", blog.revision == null ? "none" : String(blog.revision)],
+          ["Phase", blog.phase || "none"],
+          ["Wait reason", blog.waitReason || blog.blockReason || "none"],
+          ["Retry at", fmt(blog.retryAt)],
+          ["Review sent", blog.reviewSent ? "Yes" : "No"],
+          ["Approved", blog.approved ? "Yes" : "No"],
+          ["Last event", (blog.lastEvent || "none") + (blog.lastEventAt ? " at " + fmt(blog.lastEventAt) : "")],
+          ["Next 15-min tick", fmt(data.nextQuarterHour)],
+        ]));
+        if (blog.logTail?.length) {
+          blogCard.append(el("pre", "", blog.logTail.join("\n")));
+        }
+        blogSection.append(blogCard);
+        app.append(blogSection);
+
+        const jobs = el("section");
+        jobs.append(el("h2", "", "Other automations"));
+        const jobGrid = el("div", "grid jobs");
+        for (const job of data.jobs) {
+          const card = el("article", "card");
+          const top = el("div", "row");
+          top.append(el("strong", "", job.name));
+          top.append(pill(job.tone));
+          card.append(top);
+          card.append(el("p", "mute", job.schedule));
+          card.append(el("p", "", job.summary));
+          if (job.detail) card.append(el("p", "mute", job.detail));
+          card.append(kv([
+            ["Loaded", job.launchd.loaded ? "Yes" : "No"],
+            ["Running", job.launchd.running ? "Yes, pid " + job.launchd.pid : "No"],
+            ["Last run", fmt(job.lastRunAt)],
+          ]));
+          jobGrid.append(card);
+        }
+        jobs.append(jobGrid);
+        app.append(jobs);
+
+        const gh = el("section");
+        gh.append(el("h2", "", "GitHub"));
+        const ghCard = el("article", "card");
+        if (!data.github.ok) {
+          ghCard.append(el("p", "", data.github.error || "GitHub status unavailable"));
+        }
+        ghCard.append(el("p", "", "Open PRs"));
+        if (!data.github.prs.length) ghCard.append(el("p", "mute", "None"));
+        for (const pr of data.github.prs) {
+          const p = el("p");
+          p.append(link(pr.url, "#" + pr.number + " " + pr.title));
+          p.append(document.createTextNode(" (" + pr.branch + (pr.isDraft ? ", draft" : "") + ")"));
+          ghCard.append(p);
+        }
+        ghCard.append(el("p", "", "Combined staging runs"));
+        if (!data.github.combinedRuns.length) ghCard.append(el("p", "mute", "None"));
+        for (const run of data.github.combinedRuns) {
+          const p = el("p");
+          p.append(link(run.url, run.name + " " + run.id));
+          p.append(document.createTextNode(" - " + run.status + (run.conclusion ? " / " + run.conclusion : "") + " - " + fmt(run.createdAt)));
+          ghCard.append(p);
+        }
+        gh.append(ghCard);
+        app.append(gh);
+      }
+
+      async function load() {
+        stamp.textContent = "Refreshing...";
+        try {
+          const response = await fetch("/api/status", { cache: "no-store" });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const data = await response.json();
+          render(data);
+          stamp.textContent = "Updated " + fmt(data.generatedAt);
+        } catch (error) {
+          stamp.textContent = "Refresh failed: " + (error && error.message ? error.message : error);
+        }
+      }
+
+      refreshBtn.addEventListener("click", load);
+      load();
+      setInterval(load, 10000);
+    </script>
+  </body>
+</html>
