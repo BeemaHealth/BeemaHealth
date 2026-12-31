@@ -157,13 +157,13 @@ The [FDA (opens in a new tab)](https://www.fda.gov/drugs/generic-drugs/generic-d
 
 ## What about ED mints?
 
-If you would rather not choose between the two, Beema Health also offers ED Mints, which combine sildenafil and tadalafil in a tablet that dissolves under the tongue instead of being swallowed. There are two formulations: one combines tadalafil and sildenafil at 12mg/60mg as a rapidly dissolving tablet (RDT), and the other combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+If you would rather not choose between the two, Beema Health also offers ED Mints, which combine sildenafil and tadalafil in a tablet that dissolves under the tongue instead of being swallowed. It combines sildenafil, tadalafil, and oxytocin at 50mg/20mg/125 IU as an orally dissolving tablet (ODT). Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 Oxytocin is a hormone, and we are not making claims in this article about what it adds. No FDA-approved product combines these ingredients in a fixed-dose tablet, and the oxytocin formulation is a question to raise with your provider through the intake rather than something to assume helps. Your provider reviews your intake and decides which option, if any, may be appropriate.
 
 The FDA does not review compounded medications for safety, effectiveness, or quality before they are marketed, and compounded products should not be assumed to be safer, more effective, or equivalent to an approved medication. The agency explains its position in [Compounding and the FDA: Questions and Answers (opens in a new tab)](https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers) .
 
-Each ED Mints formulation has its own questionnaire and provider review. A provider will not prescribe ED Mints to someone who completed the tadalafil or sildenafil questionnaire, so if you are interested in them, start from our [ED Mints page](https://beemahealth.com/ed-mints/) . Never combine different ED treatments on your own.
+ED Mints have their own questionnaire and provider review. A provider will not prescribe ED Mints to someone who completed the tadalafil or sildenafil questionnaire, so if you are interested in them, start from our [ED Mints page](https://beemahealth.com/ed-mints/) or the [sexual health page](https://beemahealth.com/sexual-health/) . Never combine different ED treatments on your own.
 
 ## ED can tell you something about your overall health
 

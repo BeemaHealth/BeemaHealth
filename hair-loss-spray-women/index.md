@@ -20,9 +20,9 @@ for 3 months with code
 
 Code BeemaHealth40offHairSpray
 
-Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 31. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded hair loss spray is not FDA-approved and is considered only when legally available and clinically appropriate.
+Holiday code valid through January 31. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded hair loss spray is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -51,7 +51,7 @@ Transparent pricing
 
 ~~Regular price $249~~ **$209** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth40offHairSpray
 
@@ -170,7 +170,7 @@ Straight answers about how online hair loss care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Use code BeemaHealth40offHairSpray at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
+Use code BeemaHealth40offHairSpray at checkout through January 31. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/hairlossspraywomen?cta_id=hairloss_spray_women_footer)
 
@@ -196,7 +196,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does the hair loss spray cost through Beema Health?
 
-Beema Health's hair loss spray for women is $129/month. A quarterly plan is $249 total, billed every 3 months (about $83/mo, saving $138 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth40offHairSpray, the 3-month plan is $209 for 3 months, about $69.67/mo (regularly $249, about $83/mo) and the 1-month plan is $89 (regularly $129). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Beema Health's hair loss spray for women is $129/month. A quarterly plan is $249 total, billed every 3 months (about $83/mo, saving $138 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 31: with code BeemaHealth40offHairSpray, the 3-month plan is $209 for 3 months, about $69.67/mo (regularly $249, about $83/mo) and the 1-month plan is $89 (regularly $129). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

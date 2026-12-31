@@ -112,7 +112,7 @@ Read both if you have time. Houston covers humidity, TMC, and commutes. This pag
 
 ### What does compounded semaglutide cost if Beema Health prescribes it?
 
-Compounded semaglutide is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 15: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Confirm the lockup on /semaglutide. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Prescribing is never guaranteed.
+Compounded semaglutide is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 31: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Confirm the lockup on /semaglutide. Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Prescribing is never guaranteed.
 
 ### Can I buy semaglutide from a Texas 'peptide' shop?
 

@@ -41,7 +41,7 @@ As-needed dosing means taking a tablet before a specific occasion, with no more 
 
 Beema Health's live tadalafil offering is available at 5 mg, 10 mg, or 20 mg (as-needed strengths; the 2.5 mg once-daily strength is not currently offered). Beema Health's tadalafil is the FDA-approved generic version of Cialis - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. A licensed provider reviews each patient's intake and independently decides the strength and dose, if any, that may be appropriate; completing intake does not guarantee a prescription. See the tadalafil page for eligibility and to start an intake.
 
-If you're comparing tadalafil to sildenafil, or want a formulation that combines the two into one dissolve-under-the-tongue tablet, see the sildenafil dosing article and ED Mints. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+If you're comparing tadalafil to sildenafil, or want a formulation that combines the two into one dissolve-under-the-tongue tablet, see the sildenafil dosing article and ED Mints. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 ## Safety basics this article will not skip
 
@@ -55,7 +55,6 @@ Tadalafil is contraindicated with nitrate medications (often used for chest pain
 ## Related education
 
 - [Sildenafil Dosing: How 50mg and 100mg Work](https://beemahealth.com/learn/ed/sildenafil-dosing/)
-- [Tadalafil + Sildenafil Combo: How the RDT Works](https://beemahealth.com/learn/ed/tadalafil-sildenafil-combo/)
 - [Sildenafil + Tadalafil + Oxytocin: ODT Explained](https://beemahealth.com/learn/ed/sildenafil-tadalafil-oxytocin/)
 
 ## Program pages
@@ -81,7 +80,7 @@ The FDA label reports improved erectile function compared to placebo for up to 3
 
 ### What tadalafil strengths does Beema Health offer?
 
-Beema Health's tadalafil is available at a single flat rate across the 5 mg, 10 mg, and 20 mg as-needed strengths; a licensed provider decides which of those, if any, may be appropriate for a given patient. Beema Health does not currently offer the 2.5 mg once-daily strength. Beema Health's tadalafil is the FDA-approved generic version of Cialis - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. See the tadalafil page for pricing and to start an intake. Looking for a formulation that combines tadalafil and sildenafil into one dissolve-under-the-tongue tablet instead? See ED Mints. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+Beema Health's tadalafil is available at a single flat rate across the 5 mg, 10 mg, and 20 mg as-needed strengths; a licensed provider decides which of those, if any, may be appropriate for a given patient. Beema Health does not currently offer the 2.5 mg once-daily strength. Beema Health's tadalafil is the FDA-approved generic version of Cialis - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. See the tadalafil page for pricing and to start an intake. Looking for a formulation that combines tadalafil and sildenafil into one dissolve-under-the-tongue tablet instead? See ED Mints. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 ### Is Beema Health's tadalafil the same as Cialis?
 

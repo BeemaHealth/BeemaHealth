@@ -20,7 +20,7 @@ This content is for general information only. It is not medical advice, a diagno
 
 This is a compounded formulation combining sildenafil, tadalafil, and oxytocin, prepared at a licensed 503A compounding pharmacy, as an orally dissolving tablet (ODT) that dissolves in the mouth rather than being swallowed with water. It is not sold as a single commercial product by any pharmaceutical manufacturer, and it is not FDA-approved.
 
-Beema Health markets this specific formulation, sildenafil 50 mg combined with tadalafil 20 mg and oxytocin 125 IU, as one of its two ED Mints options - the other being a lower-dose tadalafil + sildenafil RDT without oxytocin.
+Beema Health markets this specific formulation, sildenafil 50 mg combined with tadalafil 20 mg and oxytocin 125 IU, as its ED Mints option.
 
 ## Sildenafil and tadalafil: the two FDA-approved ingredients here
 
@@ -38,7 +38,7 @@ As formulated by Beema Health, this ODT dissolves in the mouth with no water nee
 
 ## What Beema Health actually offers
 
-Beema Health's live ED Mints line has two formulations: this sildenafil + tadalafil + oxytocin 50 mg/20 mg/125 IU ODT, and a separate tadalafil + sildenafil 12 mg/60 mg RDT without oxytocin - see that formulation's own article. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate. A licensed provider reviews each patient's intake and independently decides which formulation, if any, may be appropriate; completing intake does not guarantee a prescription. See the ED Mints page for eligibility and to start an intake.
+Beema Health's live ED Mints product is this sildenafil + tadalafil + oxytocin 50 mg/20 mg/125 IU ODT. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate. A licensed provider reviews each patient's intake and independently decides whether this formulation, if any, may be appropriate; completing intake does not guarantee a prescription. See the ED Mints page for eligibility and to start an intake.
 
 ## Safety basics this article will not skip
 
@@ -52,7 +52,6 @@ Because this formulation contains both tadalafil and sildenafil, the same nitrat
 
 ## Related education
 
-- [Tadalafil + Sildenafil Combo: How the RDT Works](https://beemahealth.com/learn/ed/tadalafil-sildenafil-combo/)
 - [Tadalafil Dosing: How 5mg to 20mg Doses Work](https://beemahealth.com/learn/ed/tadalafil-dosing/)
 - [Sildenafil Dosing: How 50mg and 100mg Work](https://beemahealth.com/learn/ed/sildenafil-dosing/)
 
@@ -78,13 +77,13 @@ Oxytocin's role in erectile and sexual function has mostly been studied in anima
 
 ODT stands for orally dissolving tablet - a tablet designed to dissolve in the mouth rather than being swallowed with water. Beema Health's sildenafil 50 mg/tadalafil 20 mg/oxytocin 125 IU formulation is prepared as an ODT.
 
-### Why does this formulation use a higher tadalafil dose than the other ED Mints option?
+### What tadalafil dose does this formulation use?
 
-Beema Health's two ED Mints formulations use different tadalafil amounts by design: the tadalafil + sildenafil RDT uses 12 mg, while this ODT uses 20 mg, which is within the FDA-labeled as-needed range for single-ingredient tadalafil (5-20 mg). A higher milligram count is not automatically a better outcome for a given person - a licensed provider decides which formulation and dose, if any, may be appropriate based on an individual's health history.
+This ODT uses 20 mg of tadalafil, which is within the FDA-labeled as-needed range for single-ingredient tadalafil (5-20 mg). A milligram count is not automatically a better outcome for a given person - a licensed provider decides which formulation and dose, if any, may be appropriate based on an individual's health history.
 
 ### Is this the same as taking tadalafil and sildenafil tablets separately?
 
-No. This is a compounded, three-ingredient formulation in a different delivery format (dissolving in the mouth) than swallowing individual FDA-approved tablets. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate. It should not be assumed identical in absorption, onset, or effect to taking separate tablets, and a licensed provider decides on a case-by-case basis whether it may be appropriate.
+No. This is a compounded, three-ingredient formulation in a different delivery format (dissolving in the mouth) than swallowing individual FDA-approved tablets. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate. It should not be assumed identical in absorption, onset, or effect to taking separate tablets, and a licensed provider decides on a case-by-case basis whether it may be appropriate.
 
 Medical care guided by independent medical professionals, USA 503A and licensed pharmacies, with transparent cash pricing, and support designed for success.
 

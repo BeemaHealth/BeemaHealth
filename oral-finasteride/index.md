@@ -20,9 +20,9 @@ for 3 months with code
 
 Code BeemaHealth20offHairPills
 
-Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed.
+Offer ends January 31. No prescription, no charge. Prescribing is never guaranteed.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) .
+Holiday code valid through January 31. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) .
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -51,7 +51,7 @@ Transparent pricing
 
 ~~Regular price $89~~ **$69** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth20offHairPills
 
@@ -167,7 +167,7 @@ Straight answers about how online hair loss care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Use code BeemaHealth20offHairPills at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
+Use code BeemaHealth20offHairPills at checkout through January 31. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/finasteride?cta_id=oral_finasteride_footer)
 
@@ -189,7 +189,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does finasteride cost through Beema Health?
 
-Oral finasteride through Beema Health is $29.67/month. That's all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaHealth20offHairPills, the 3-month plan is $69 for 3 months, about $23/mo (regularly $89, about $29.67/mo). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Oral finasteride through Beema Health is $29.67/month. That's all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 31: with code BeemaHealth20offHairPills, the 3-month plan is $69 for 3 months, about $23/mo (regularly $89, about $29.67/mo). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

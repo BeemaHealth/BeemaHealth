@@ -20,9 +20,9 @@ for 3 months with code
 
 Code BeemaMOTS100off
 
-Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 31. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-Holiday code valid through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded MOTS-C is not FDA-approved and is considered only when legally available and clinically appropriate.
+Holiday code valid through January 31. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded MOTS-C is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -47,7 +47,7 @@ Transparent pricing
 
 ~~Regular price $597~~ **$497** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaMOTS100off
 
@@ -165,7 +165,7 @@ Straight answers about how online MOTS-C care works with Beema Health.
 
 ## Ready to see if this is right for you?
 
-Use code BeemaMOTS100off at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
+Use code BeemaMOTS100off at checkout through January 31. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/motsc?cta_id=mots_c_footer)
 
@@ -187,7 +187,7 @@ Care starts with completing a private medical questionnaire covering your health
 
 ### How much does MOTS-C cost through Beema Health?
 
-Compounded MOTS-C through Beema Health is $279/month. A quarterly plan is $597 total, billed every 3 months (about $199/mo, saving $240 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 15: with code BeemaMOTS100off, the 3-month plan is $497 for 3 months, about $165.67/mo (regularly $597, about $199/mo) and the 1-month plan is $179 (regularly $279). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Compounded MOTS-C through Beema Health is $279/month. A quarterly plan is $597 total, billed every 3 months (about $199/mo, saving $240 vs. paying monthly). Both are all-inclusive cash-pay pricing with no separate platform membership fee. Holiday price through January 31: with code BeemaMOTS100off, the 3-month plan is $497 for 3 months, about $165.67/mo (regularly $597, about $199/mo) and the 1-month plan is $179 (regularly $279). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. That covers your provider consultation and ongoing doctor care, prescription medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

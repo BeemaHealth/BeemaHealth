@@ -46,7 +46,7 @@ Daniel K., Google review
 
 $30 off sildenafil
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth30offSildenafil
 
@@ -58,7 +58,7 @@ This is a one-time code: it applies to this purchase only, and later payments re
 
 $30 off tadalafil
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth30offTadalafil
 
@@ -70,7 +70,7 @@ This is a one-time code: it applies to this purchase only, and later payments re
 
 $50 off ED Mints
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth50offEdMints
 
@@ -100,7 +100,7 @@ Transparent pricing
 
 or ~~Regular price $149~~ **$119** for 3 months. No prescription, no charge. About $39.67/mo - Save $148 vs. paying monthly
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth30offTadalafil
 
@@ -120,7 +120,7 @@ Transparent pricing
 
 or ~~Regular price $129~~ **$99** for 3 months. No prescription, no charge. About $33/mo - Save $168 vs. paying monthly
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth30offSildenafil
 
@@ -198,7 +198,7 @@ Care starts with creating a secure account and completing a medical intake cover
 
 ### How much does ED treatment cost through Beema Health?
 
-Tadalafil is $89/mo and sildenafil is $89/mo, each with a lower-cost quarterly option. Holiday price for tadalafil through January 15: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 15: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Both cover your provider consultation, medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Tadalafil is $89/mo and sildenafil is $89/mo, each with a lower-cost quarterly option. Holiday price for tadalafil through January 31: with code BeemaHealth30offTadalafil, the 5mg 3-month plan is $119 for 3 months, about $39.67/mo (regularly $149, about $49.67/mo) and the 5mg 1-month plan is $59 (regularly $89). The $30 discount also applies to the other doses. No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Holiday price for sildenafil through January 31: with code BeemaHealth30offSildenafil, the 3-month plan is $99 for 3 months, about $33/mo (regularly $129, about $43/mo) and the 1-month plan is $59 (regularly $89). No prescription, no charge. A code is one-time, one per patient, and can't be combined with other offers; later payments are at the regular price. Both cover your provider consultation, medication, and shipping. Questions about your plan? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

@@ -20,9 +20,9 @@ for 3 months with code
 
 Code BeemaHealth300offSema3M
 
-Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 31. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-The Holiday code is a one-time code for the 3-month plan, through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate.
+The Holiday code is a one-time code for the 3-month plan, through January 31. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -59,7 +59,7 @@ $99/mo for 3 months$199/mo
 
 ~~Regular price $597~~ **$297** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth300offSema3M
 
@@ -227,7 +227,7 @@ Straight answers for adults comparing cash-pay semaglutide care online.
 
 ## Ready to see if GLP-1 care is right for you?
 
-Use code BeemaHealth300offSema3M at checkout for $300 off the 3-month plan through January 15. No prescription, no charge. A prescription is never guaranteed.
+Use code BeemaHealth300offSema3M at checkout for $300 off the 3-month plan through January 31. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=semaglutide_footer)
 
@@ -260,7 +260,7 @@ Care starts with creating a secure account and completing a medical intake quest
 
 ### How much does compounded semaglutide cost through Beema Health?
 
-Compounded semaglutide through Beema Health is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 15: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. That listed rate is all-inclusive cash-pay pricing with no platform membership fee: it covers your provider consultation and ongoing doctor care, prescription medication, supplies like alcohol pads and syringes, and expedited shipping. Dose adjustments within compounded semaglutide do not change the monthly price. Questions about promo codes or plan length? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Compounded semaglutide through Beema Health is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 31: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. That listed rate is all-inclusive cash-pay pricing with no platform membership fee: it covers your provider consultation and ongoing doctor care, prescription medication, supplies like alcohol pads and syringes, and expedited shipping. Dose adjustments within compounded semaglutide do not change the monthly price. Questions about promo codes or plan length? The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### Does Beema Health serve patients nationwide?
 

@@ -41,7 +41,7 @@ The FDA label describes taking sildenafil anywhere from about 30 minutes to 4 ho
 
 Beema Health's live sildenafil offering is available at 50 mg or 100 mg (the 25 mg starting-dose strength is not currently offered). Beema Health's sildenafil is the FDA-approved generic version of Viagra - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. A licensed provider reviews each patient's intake and independently decides the strength and dose, if any, that may be appropriate; completing intake does not guarantee a prescription. See the sildenafil page for eligibility and to start an intake.
 
-If you're comparing sildenafil to tadalafil, or want a formulation that combines the two into one dissolve-under-the-tongue tablet, see the tadalafil dosing article and ED Mints. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+If you're comparing sildenafil to tadalafil, or want a formulation that combines the two into one dissolve-under-the-tongue tablet, see the tadalafil dosing article and ED Mints. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 ## Safety basics this article will not skip
 
@@ -55,7 +55,6 @@ Sildenafil is contraindicated with nitrate medications (often used for chest pai
 ## Related education
 
 - [Tadalafil Dosing: How 5mg to 20mg Doses Work](https://beemahealth.com/learn/ed/tadalafil-dosing/)
-- [Tadalafil + Sildenafil Combo: How the RDT Works](https://beemahealth.com/learn/ed/tadalafil-sildenafil-combo/)
 - [Sildenafil + Tadalafil + Oxytocin: ODT Explained](https://beemahealth.com/learn/ed/sildenafil-tadalafil-oxytocin/)
 
 ## Program pages
@@ -81,7 +80,7 @@ No. Sildenafil for erectile dysfunction is labeled for as-needed use, with a max
 
 ### What sildenafil strengths does Beema Health offer?
 
-Beema Health's sildenafil is available at a single flat rate across the 50 mg and 100 mg strengths; a licensed provider decides which, if any, may be appropriate for a given patient. Beema Health does not currently offer the 25 mg starting-dose strength. Beema Health's sildenafil is the FDA-approved generic version of Viagra - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. See the sildenafil page for pricing and to start an intake. Looking for a formulation that combines sildenafil and tadalafil into one dissolve-under-the-tongue tablet instead? See ED Mints. Beema Health's ED Mints formulations are compounded at a licensed 503A compounding pharmacy. They are not FDA-approved and are considered only when legally available and clinically appropriate.
+Beema Health's sildenafil is available at a single flat rate across the 50 mg and 100 mg strengths; a licensed provider decides which, if any, may be appropriate for a given patient. Beema Health does not currently offer the 25 mg starting-dose strength. Beema Health's sildenafil is the FDA-approved generic version of Viagra - the identical active ingredient, strength, and intended use as the brand-name product, dispensed by a licensed pharmacy, not a compounded formulation. See the sildenafil page for pricing and to start an intake. Looking for a formulation that combines sildenafil and tadalafil into one dissolve-under-the-tongue tablet instead? See ED Mints. Beema Health's ED Mints formulation is compounded at a licensed 503A compounding pharmacy. It is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 ### Is Beema Health's sildenafil the same as Viagra?
 

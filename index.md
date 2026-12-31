@@ -41,7 +41,7 @@ Daniel K., Google review
 
 ## Holiday offers
 
-Through January 15. This is a one-time code: it applies to this purchase only, and later payments return to the regular price. One redemption per patient. Can't be combined with other offers. Enter the code at checkout.
+Through January 31. This is a one-time code: it applies to this purchase only, and later payments return to the regular price. One redemption per patient. Can't be combined with other offers. Enter the code at checkout.
 
 - [Semaglutide](https://beemahealth.com/semaglutide/) $300 off
 BeemaHealth300offSema3M
@@ -90,7 +90,7 @@ $197/mo for 3 months$263.67/mo
 
 ~~Regular price $791~~ **$591** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth200offTirz3M
 

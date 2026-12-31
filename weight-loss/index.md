@@ -20,9 +20,9 @@ for 3 months with code
 
 Code BeemaHealth200offTirz3M
 
-Offer ends January 15. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
+Offer ends January 31. No prescription, no charge. Prescribing is never guaranteed. Compounded, not FDA-approved.
 
-Holiday codes are one-time codes for the 3-month plan, through January 15. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.
+Holiday codes are one-time codes for the 3-month plan, through January 31. Medication eligibility and availability are determined by a licensed provider and applicable law. Cash-pay when prescribed. Product images are illustrative. See our [cancellation and refund policy](https://beemahealth.com/legal/refund/) . Compounded semaglutide is not FDA-approved and is considered only when legally available and clinically appropriate. Compounded tirzepatide is not FDA-approved and is considered only when legally available and clinically appropriate.
 
 5.0 on Google (8 reviews)"The process was super easy"Providers licensed in all 50 states"Simple, convenient, and straightforward"$0 membership fees"Everything was clearly explained"
 
@@ -51,7 +51,7 @@ $197/mo for 3 months$263.67/mo
 
 ~~Regular price $791~~ **$591** for 3 months. No prescription, no charge.
 
-Holiday deal · ends January 15
+Holiday deal · ends January 31
 
 BeemaHealth200offTirz3M
 
@@ -221,7 +221,7 @@ Straight answers for adults comparing online medical weight-loss care.
 
 ## Get started online
 
-Use your code at checkout through January 15. No prescription, no charge. A prescription is never guaranteed.
+Use your code at checkout through January 31. No prescription, no charge. A prescription is never guaranteed.
 
 [Get Started](https://q.beemahealth.com/start-online-visit/weightloss?cta_id=weight_loss_footer)
 
@@ -252,7 +252,7 @@ Yes. Licensed providers can evaluate adults in all 50 US states through teleheal
 
 ### How much does online medical weight loss cost?
 
-Beema Health uses transparent all-inclusive cash-pay pricing with no platform membership fee. Compounded semaglutide is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 15: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Compounded tirzepatide pricing: 3-month starter pack - brand-new patients beginning tirzepatide can get doses 1 → 2 → 3 (2.5mg → 5mg → 7.5mg) for $597 over 3 months ($199/month); typically one-time. To be presented this starter price, mark that you are new to GLP-1 when asked during intake. After that, maintenance is $297/mo monthly, $263.67/mo on a 3-month plan (save $100), $249.5/mo on a 6-month plan (save $285), or $232.33/mo annually (save $776). Holiday code BeemaHealth200offTirz3M takes $200 off the 3-month maintenance plan through January 15: $591 for 3 months instead of $791, an effective $197/month. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Each listed rate covers provider care, medication, supplies, and expedited shipping; dose adjustments within the same medication do not change the monthly price. A prescription is never guaranteed: a licensed clinician decides whether treatment is appropriate. Full plan selectors with per-month rates live on the Semaglutide and Tirzepatide pages. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
+Beema Health uses transparent all-inclusive cash-pay pricing with no platform membership fee. Compounded semaglutide is $199/month billed monthly. On a 3-month plan, Holiday code BeemaHealth300offSema3M takes $300 off through January 31: $297 for 3 months instead of $597, an effective $99/month. Longer plans are $165.67/mo on 6 months (save $200) or $155.75/mo annually (save $519) at regular pricing. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Compounded tirzepatide pricing: 3-month starter pack - brand-new patients beginning tirzepatide can get doses 1 → 2 → 3 (2.5mg → 5mg → 7.5mg) for $597 over 3 months ($199/month); typically one-time. To be presented this starter price, mark that you are new to GLP-1 when asked during intake. After that, maintenance is $297/mo monthly, $263.67/mo on a 3-month plan (save $100), $249.5/mo on a 6-month plan (save $285), or $232.33/mo annually (save $776). Holiday code BeemaHealth200offTirz3M takes $200 off the 3-month maintenance plan through January 31: $591 for 3 months instead of $791, an effective $197/month. It is a one-time code, can only be redeemed once per patient, and can't be combined with other offers. Each listed rate covers provider care, medication, supplies, and expedited shipping; dose adjustments within the same medication do not change the monthly price. A prescription is never guaranteed: a licensed clinician decides whether treatment is appropriate. Full plan selectors with per-month rates live on the Semaglutide and Tirzepatide pages. The medical intake is a questionnaire only; you can't ask questions inside it. For quick answers anytime, use the AI chat on our site. Prefer a person? Call, text, or email support@beemahealth.com. After you complete intake and pay, you can ask us additional questions.
 
 ### How does the online weight-loss program work?
 
